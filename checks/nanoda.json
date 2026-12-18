@@ -5,6 +5,6 @@
   "nat_extension": true,
   "string_extension": true,
   "pp_to_stdout": true,
-  "pp_declars": ["ZFF.model_ZF_F", "ZFF.con_ZF_F", "ZFF.no_derivation_of_false"],
+  "pp_declars": ["ZFF.Small.factorSize", "ZFF.Small.ultraproductSize", "ZFF.Small.countableBasis", "ZFF.Small.basisModel"],
   "print_success_message": true
 }

@@ -1,0 +1,75 @@
+Checked ZFF/SupportIntersection.lean
+Checked ZFF/Records.lean
+Checked ZFF/Enumerations.lean
+Checked ZFF/RecordMatch.lean
+Checked ZFF/Lower.lean
+Checked ZFF/Palette.lean
+Checked ZFF/Cutoffs.lean
+Checked ZFF/UniversalGraph.lean
+Checked ZFF/Local.lean
+Checked ZFF/Concrete.lean
+Checked ZFF/Theory.lean
+Checked ZFF/Incidence.lean
+Checked ZFF/Game.lean
+Checked ZFF/Pigeonhole.lean
+Checked ZFF/Types.lean
+Checked ZFF/SupportedFrames.lean
+Checked ZFF/Tails.lean
+Checked SmallNF/Carrier.lean
+Checked SmallNF/Basic.lean
+Checked SmallNF/Read.lean
+Checked SmallNF/LogicalSupport.lean
+Checked SmallNF/Realize.lean
+Checked SmallNF/FromLink.lean
+Checked ZFF/Hull.lean
+Checked SmallNF/Hull.lean
+Checked ZFF/Filter.lean
+Checked ZFF/Ultraproduct.lean
+Checked SmallNF/Product.lean
+Checked ZFF/Limit.lean
+Checked ZFF/GraphSize.lean
+Checked SmallNF/Count.lean
+Checked SmallNF/Limit.lean
+Checked SmallNF/Encoding.lean
+Checked ZFF/RayProbes.lean
+Checked ZFF/Alphabet.lean
+Checked ZFF/RayDiagrams.lean
+Checked ZFF/RayMatch.lean
+Checked SmallNF/Bound.lean
+Checked ZFF/Reduction.lean
+Checked SmallNF.lean
+40 project modules compiled from source at trust level zero.
+structure ZFF.Small.Basis {M : Type} (B : ZFF.Base M) : Prop
+number of parameters: 2
+fields:
+  ZFF.Small.Basis.inhabited : Nonempty M
+  ZFF.Small.Basis.ext : ∀ (a b : M), (∀ (x : M), B.mem x a ↔ B.mem x b) → a = b
+  ZFF.Small.Basis.sheffer : ∀ (a b : M), ∃ d, ∀ (x : M), B.mem x d ↔ ¬B.mem x a ∨ ¬B.mem x b
+  ZFF.Small.Basis.singleton : ∀ (a : M), ∃ d, ∀ (x : M), B.mem x d ↔ x = a
+  ZFF.Small.Basis.union : ∀ (a : M), ∃ d, ∀ (x : M), B.mem x d ↔ ∃ y, B.mem y a ∧ B.mem x y
+  ZFF.Small.Basis.compose : ∀ (a b : M),
+      ∃ d, ∀ (p : M), B.mem p d ↔ ∃ x y z, ZFF.Pair B x z p ∧ ZFF.Edge B a x y ∧ ZFF.Edge B b y z
+  ZFF.Small.Basis.intersection : ∃ d, ∀ (p : M), B.mem p d ↔ ∃ x y, ZFF.Pair B x y p ∧ ZFF.Overlap B x y
+constructor:
+  ZFF.Small.Basis.mk {M : Type} {B : ZFF.Base M} (inhabited : Nonempty M)
+    (ext : ∀ (a b : M), (∀ (x : M), B.mem x a ↔ B.mem x b) → a = b)
+    (sheffer : ∀ (a b : M), ∃ d, ∀ (x : M), B.mem x d ↔ ¬B.mem x a ∨ ¬B.mem x b)
+    (singleton : ∀ (a : M), ∃ d, ∀ (x : M), B.mem x d ↔ x = a)
+    (union : ∀ (a : M), ∃ d, ∀ (x : M), B.mem x d ↔ ∃ y, B.mem y a ∧ B.mem x y)
+    (compose : ∀ (a b : M), ∃ d, ∀ (p : M), B.mem p d ↔ ∃ x y z, ZFF.Pair B x z p ∧ ZFF.Edge B a x y ∧ ZFF.Edge B b y z)
+    (intersection : ∃ d, ∀ (p : M), B.mem p d ↔ ∃ x y, ZFF.Pair B x y p ∧ ZFF.Overlap B x y) : ZFF.Small.Basis B
+def ZFF.Small.SameSize : Type → Type → Prop :=
+fun X Y => (∃ f, Function.Injective f) ∧ ∃ g, Function.Injective g
+ZFF.Small.factorSize (i : Nat) : ZFF.Small.SameSize (ZFF.Small.family i).M ZFF.Ray.Color
+ZFF.Small.ultraproductSize (U : ZFF.FreeFilter) :
+  ZFF.Small.SameSize (ZFF.UProd U fun i => (ZFF.Small.family i).M) (ZFF.Ray.Color → Prop)
+ZFF.Small.countableBasis : ∃ X E, ZFF.Small.Basis E ∧ ∃ k, Function.Injective k
+ZFF.Small.basisModel : ∃ X E, ZFF.Small.Basis E
+'ZFF.Small.factorSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.Small.ultraproductSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.Small.countableBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.Small.basisModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.graph_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.Small.Link.basis' does not depend on any axioms
+'ZFF.adjacentTriplesBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.gameWindow' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,120 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Building from Lean sources
+✔ [2/120] Built ZFF.Site (639ms)
+✔ [4/120] Built ZFF.Filter (744ms)
+✔ [5/120] Built ZFF.Palette (903ms)
+✔ [6/120] Built ZFF.UniversalGraph (1.1s)
+✔ [10/120] Built ZFF.Records (739ms)
+✔ [12/120] Built ZFF.SupportIntersection (748ms)
+✔ [13/120] Built ZFF.Theory (582ms)
+✔ [15/120] Built ZFF.Pigeonhole (638ms)
+✔ [16/120] Built ZFF.System (607ms)
+✔ [18/120] Built ZFF.Names (682ms)
+✔ [21/120] Built ZFF.Decision (775ms)
+✔ [24/120] Built ZFF.Incidence (608ms)
+✔ [26/120] Built ZFF.Cutoffs (1.1s)
+✔ [28/120] Built ZFF.Language (842ms)
+✔ [30/120] Built ZFF.Local (676ms)
+✔ [31/120] Built ZFF.Enumerations (751ms)
+✔ [32/120] Built ZFF.Fibre (771ms)
+✔ [36/120] Built ZFF.Ultraproduct (723ms)
+✔ [38/120] Built ZFF.Game (933ms)
+✔ [39/120] Built ZFF.Axioms (542ms)
+✔ [40/120] Built ZFF.Concrete (623ms)
+✔ [44/120] Built ZFF.Alphabet (752ms)
+✔ [45/120] Built ZFF.RecordMatch (517ms)
+✔ [46/120] Built ZFF.Hull (1.5s)
+✔ [50/120] Built ZFF.Limit (731ms)
+✔ [52/120] Built ZFF.Calculus (497ms)
+✔ [53/120] Built ZFF.RayDiagrams (535ms)
+✔ [54/120] Built ZFF.BitSystem (689ms)
+✔ [58/120] Built ZFF.Types (1.1s)
+✔ [59/120] Built ZFF.Lower (801ms)
+✔ [62/120] Built ZFF.Bridge (582ms)
+✔ [63/120] Built ZFF.Controls (434ms)
+✔ [65/120] Built ZFF.Capacity (536ms)
+✔ [68/120] Built ZFF.Decisive (1.1s)
+✔ [70/120] Built ZFF.RayProbes (477ms)
+✔ [71/120] Built ZFF.SupportedFrames (642ms)
+✔ [74/120] Built ZFF.Symmetry (557ms)
+✔ [76/120] Built ZFF.Selection (558ms)
+✔ [78/120] Built ZFF.BVZF (544ms)
+✔ [80/120] Built ZFF.RayMatch (480ms)
+✔ [81/120] Built ZFF.Check (470ms)
+✔ [84/120] Built ZFF.Tails (450ms)
+✔ [86/120] Built ZFF.Equivariance (532ms)
+✔ [87/120] Built ZFF.Congruence (522ms)
+✔ [90/120] Built ZFF.Reduction (511ms)
+✔ [91/120] Built ZFF.Copy (513ms)
+✔ [92/120] Built ZFF.DecisiveZF (993ms)
+✔ [96/120] Built ZFF.Family (444ms)
+✔ [98/120] Built ZFF.RealizeName (481ms)
+✔ [100/120] Built ZFF.Trace (464ms)
+✔ [102/120] Built ZFF.Upper (599ms)
+✔ [104/120] Built ZFF.Foundation (717ms)
+✔ [106/120] Built ZFF.SymZF (507ms)
+✔ [108/120] Built ZFF.Pairs (566ms)
+✔ [110/120] Built ZFF.RelCopy (457ms)
+✔ [112/120] Built ZFF.FrameRealization (523ms)
+✔ [114/120] Built ZFF.PowerRealization (578ms)
+✔ [116/120] Built ZFF.Realization (679ms)
+✔ [118/120] Built ZFF (384ms)
+Build completed successfully (120 jobs).
+Checking the model and consistency statements
+def ZFF.HasModel.{u} : Prop :=
+∃ M B S F, ZFF.Models B S F
+def ZFF.Con : Prop :=
+¬ZFF.FOL.Derives [] ZFF.FOL.Formula.bot
+ZFF.model_ZF_F : ZFF.HasModel
+ZFF.con_ZF_F : ZFF.Con
+ZFF.no_derivation_of_false : ¬ZFF.FOL.Derives [] ZFF.FOL.Formula.bot
+'ZFF.graph_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.Force.System.zf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.Force.realizeFrames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.pure_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.model_ZF_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.FOL.Derives.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.con_ZF_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.no_derivation_of_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.model_and_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.diagonal_separation_underivable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.Models.no_diagonal' does not depend on any axioms
+'ZFF.Models.no_definition' does not depend on any axioms
+Checking interpretations and rules
+'ZFF.FOL.Formula.sub_true' depends on axioms: [propext, Quot.sound]
+'ZFF.FOL.Formula.definable' depends on axioms: [propext, Quot.sound]
+'ZFF.FOL.Axiom.sound' depends on axioms: [propext, Quot.sound]
+'ZFF.FOL.Derives.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.con_of_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.Comparison.models' does not depend on any axioms
+'ZFF.FOL.fixed_axioms_closed' does not depend on any axioms
+'ZFF.FOL.mixed_not_an_axiom' depends on axioms: [propext]
+'ZFF.FOL.no_full_separation' does not depend on any axioms
+'ZFF.Models.no_graph' does not depend on any axioms
+Replaying ZFF and all imports in a fresh Lean kernel
+replaying ZFF with --fresh
+Module replay succeeded
+Exporting the public theorems and their dependencies
+Replaying the export in the default kernel
+Lean default kernel accepts the solution
+Replaying the export in the paranoid kernel
+Lean default kernel accepts the solution
+Checking the export with Lean4Lean
+adding thmDecl ZFF.con_ZF_F
+adding thmDecl ZFF.model_ZF_F
+checked 3338 declarations
+Checking the export with Nanoda under the three-axiom allowlist
+theorem ZFF.model_ZF_F : ZFF.HasModel := _
+
+theorem ZFF.con_ZF_F : ZFF.Con := _
+
+theorem ZFF.no_derivation_of_false : Not (ZFF.FOL.Derives List.nil ZFF.FOL.Formula.bot) := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 3731 declarations with no errors
+All verification commands succeeded

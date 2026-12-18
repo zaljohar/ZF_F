@@ -1,0 +1,90 @@
+Using original ZF_F graph
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [2/120] Built ZFF.Filter (795ms)
+✔ [4/120] Built ZFF.Site (812ms)
+✔ [5/120] Built ZFF.Palette (1.2s)
+✔ [6/120] Built ZFF.UniversalGraph (1.2s)
+✔ [10/120] Built ZFF.SupportIntersection (862ms)
+✔ [12/120] Built ZFF.Records (937ms)
+✔ [13/120] Built ZFF.Theory (599ms)
+✔ [14/120] Built ZFF.Pigeonhole (571ms)
+✔ [15/120] Built ZFF.System (544ms)
+✔ [20/120] Built ZFF.Names (675ms)
+✔ [21/120] Built ZFF.Decision (674ms)
+✔ [22/120] Built ZFF.Cutoffs (752ms)
+✔ [24/120] Built ZFF.Local (555ms)
+✔ [28/120] Built ZFF.Enumerations (696ms)
+✔ [30/120] Built ZFF.Incidence (457ms)
+✔ [32/120] Built ZFF.Language (670ms)
+✔ [33/120] Built ZFF.Concrete (620ms)
+✔ [34/120] Built ZFF.Fibre (800ms)
+✔ [35/120] Built ZFF.RecordMatch (544ms)
+✔ [39/120] Built ZFF.Alphabet (726ms)
+✔ [42/120] Built ZFF.Ultraproduct (723ms)
+✔ [43/120] Built ZFF.Axioms (525ms)
+✔ [44/120] Built ZFF.Game (949ms)
+✔ [45/120] Built ZFF.BitSystem (578ms)
+✔ [50/120] Built ZFF.Hull (1.3s)
+✔ [51/120] Built ZFF.Lower (716ms)
+✔ [52/120] Built ZFF.RayDiagrams (475ms)
+✔ [56/120] Built ZFF.Calculus (396ms)
+✔ [58/120] Built ZFF.Capacity (505ms)
+✔ [59/120] Built ZFF.Limit (730ms)
+✔ [61/120] Built ZFF.Types (991ms)
+✔ [64/120] Built ZFF.Controls (375ms)
+✔ [65/120] Built ZFF.RayProbes (543ms)
+✔ [68/120] Built ZFF.Decisive (1.1s)
+✔ [70/120] Built ZFF.Bridge (511ms)
+✔ [71/120] Built ZFF.BVZF (548ms)
+✔ [73/120] Built ZFF.SupportedFrames (798ms)
+✔ [75/120] Built ZFF.Selection (500ms)
+✔ [78/120] Built ZFF.Symmetry (644ms)
+✔ [80/120] Built ZFF.RayMatch (639ms)
+✔ [82/120] Built ZFF.Tails (639ms)
+✔ [83/120] Built ZFF.Congruence (711ms)
+✔ [86/120] Built ZFF.DecisiveZF (1.3s)
+✔ [88/120] Built ZFF.Check (713ms)
+✔ [90/120] Built ZFF.Equivariance (722ms)
+✔ [92/120] Built ZFF.Reduction (603ms)
+✔ [93/120] Built ZFF.Trace (511ms)
+✔ [95/120] Built ZFF.RealizeName (517ms)
+✔ [98/120] Built ZFF.Copy (643ms)
+✔ [100/120] Built ZFF.Family (571ms)
+✔ [102/120] Built ZFF.Foundation (724ms)
+✔ [104/120] Built ZFF.Upper (949ms)
+✔ [106/120] Built ZFF.Pairs (743ms)
+✔ [108/120] Built ZFF.SymZF (737ms)
+✔ [110/120] Built ZFF.RelCopy (474ms)
+✔ [112/120] Built ZFF.FrameRealization (544ms)
+✔ [114/120] Built ZFF.PowerRealization (516ms)
+✔ [116/120] Built ZFF.Realization (719ms)
+✔ [118/120] Built ZFF (419ms)
+Build completed successfully (120 jobs).
+'ZFF.Force.HS_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.Force.HS_no_separating_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.Force.HS_no_small_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.Force.HS_quotient_embeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.Force.HS_quotient_no_small_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.countable_model_ZF_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.nat_subset_model_ZF_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.small_model_ZF_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZFF.Force.HS_quotient_no_small_bound {P : Type} [ZFF.Force.Site P] (S : ZFF.Force.System P) (p : P) (X : Type)
+  (f : ZFF.Force.FullHSQuotient S p → X) : ¬Function.Injective f
+ZFF.nat_subset_model_ZF_F : ∃ A B S F, ZFF.Models B S F
+ZFF.small_model_ZF_F : ZFF.HasModel
+ZFF.con_ZF_F : ZFF.Con
+Lean default kernel accepts the solution
+Lean default kernel accepts the solution
+checked 3356 declarations
+theorem ZFF.small_model_ZF_F : ZFF.HasModel := _
+
+theorem ZFF.con_ZF_F : ZFF.Con := _
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 3749 declarations with no errors
+Full-model size audits passed.

@@ -1,0 +1,2 @@
+'ZFF.adjacentTriplesBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFF.gameWindow' depends on axioms: [propext, Classical.choice, Quot.sound]

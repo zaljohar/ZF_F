@@ -1,0 +1,6 @@
+name = "ZFF"
+version = "0.1.0"
+defaultTargets = ["ZFF"]
+
+[[lean_lib]]
+name = "ZFF"
