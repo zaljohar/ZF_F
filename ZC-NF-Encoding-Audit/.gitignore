@@ -1,0 +1,5 @@
+.evidence/
+.lake/
+__pycache__/
+*.olean*
+*.ndjson

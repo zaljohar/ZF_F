@@ -1,0 +1,12 @@
+{
+  "challenge_module": "AuditChallenge",
+  "solution_module": "Endpoint",
+  "theorem_names": [
+    "ZCNF.zc_con_nf",
+    "ZF.Code.Finite.Numbered.zc_numbered_iff",
+    "EncodingAudit.zc_numbered",
+    "EncodingAudit.zc_all_numbered"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

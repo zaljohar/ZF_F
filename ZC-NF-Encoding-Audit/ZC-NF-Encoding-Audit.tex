@@ -1,0 +1,231 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype}
+\usepackage[margin=25mm,top=26mm,bottom=26mm,headheight=16pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage{booktabs,array,tabularx,fancyhdr,xcolor}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{19,43,65}
+\definecolor{teal}{RGB}{0,100,99}
+\definecolor{mist}{RGB}{234,245,242}
+\definecolor{muted}{RGB}{65,85,103}
+\hypersetup{colorlinks=true,allcolors=teal,pdftitle={Does the formal statement express ZC proves Con(NF)?},pdfauthor={OpenAI Codex},pdfsubject={Mathematical audit of the ZF-F Lean formalization}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.6pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.036}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\sffamily\small\bfseries PROVING CON(NF)}
+\fancyhead[R]{\color{teal}\sffamily\small MATHEMATICAL AUDIT\quad / \quad 18 DEC 2026}
+\fancyfoot[L]{\color{muted}\sffamily\small ZF\_F\quad / \quad\texttt{ce3301d7992d}\qquad Lean 4.36.0}
+\fancyfoot[R]{\color{teal}\sffamily\small\thepage\quad / \quad 7}
+\renewcommand{\headrulewidth}{.35pt}
+\raggedbottom
+\newcommand{\topic}[2]{{\sffamily\color{teal}\small\bfseries #1\par}\vspace{1pt}{\color{ink}\fontsize{21}{24}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subt}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{ink}#1\par}\nobreak}
+\newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\note}[1]{\par\vspace{4pt}\begingroup\setlength{\fboxsep}{10pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\endgroup\par}
+\newcommand{\src}[1]{\par\vfill{\small\color{muted}\sffamily\raggedright\textbf{Source guide}\quad #1\par}}
+\newcommand{\id}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\ZC}{\mathsf{ZC}}
+\newcommand{\NF}{\mathsf{NF}}
+\newcommand{\T}{\mathsf{ZC}_{\mathrm F}}
+\newcommand{\Tb}{\mathsf{ZC}_{0}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\DB}{\mathsf{DB}}
+\newcommand{\bad}{\mathsf{bad}}
+\newcommand{\Closed}{\mathsf{Closed}}
+\newcommand{\pf}{\mathsf{Proof}_{55}}
+\newcommand{\repo}{https://github.com/zaljohar/ZF_F/tree/ce3301d7992d606ddf0389af6476f952ca84742f/ZC-Sandbox}
+\newcommand{\oid}{\id{ce3301d7992d606ddf0389af6476f952ca84742f}}
+\newcommand{\tabstyle}{\renewcommand{\arraystretch}{1.26}\setlength{\tabcolsep}{5pt}}
+\begin{document}
+\topic{01\quad FINDING}{Does the theorem say $\ZC\vdash\Con(\NF)$?}
+\note{\key{Yes, with the Foundation convention stated explicitly.} The checked theory is Zermelo set theory with Choice, full Separation and Foundation. The sentence excludes an internally finite proof of contradiction in Quine's New Foundations. I found no weakening of NF or restriction to standard proof lengths.}
+\subt{The claim under review}
+At the \href{\repo}{audited revision} the declaration \id{ZCNF.zc_con_nf} has type
+\[
+  \texttt{ZF.Proves}\ \texttt{ZF.PureZC}\ \texttt{ZF.Code.NFConsistency}.
+\]
+A kernel can check this type while leaving its mathematical interpretation open. The critical question is whether an ordinary NF refutation could escape the encoded test. The audit therefore compares the definitions with two independent presentations of a proof, one using named variables and one using a finite list of justified facts inside the set theory.
+
+\subt{What the comparison established}
+{\tabstyle\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{ink}}p{.23\linewidth}X@{}}
+\toprule
+Theory & The premises are the eight specified set axioms and every pure instance of Separation with parameters. The calculus has no Replacement rule.\\
+Derivability & The conclusion asserts existence of a finite first-order refutation tree for the premises together with the denial of the goal.\\
+NF & Full extensionality covers empty objects. Comprehension admits arbitrary finite stratified formulas with parameters. The logic applies to every formula.\\
+Consistency & A new Lean theorem proves, within the object theory, equivalence to the absence of a finite enumeration of lines justified by the 55 clauses. The enumeration and dependency levels are internal.\\
+\bottomrule
+\end{tabularx}}
+\subt{What remains a mathematical argument}
+Pages 5 and 6 give an explicit comparison with a primitive recursive numerical proof predicate. The comparison covers nonstandard models. The new Lean files prove the finite-enumeration comparison and the external syntax translations. They do not separately formalize that entire numerical comparison inside Zermelo set theory.
+
+The notation $\ZC$ varies. Here $\T$ includes Foundation. Page 7 gives a separate argument for the arithmetic conclusion when Foundation is omitted. The original Lean declaration retains Foundation.
+\key{Scope of the conclusion.} One finite first-order derivation establishes the entire closed sentence. The implication $\Con(\T)\to\Con(\NF)$ follows as a separate consequence.
+\src{The \href{\repo}{source tree} is pinned to \oid. This AI-assisted audit checks the encoding separately from the main deduction. No third-party peer review is claimed.}
+\newpage
+\topic{02\quad THE LEFT SIDE}{Which set theory proves the sentence?}
+\subt{The first-order axioms}
+The language of \id{PureZC} has equality and a single binary membership relation. Its terms in the axioms are variables. The eight entries of \id{SetAx.Base} are Extensionality, Empty Set, Pairing, Union, Power Set, Infinity, Foundation and Choice. Infinity supplies a set containing $\varnothing$ and closed under $x\mapsto x\cup\{x\}$. Foundation asserts that every nonempty set has an $\in$-minimal member. No axiom of transitive containment or Replacement occurs.
+
+\key{Separation.} For an arbitrary pure formula $q$ and parameters $\vec a$, the scheme gives
+\[
+  \forall A\,\exists B\,\forall x\,
+       \bigl(x\in B\ \longleftrightarrow\ x\in A\land q(x,\vec a)\bigr).
+\]
+In the syntax, variables 0 and 1 are reserved for $A,B$. The translation shifts the names of both free and bound variables in $q$ by two. Its original input 0 becomes 2. The other free variables are interpreted under arbitrary valuations. This supplies the full scheme, including formulas with unbounded quantifiers.
+
+\key{Choice.} The code requires a set $F$ such that for each nonempty $x\in A$ there is a $y\in x$ satisfying $\langle x,z\rangle\in F\leftrightarrow z=y$ for all $z$. It allows irrelevant entries outside this domain. Separate from $F$ the pairs with $x\in A$ and $z\in x$ to obtain an ordinary choice graph. Conversely, apply ordinary Choice to the nonempty members of $A$. Both directions use Separation alone in addition to the elementary set operations.
+
+\subt{The turnstile denotes a finite deduction}
+The definition of $\mathrm{Proves}(T,p)$ is a closed tree with empty initial branch. A fork splits on the truth value of one ground atom. A leaf points to an allowed clause whose literals all have their opposites on that branch. The clauses implement equality, membership congruence, evaluation, instances of premises and denial of the goal. Existential witnesses have finite argument vectors. Unlisted variables keep their original parameter names.
+
+The calculus has checked soundness and completeness. The completeness proof constructs a quotient of ground terms from an open assignment. It returns a proof of the finite-tree predicate in Lean's proposition universe. A printable proof tree was not extracted. Completeness is used in Lean's metatheory, with no completeness axiom added to $\T$. The theorem \id{zc_single_fragment} also confines the derivation to a finite list of actual axioms.
+
+\subt{Auxiliary symbols}
+Every pure model expands by interpreting the auxiliary zero and pair as the empty set and the Kuratowski pair. Purification eliminates these symbols. The checked theorem \id{pure_iff} transfers derivability in both directions. In particular, the formula tested on the right is pure and closed. No pair interpretation is an additional hypothesis of the final theorem.
+\src{\id{ZF/Theory.lean}, \id{ZF/TheoryPure.lean}, \id{ZF/TheoryErase.lean}, \id{ZF/ProofRules.lean}, \id{ZF/ProofSound.lean}, \id{ZF/Proof.lean} and \id{ZF/Conclusion.lean}.}
+\newpage
+\topic{03\quad THE TARGET THEORY}{Does the calculus cover ordinary NF?}
+\subt{Nonlogical axioms}
+The benchmark is Quine's single-sorted set theory with full extensionality and stratified comprehension [1]. Extensionality in the code states
+\[
+  \forall y\,\forall z\,\bigl((\forall x\,(x\in y\leftrightarrow x\in z))\to y=z\bigr).
+\]
+The converse follows from equality replacement. There is no nonemptiness condition on $y,z$. Thus two objects with no members coincide, excluding the weakening used for urelements in NFU. Choice and Foundation belong only to the proving theory.
+
+For every stratified matrix $\varphi$, every designated variable $x$ and a fresh result variable $y$, the axiom gives
+\[
+  \exists y\,\forall x\,\bigl(x\in y\leftrightarrow\varphi(x,\vec a)\bigr).
+\]
+A common level assignment satisfies $\ell(u)=\ell(v)$ at $u=v$ and $\ell(v)=\ell(u)+1$ at $u\in v$. A binder can choose a new local level. Integer labels can be shifted above zero because only finitely many occur. The new lemmas \id{Wff.integer_iff} and \id{Wff.strat} establish both comparisons with the indexed syntax.
+
+\subt{Capture and identification of parameters}
+In the indexed matrix, under $d$ further binders, indices below $d$ are fixed. An original free index $d+j$ maps to $d$ if $j$ designates $x$, and to $d+j+2$ otherwise. Slot $d+1$, reserved for $y$, never occurs in the translated matrix. This also handles vacuous $x$ and nested binders.
+
+A useful stress test is $\{x\mid x\in a\lor x=a\}$. Its displayed matrix would give $a$ incompatible types. First use the stratified $x\in a\lor x=b$, then identify $b$ with $a$ by substitution. The audit derives the set with the identified parameter and separately proves that its matrix has no strict stratification. In general, splitting the free parameter occurrences and then identifying them covers weak stratification. The designated variable $x$ stays bound. The Russell matrix $x\notin x$ fails the stratification test.
+
+\subt{Ordinary classical reasoning}
+A named-variable natural deduction calculus was defined separately. Its translation preserves every deduction with open hypotheses, including both universal rules, both existential rules, equality replacement and arbitrary capture-free substitutions. Universal closure follows by generalizing free parameters. In the indexed calculus $\forall$ abbreviates $\neg\exists\neg$. Existential elimination raises the entire context and the conclusion, so a fresh witness cannot escape.
+
+The Lean theorem \id{NamedAudit.refutation} sends every named refutation to an indexed one. A separate Boolean checker accepts a finite tree for exactly the derivable indexed sequents. These are external results. Pages 4--6 address internal lengths.
+The Boolean stratification search is complete. Compress all labels appearing in a finite typing into increasing ranks. Equality and adjacent occupied levels survive the compression. Thus a search bounded by the free-slot width plus the number of binders suffices.
+\src{\id{NF/Calculus.lean}, \id{NF/Embed.lean}, \id{NF/Standard.lean}. New checks appear in \id{NamedTranslation.lean}, \id{LogicalTests.lean} and \id{FiniteWitness.lean}.}
+\newpage
+\topic{04\quad THE MAIN ENCODING TEST}{Can a closed table miss a proof?}
+Fix an admissible coding. It has a set $H$ containing $0=\varnothing$ and a binary injection $c:H^2\to H$ avoiding zero. The coded operation extends to other arguments by the tagged Kuratowski pair $\langle H,\langle x,y\rangle\rangle$. Foundation keeps the latter outside $H$. The code includes a proof that admissible systems exist.
+
+A table is a set of tagged facts. There are eleven tags. Even when raw payloads coincide, the outer tag differentiates, for instance, an environment from a formula. The tags use $\overline{0}=0$ and \mbox{$\overline{k+1}=c(\bar k,0)$}. The forbidden fact is precisely
+\[
+ \bad=c(\bar 9,c(0,0))\qquad\text{meaning}\qquad [\,]\vdash_{\DB}\bot .
+\]
+For this coding the test is $\exists B\,(\Closed(B)\land\bad\notin B)$. A closed table may contain extra facts. Closure imposes the following obligations.
+
+{\tabstyle\small\begin{tabularx}{\linewidth}{@{}l r X@{}}
+\toprule
+\textbf{Clauses}&\textbf{Count}&\textbf{Function}\\ \midrule
+1--13 & 13 & Numerals, formulas, contexts, membership and inclusion\\
+14--19 & 6 & Environment constructors\\
+20--29 & 10 & Evaluation of variable maps, including the $j\ne i$ case\\
+30--41 & 12 & Renaming, context transport and stratification\\
+42--55 & 14 & Deduction rules, ending in extensionality and comprehension\\
+\bottomrule
+\end{tabularx}}
+
+\subt{A separately checked equivalence}
+The new predicate asks for a list of $n$ lines with range $P$, and a level bound $L$, where $n,L\in\omega$ of the model. Each line $(i,x)$ has $i<L$. It must follow by a single enabled rule with all premises among facts of levels $j<i$. Listing order can be arbitrary and entries may repeat. Sorting by level yields an ordinary deduction. Formally, a step fires at $x$ if it is false that every enabled rule concludes a fact different from $x$.
+
+\key{From closure to exclusion.} If a line is absent from $B$, separate the offending levels from $L$ and choose a minimal one. All premises of that line belong to $B$. Closure gives its conclusion, a contradiction. This uses the model's own Foundation, even if its membership relation is externally ill-founded.
+
+\key{From exclusion to closure.} Separate from the least pair-closed domain the facts with internally finite labelled derivations. For any rule, unite its finitely many premise derivations and place the conclusion at the maximum of their level bounds, using level zero in the premise-free case. The new bound is its successor. The Lean proof checks all 55 cases and constructs an internal enumeration by induction under adjoining one element. Thus this set is closed, and absence of a listed refutation makes it omit $\bad$.
+After quantifying over codings and eliminating auxiliary symbols, Lean proves
+\[
+    \T\ \vdash\ 
+    \id{NFConsistency}\ \longleftrightarrow\ \id{NoNumberedProof}.
+\]
+\src{\id{Ranked.lean} and \id{Numbered.lean} prove the comparison for each coding. The theorem \id{zc_numbered_iff} proves the purified biconditional in $\T$. \id{Endpoint.lean} also proves exclusion for every admissible coding.}
+\newpage
+\topic{05\quad ARITHMETIC COMPARISON}{From tables to numerical proof codes}
+\key{Mathematical argument in $\T$.} Fix a primitive recursive pairing
+\[
+ \pi(a,b)=1+(a+b)(a+b+1)/2+b.
+\]
+Every positive integer has a unique decomposition with both components smaller. Represent finite lists by zero and $\pi(\mathrm{head},\mathrm{tail})$. Use the pair trees on page 4 with $\pi$ as constructor, including the recursively formed tags $\bar k$.
+
+Let $\pf(p,t)$ check a nonempty list ending in $t$. Each line records a rule number, a tuple of arguments, indices of strictly earlier lines supplying its positive premises, and its conclusion. Check the instantiated terms for exact equality and enforce $j\ne i$ in clause 28. Malformed records fail. This test is primitive recursive because decoding, term formation and comparisons are bounded iterations or compositions of primitive recursive operations.
+
+\subt{No coding can hide the last line}
+For any admissible $H,c$ define $e(0)=\varnothing$ and $e(\pi(a,b))=c(e(a),e(b))$. Separate the graph inside $\omega\times H$ using finite initial-segment evaluations. Strong induction gives existence and uniqueness. Injectivity follows by comparing decompositions, using that $c$ is injective and avoids zero. Its range is exactly the least pair-closed domain by induction and closure. This construction needs no Replacement.
+
+For every closed $B$, induction on lines proves $\pf(p,t)\Rightarrow e(t)\in B$. Conversely separate the set
+\[
+ B_*=\{z\in H\mid \exists p,t\in\omega\;(\pf(p,t)\land z=e(t))\}.
+\]
+To verify closure, consider any enabled rule. Each variable occurs in a positive premise, except that the five premise-free clauses have no variables. Decomposition of an encoded premise therefore puts every argument in the range of $e$, even though the rule quantifiers range over all sets. Decode the arguments, reflect the inequality by injectivity, concatenate the premise proofs with adjusted indices, and append the conclusion. Thus $B_*$ is closed. With $b$ the numerical code of $\bad$, the test is equivalent to $\neg\exists p\in\omega\,\pf(p,b)$.
+
+\subt{Why a nonstandard length cannot escape}
+Both inductions take place in the proving theory. A model may regard a list as finite although no standard numeral measures its length. The inductions still apply to its own indices. All needed evaluation graphs are bounded by products of $\omega$ and fixed sets or their power sets. No set of all external finite proofs is assumed to exist inside that model.
+
+The earlier result \id{zc_each_bound} alone would give one proof for each external depth. The actual conclusion \id{zc_con_nf} instead follows from the internal comparison, games, basis, model and soundness theorems. Its type contains no depth parameter or standardness assumption. The export dependency check confirms that this derivation does not use the external graph theorem, the individual depth proofs or the result restricted to models with standard $\omega$.
+\src{The set construction and the numerical comparison on this page are a mathematical argument. \id{ZF/Rules.lean}, \id{NF/LeastStep.lean} and the accompanying \id{clauses.txt} give the precise finite rule inventory.}
+\newpage
+\topic{06\quad READING THE NUMERICAL PROOFS}{Do the 55 clauses prove exactly NF?}
+The remaining comparison is between a list accepted by $\pf$ and an ordinary indexed deduction. Interpret the following inductions inside $\T$. At each line maintain the indicated meaning of its judgment, together with the well-formedness of every argument in its own sort.
+
+\subt{Decoding a successful run}
+\key{Syntax and maps.} The first 13 clauses generate exactly unary numerals, the five formula constructors, contexts, membership in contexts and inclusion. Lists can contain duplicates. Each environment of clauses 14--19 denotes a total map. Clauses 20--29 evaluate it. Writing $m$ for a previous map, the actions are
+\[
+\begin{array}{lll}
+ \text{zero}(j)=0,&
+ \text{put}(a,m)(0)=a,&\text{put}(a,m)(j+1)=m(j),\\
+ \text{raise}(j)=j+1,&
+ \text{lift}(m)(0)=0,&\text{lift}(m)(j+1)=m(j)+1,\\
+ \delta_i(i)=0,&
+ \text{inst}_i(0)=i,&\text{inst}_i(j+1)=j.
+\end{array}
+\]
+The remaining case is $\delta_i(j)=j+2$ for $j\ne i$. Within a sort the constructors are disjoint and injective. For example, an application of a lifted environment to a successor certifies the underlying application to the predecessor. Thus a malformed map cannot be introduced by omitting a separate well-formedness premise.
+
+\key{Renaming and stratification.} Clauses 30--36 apply the same map to a formula and to the context. Entering a binder lifts the map. Clauses 37--41 impose the level equations, share the same assignment across an implication, and push one independently chosen level at a binder.
+
+\key{Deductions.} Clauses 42--49 are hypothesis, weakening, substitution, cut, explosion, reductio and implication introduction and elimination. Clauses 50--51 instantiate an existential or discharge a raised fresh-variable case. Clauses 52--53 give reflexivity and replacement in an arbitrary formula. The last two supply the precise axioms on page 3. Where a separate syntax check is absent, inversion of an earlier well-formed formula or context supplies it. For instance, reductio recovers $p$ from the head $p\to\bot$ of the premise context.
+
+\subt{Compiling a deduction in the other direction}
+Traverse its finite proof tree from leaves up. Emit the needed syntax, context, application and renaming facts by structural recursion. For substitution, one prefix through the largest free slot in the source context and conclusion suffices. Encode it by iterated \emph{put} over zero. Record the finitely many binder levels separately. Append the corresponding deduction clause. This constructs a checked list.
+
+To read indices as names, keep an ordered stack of the active binders. An index below the stack length selects a binder. A larger index, decreased by the stack length, selects a free name. Choose each new binder above all names currently in use. Lifting is then capture-free substitution up to renaming, and raising realizes the eigenvariable condition. Page 3 gives the checked translation in the opposite direction.
+
+Consequently $\neg\exists p\,\pf(p,b)$ has the ordinary arithmetical consistency meaning. This last internal comparison is a paper proof.
+\newpage
+\topic{07\quad SCOPE AND REPRODUCTION}{What if ZC omits Foundation?}
+Two conventions occur even in lecture notes by the same author [2,3]. The exact Lean result uses $\T$, including Foundation. Write $\Tb$ for the same theory with Foundation deleted, retaining full Separation, Choice and von Neumann Infinity.
+
+\subt{An arithmetic corollary for $\Tb$}
+The following is a separate paper argument. Work in $\Tb$. Define $W$ by
+\[
+ x\in W\quad\Longleftrightarrow\quad
+ \exists T\,\bigl(x\in T\ \land\ T\text{ is transitive and well-founded under }\in\bigr).
+\]
+Well-founded means every nonempty subset of $T$ has an $\in$-minimal element. $W$ is a definable transitive class. A finite union of witnessing sets is another witness domain. Given a nonempty subset of the union, intersect it with one domain it meets. A minimal element of this intersection remains minimal in the whole subset by transitivity.
+
+If $T$ is a witness domain and $A$ is a set of subsets of $T$, then $T\cup A$ is transitive and well-founded. A subset meeting $T$ is handled as before. In a subset disjoint from $T$, every member is minimal since all its elements lie in $T$. In particular one may adjoin any subset of $T$ as one new member. This gives Pairing and Union. For $x\in T$, first add all subsets of $x$, then adjoin $\mathcal P(x)$ itself. Thus $W$ has the full power set of each of its members.
+
+Separation in $W$ follows by relativizing each formula and using ambient Separation. A choice graph for $A\in W$ can be restricted to $A\times\bigcup A$, so it belongs to $W$. Foundation holds there by definition. The least inductive set $\omega$ is transitive and well-ordered by membership, by the ordinary induction proof using Separation. The transitive witness $\omega\cup\{\omega\}$ puts $\omega$ in $W$. Transitivity and minimality show that its natural numbers are exactly the ambient ones.
+
+Relativize a finite $\T$ deduction of the arithmetic sentence on page 5 to $W$. Arithmetic is absolute because $\omega$ and the finite computations agree. Thus the arithmetic conclusion transfers to $\Tb$. The archived Lean proof retains Foundation.
+
+\subt{Checks and sources}
+{\small All 241 pinned source modules and six new modules compiled at trust level zero. The exported selection passed Lean in default and paranoid modes, nanoDa, lean4lean, con-ron and con-leche. The controls separately substituted the natural number zero for the proof of the original theorem and for the proof of the new equivalence. All six configurations rejected each alteration. NanoDa stopped on a definitional equality assertion in both tests. These were local replays. The \href{https://github.com/zaljohar/ZF_F/actions/runs/50374606136}{earlier sandbox run} covers the original project. Only \id{propext}, \id{Classical.choice} and \id{Quot.sound} occur in the main theorem's Lean axiom report.\par}
+{\footnotesize
+[1] T. Forster, \href{https://plato.stanford.edu/entries/quine-nf/}{\emph{Quine's New Foundations}}, Stanford Encyclopedia of Philosophy, revised 2025.\par
+[2] H. M. Friedman, \href{https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/INC1InvToMath042512-1oql7bb.pdf}{\emph{Incompleteness I}}, section on the ZFC axioms. Foundation is retained.\par
+[3] H. M. Friedman, \href{https://cpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/VIGRE050903-25g4l7w.pdf}{\emph{Adventures in the Foundations of Mathematics}}, Lecture 3, 2003. Foundation is deleted.\par}
+\end{document}
+

@@ -1,0 +1,85 @@
+name: ZC NF encoding audit
+'on':
+  push:
+    branches: [zc-sandbox-audit]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  encoding:
+    name: NF encoding, kernel replays and sandboxed comparison
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    defaults:
+      run:
+        working-directory: ZC-NF-Encoding-Audit
+        shell: bash
+    env:
+      JOBS: '2'
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - name: Check out the triggering commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install pinned Lean 4.36.0 and Bubblewrap
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/encoding" "$RUNNER_TEMP/lean"
+          echo "AUDIT_OUT=$RUNNER_TEMP/encoding" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          test "$(tr -d '[:space:]' <lean-toolchain)" = 'leanprover/lean4:v4.36.0'
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends bubblewrap zstd
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 4 --output lean.tar.zst \
+            https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
+          echo '2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst --strip-components=1 -C lean
+          sha256sum lean.tar.zst > encoding/toolchain.sha256
+          rm lean.tar.zst
+
+      - name: Verify inputs, checker binaries, 55 clauses and three mutation tests
+        run: bash verify.sh inputs 2>&1 | tee "$AUDIT_OUT/inputs.log"
+
+      - name: Compile 241 original and six audit modules at trust level zero
+        run: bash verify.sh build
+
+      - name: Check theorem types, permitted axioms and proof dependencies
+        run: bash verify.sh inspect
+
+      - name: Replay the pinned audit export with six checker configurations
+        run: bash verify.sh replay
+
+      - name: Reject altered proofs of the main theorem and the new equivalence
+        run: bash verify.sh controls
+
+      - name: Rebuild Endpoint in the sandbox and compare four statements
+        run: |
+          bash verify.sh compare
+          echo 'All 247 modules, 55 rules, proof dependencies, six replays, both negative controls and the sandboxed comparison passed.' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Identify the revision and hash the evidence
+        if: always()
+        env:
+          AUDIT_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/encoding"
+          cd "$RUNNER_TEMP/encoding"
+          printf '%s\n%s\n%s\n' "$AUDIT_STATUS" "$GITHUB_SHA" \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT" > result.txt
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+
+      - name: Retain the proof, statements and logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: zc-encoding-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/encoding
+          if-no-files-found: error
+          retention-days: 30

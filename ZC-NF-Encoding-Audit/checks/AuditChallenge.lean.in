@@ -1,0 +1,43 @@
+import NF.Omega
+import ZF.CodeSound
+
+/- Statement template for Lake Comparator. The four omitted proof bodies
+   are challenge holes. Never import this file into a solution. -/
+set_option maxRecDepth 64000
+set_option maxHeartbeats 16000000
+open ZF ZF.Code ZF.Code.Finite ZF.Code.Compile ZF.SetAx
+
+namespace ZF.Code.Finite.Ranked
+variable {M : Type} (s : Str M)
+def Entry (P i x : M) := s.mem (s.pair i x) P
+def Before (P i x : M) := ∃ j, s.mem j i ∧ Entry s P j x
+def Fires (P i x : M) :=
+  ¬ Step s (facts s (Before s P i)) (facts s (fun z => z ≠ x))
+end ZF.Code.Finite.Ranked
+
+namespace ZF.Code.Finite.Numbered
+open Ranked
+variable {M : Type} (s : Str M)
+def Listed (P : M) :=
+  ∃ n f, Stage.Num s n ∧
+    (∀ u, s.mem u f → ∃ j z, u = s.pair j z ∧ s.mem j n) ∧
+    (∀ j, s.mem j n → ∃ z, Entry s f j z ∧ ∀ w, Entry s f j w → w = z) ∧
+    (∀ z, s.mem z P ↔ ∃ j, s.mem j n ∧ Entry s f j z)
+def Proof (x : M) :=
+  ∃ P L i, Listed s P ∧ Stage.Num s L ∧
+    (∀ y, s.mem y P → ∃ j z, y = s.pair j z) ∧
+    (∀ j z, Entry s P j z → s.mem j L ∧ Fires s P j z) ∧
+    Entry s P i x
+def NoProofs := ¬ Proof s (bad s)
+def sentence : Sentence NoProofs := by reify_fo
+def NoNumberedProof := purify (existsCoding sentence.form)
+theorem zc_numbered_iff : Proves PureZC (bic NFConsistency NoNumberedProof) := by sorry
+end ZF.Code.Finite.Numbered
+
+theorem ZCNF.zc_con_nf : Proves PureZC NFConsistency := by sorry
+namespace EncodingAudit
+open ZF.Code.Finite.Numbered
+def AllNumbered := purify (guardAll sentence.form)
+theorem zc_numbered : Proves PureZC NoNumberedProof := by sorry
+theorem zc_all_numbered : Proves PureZC AllNumbered := by sorry
+end EncodingAudit
