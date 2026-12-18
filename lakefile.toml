@@ -1,6 +1,9 @@
-name = "ZFF"
+name = "SmallNF"
 version = "0.1.0"
-defaultTargets = ["ZFF"]
+defaultTargets = ["SmallNF"]
 
 [[lean_lib]]
 name = "ZFF"
+
+[[lean_lib]]
+name = "SmallNF"

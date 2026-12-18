@@ -1,7 +1,7 @@
 import Init
 
 /-!
-# Semantics of the user's ZF_F
+# First-order definability for pure membership
 
 `Pure B n φ` is a derivation of first-order definability in a context
 of n variables. Terms are parameters or projections. Each quantifier
@@ -10,7 +10,7 @@ formulas depending on the value of a bound variable is not allowed.
 
 The only nonlogical predicate available to these derivations is B.mem.
 The constant S is permitted as a parameter, just like every other
-element of the model. The external relation F occurs only in Models.
+element of the model.
 -/
 
 namespace ZFF
@@ -126,60 +126,5 @@ theorem overlap (ha : Term n a) (hb : Term n b) :
   exact Pure.and (Pure.mem .here (Term.up ha)) (Pure.mem .here (Term.up hb))
 
 end Pure
-
-/-- ZF in the pure membership language, with parameters. The empty-set
-axiom also ensures that the carrier is inhabited. -/
-structure ZF (B : Base M) : Prop where
-  ext : ∀ x y, (∀ z, B.mem z x ↔ B.mem z y) → x = y
-  empty : ∃ a, ∀ x, ¬ B.mem x a
-  pair : ∀ a b, ∃ p, Pair B a b p
-  union : ∀ a, ∃ b, ∀ y, B.mem y b ↔ ∃ x, B.mem x a ∧ B.mem y x
-  power : ∀ x, ∃ p, ∀ y, B.mem y p ↔ Sub B y x
-  infinity : ∃ i, (∃ e, B.mem e i ∧ ∀ x, ¬ B.mem x e) ∧
-    ∀ x, B.mem x i → ∃ y, B.mem y i ∧ ∀ z, B.mem z y ↔ B.mem z x ∨ z = x
-  foundation : ∀ a, (∃ y, B.mem y a) → ∃ x, B.mem x a ∧ ¬ Overlap B x a
-  sep : ∀ (a : M) (φ : M → Prop), Pure B 1 (fun ρ => φ ρ.1) →
-    ∃ b, ∀ x, B.mem x b ↔ B.mem x a ∧ φ x
-  repl : ∀ (a : M) (φ : M → M → Prop), Pure B 2 (fun ρ => φ ρ.2.1 ρ.1) →
-    (∀ x, B.mem x a → ∃ y, φ x y ∧ ∀ z, φ x z → z = y) →
-    ∃ b, ∀ y, B.mem y b ↔ ∃ x, B.mem x a ∧ φ x y
-
-namespace ZF
-variable {B : Base M}
-
-theorem compose (h : ZF B) (s A D' : M) :
-    ∃ C, ∀ c, B.mem c C ↔ B.mem c s ∧ ∃ u v, B.mem u A ∧ B.mem v D' ∧
-      ∃ x y z, Pair B x y u ∧ Pair B y z v ∧ Pair B x z c := by
-  apply h.sep s (fun c => ∃ u v, B.mem u A ∧ B.mem v D' ∧
-    ∃ x y z, Pair B x y u ∧ Pair B y z v ∧ Pair B x z c)
-  exact .ex (.ex (.and (.mem .v1 (.param A)) (.and (.mem .v0 (.param D'))
-    (.ex (.ex (.ex (.and (.pair .v2 .v1 .v4)
-      (.and (.pair .v1 .v0 .v3) (.pair .v2 .v0 .v5)))))))))
-
-theorem filterOverlap (h : ZF B) (s : M) :
-    ∃ J, ∀ p, B.mem p J ↔ B.mem p s ∧ ∃ x y, Pair B x y p ∧ Overlap B x y := by
-  apply h.sep s (fun p => ∃ x y, Pair B x y p ∧ Overlap B x y)
-  exact .ex (.ex (.and (.pair .v1 .v0 .v2) (.overlap .v1 .v0)))
-
-end ZF
-
-/-- Seven extra axioms. Individual variables range over the whole
-ambient carrier. In particular Surj ranges over *all* internal subsets. -/
-structure Models (B : Base M) (S : M) (F : M → M → Prop) : Prop where
-  zf : ZF B
-  D : ∀ x, (∃ y, F x y) ↔ B.mem x S
-  CD : ∀ x y, F x y → Sub B y S
-  I : ∀ a b c d, F a b → F c d → (a = c ↔ b = d)
-  Surj : ∀ y, Sub B y S → ∃ x, F x y
-  U : ∀ a, Sub B a S → ∃ b, ∀ y, B.mem y b ↔ ∃ x z, B.mem x a ∧ F x z ∧ B.mem y z
-  UC : ∀ A D', Sub B A S → Sub B D' S → ∃ C, ∀ c, B.mem c C ↔
-    ∃ a b u v w, B.mem a A ∧ B.mem b D' ∧ F a u ∧ F b v ∧ F c w ∧
-    ∃ x y z, Pair B x y u ∧ Pair B y z v ∧ Pair B x z w
-  UIRS : ∃ J, ∀ x, B.mem x J ↔ ∃ y a b, F x y ∧ Pair B a b y ∧
-    ∃ u v, F a u ∧ F b v ∧ ∃ c, B.mem c u ∧ B.mem c v
-
-/-- Semantic model existence at the chosen universe. -/
-def HasModel : Prop :=
-  ∃ (M : Type u) (B : Base M) (S : M) (F : M → M → Prop), Models B S F
 
 end ZFF

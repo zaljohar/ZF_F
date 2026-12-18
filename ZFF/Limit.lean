@@ -126,12 +126,5 @@ def strategy (h : ∀ i, Wins (B i) (S i) (P i) i (Board.nil (M i))) :
   valid s := valid_lift D B S P s.boards (fun i => (s.won i).valid)
   step := advance D B S P
 
-theorem power (h : ∀ i x, (B i).mem x (P i) ↔ Sub (B i) x (S i)) :
-    ∀ x, (base D B).mem x (mk D P) ↔ Sub (base D B) x (mk D S) := by
-  intro x
-  obtain ⟨x,rfl⟩ := surj D x
-  rw [mem_mk,sub_mk,← D.iff]
-  exact D.mono D.top fun i _ => h i (x i)
-
 end Limit
 end ZFF

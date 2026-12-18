@@ -6,6 +6,9 @@ import Std
 A page is a catalogue of all previous vertices. The disjoint sum defining
 a new page retains the old catalogue and appends all possible new entries.
 A label from the previous page can be used to tag the image of a vertex.
+Only a finite list of older neighbours is stored. The back-and-forth
+maintains finiteness of contacts with previously matched vertices on
+each side above its current frontier.
 -/
 namespace ZFF.Universal
 universe u
@@ -13,7 +16,7 @@ universe u
 structure Entry (C A : Type u) where
   shade : C
   label : Nat ⊕ A
-  accepts : A → Prop
+  accepts : List A
 
 def Page (C : Type u) : Nat → Type u
   | 0 => PEmpty
@@ -59,7 +62,7 @@ def readTag (x : W C) : Option (W C) :=
   x.data.label.elim (fun _ => none) (fun j => some (readPage x.time j))
 
 def names (x y : W C) : Prop :=
-  ∃ j : Page C x.time, readPage x.time j = y ∧ x.data.accepts j
+  ∃ j : Page C x.time, readPage x.time j = y ∧ j ∈ x.data.accepts
 
 theorem names_lt {x y : W C} (h : names x y) : y.time < x.time := by
   obtain ⟨j,rfl,_⟩ := h
@@ -77,19 +80,58 @@ theorem same {x y : W C} (h : x.time = y.time) : ¬ edge K x y := by
 theorem symm (ks : ∀ a b, K a b → K b a) {x y : W C} (h : edge K x y) :
     edge K y x := ⟨ks _ _ h.1,h.2.symm⟩
 
-def born (n : Nat) (c : C) (tag : Nat ⊕ Page C n) (P : W C → Prop) : W C :=
-  ⟨n,⟨c,tag,fun j => P (readPage n j)⟩⟩
+/-- The older neighbours of any vertex occur in a finite list. -/
+theorem earlier_neighbours (x : W C) :
+    ∃ L : List (W C), ∀ y, y.time ≤ x.time → edge K x y → y ∈ L := by
+  refine ⟨x.data.accepts.map (readPage x.time),?_⟩
+  rintro y ty ⟨_,⟨j,hj,hm⟩|h⟩
+  · exact List.mem_map.mpr ⟨j,hm,hj⟩
+  · exact False.elim ((Nat.not_lt.mpr ty) (names_lt h))
 
-theorem born_spec (n : Nat) (c : C) (tag : Nat ⊕ Page C n) (P : W C → Prop)
-    (w : W C) (hw : w.time < n) :
-    edge K (born n c tag P) w ↔ K c (color w) ∧ P w := by
+private theorem links (n : Nat) (L : List (W C)) (P : W C → Prop) :
+    ∃ J : List (Page C n), ∀ w, w.time < n →
+      ((∃ j, readPage n j = w ∧ j ∈ J) ↔ w ∈ L ∧ P w) := by
+  induction L with
+  | nil => exact ⟨[],by simp⟩
+  | cons x L ih =>
+    obtain ⟨J,hJ⟩ := ih
+    by_cases h : x.time < n ∧ P x
+    · obtain ⟨i,hi⟩ := listed n x h.1
+      refine ⟨i::J,fun w hw => ?_⟩
+      constructor
+      · rintro ⟨j,hj,hmem⟩
+        rcases List.mem_cons.mp hmem with rfl|t
+        · obtain rfl := hi.symm.trans hj
+          exact ⟨List.mem_cons_self ..,h.2⟩
+        · obtain ⟨hw,hp⟩ := (hJ w hw).mp ⟨j,hj,t⟩
+          exact ⟨List.mem_cons_of_mem _ hw,hp⟩
+      · rintro ⟨hw',hp⟩
+        rcases List.mem_cons.mp hw' with rfl|t
+        · exact ⟨_,hi,List.mem_cons_self ..⟩
+        · obtain ⟨j,hj,hmem⟩ := (hJ w hw).mpr ⟨t,hp⟩
+          exact ⟨_,hj,List.mem_cons_of_mem _ hmem⟩
+    · refine ⟨J,fun w hw => (hJ w hw).trans ?_⟩
+      constructor
+      · exact fun t => ⟨List.mem_cons_of_mem _ t.1,t.2⟩
+      · rintro ⟨hw',hp⟩
+        rcases List.mem_cons.mp hw' with rfl|t
+        · exact False.elim (h ⟨hw,hp⟩)
+        · exact ⟨t,hp⟩
+
+private theorem born (n : Nat) (c : C) (tag : Nat ⊕ Page C n)
+    (L : List (W C)) (P : W C → Prop) :
+    ∃ y : W C, color y = c ∧ y.time = n ∧
+      readTag y = tag.elim (fun _ => none) (fun j => some (readPage n j)) ∧
+      ∀ w, w.time < n → (edge K y w ↔ K c (color w) ∧ w ∈ L ∧ P w) := by
+  obtain ⟨J,hJ⟩ := links n L P
+  let y : W C := ⟨n,⟨c,tag,J⟩⟩
+  refine ⟨y,rfl,rfl,rfl,?_⟩
+  intro w hw
   constructor
-  · rintro ⟨hc,⟨j,rfl,hp⟩|h⟩
-    · exact ⟨hc,hp⟩
-    · exact False.elim (Nat.lt_asymm hw (names_lt h))
-  · rintro ⟨hc,hp⟩
-    obtain ⟨j,rfl⟩ := listed n w hw
-    exact ⟨hc,.inl ⟨j,rfl,hp⟩⟩
+  · rintro ⟨hc,e|e⟩
+    · exact ⟨hc,(hJ w hw).mp e⟩
+    · exact False.elim (Nat.lt_asymm hw (names_lt e))
+  · exact fun h => ⟨h.1,.inl ((hJ w hw).mpr h.2)⟩
 
 theorem cutoff (L : List (W C)) : ∃ n, ∀ x ∈ L, x.time < n := by
   induction L with
@@ -106,8 +148,9 @@ theorem fresh (_ks : ∀ a b, K a b → K b a) (c : C) (L : List (W C))
     (P : W C → Prop) :
     ∃ v, color v = c ∧ v ∉ L ∧ ∀ w, w ∈ L → (edge K v w ↔ K c (color w) ∧ P w) := by
   obtain ⟨n,hn⟩ := cutoff L
-  exact ⟨born n c (.inl 0) P,rfl,fun h => Nat.lt_irrefl n (hn _ h),
-    fun w hw => born_spec K n c _ P w (hn w hw)⟩
+  obtain ⟨v,hv,ht,_,he⟩ := born K n c (.inl 0) L P
+  refine ⟨v,hv,fun h => (Nat.ne_of_lt (hn _ h)) ht,fun w hw => ?_⟩
+  exact (he w (hn w hw)).trans ⟨fun h => ⟨h.1,h.2.2⟩,fun h => ⟨h.1,hw,h.2⟩⟩
 
 theorem fresh_copy (ks : ∀ a b, K a b → K b a) (L : List (W C)) (v : W C) :
     ∃ u, u ≠ v ∧ u ∉ L ∧ color u = color v ∧ ∀ w ∈ L, edge K u w ↔ edge K v w := by
@@ -154,15 +197,22 @@ structure Match (R : C → C → Prop) (T : W C → W C → Prop) : Prop where
   adj : ∀ {x y z w}, T x y → T z w → (edge K x z ↔ edge K y w)
 
 
-private structure Part (R : C → C → Prop) where
+/-- Only unmatched vertices on or above the frontier need this invariant. -/
+private def Sparse (n : Nat) (T : W C → W C → Prop) : Prop :=
+  ∀ x, n ≤ x.time → (¬ ∃ y, T x y) →
+    ∃ L : List (W C), ∀ u v, T u v → edge K x u → u ∈ L
+
+private structure Part (R : C → C → Prop) (n r : Nat) where
   rel : W C → W C → Prop
   good : Match K R rel
   bound : ∃ m, ∀ x y, rel x y → x.time < m ∧ y.time < m
+  left : Sparse K n rel
+  right : Sparse K r (fun y x => rel x y)
 
 namespace Part
 variable {K} {R : C → C → Prop}
 
-private def flip (p : Part K R) : Part K (fun a b => R b a) where
+private def flip {n r : Nat} (p : Part K R n r) : Part K (fun a b => R b a) r n where
   rel x y := p.rel y x
   good := {
     colors := fun h => p.good.colors h
@@ -171,16 +221,18 @@ private def flip (p : Part K R) : Part K (fun a b => R b a) where
   bound := by
     obtain ⟨m,hm⟩ := p.bound
     exact ⟨m, fun _ _ h => (hm _ _ h).symm⟩
+  left := p.right
+  right := p.left
 
-private def includes (p q : Part K R) : Prop :=
+private def includes {n r i j : Nat} (p : Part K R n r) (q : Part K R i j) : Prop :=
   ∀ x y, p.rel x y → q.rel x y
 
-private def covers (n : Nat) (q : Part K R) : Prop :=
+private def covers {i j : Nat} (n : Nat) (q : Part K R i j) : Prop :=
   ∀ x, x.time = n → (∃ c, R (color x) c) → ∃ y, q.rel x y
 
 private theorem advance (ks : ∀ a b, K a b → K b a)
     (kr : ∀ a b c d, R a b → R c d → (K a c ↔ K b d))
-    (p : Part K R) (n : Nat) : ∃ q, p.includes q ∧ covers n q := by
+    {n r : Nat} (p : Part K R n r) : ∃ q : Part K R (n+1) r, p.includes q ∧ covers n q := by
   classical
   obtain ⟨m,hm⟩ := p.bound
   let k := m+n+1
@@ -189,23 +241,35 @@ private theorem advance (ks : ∀ a b, K a b → K b a)
   let want (x : W C) := x.time = n ∧ (∃ c, R (color x) c) ∧ ¬∃ y, p.rel x y
   have choose_image : ∀ x : W C, want x → ∃ y : W C,
       R (color x) (color y) ∧ y.time = k ∧ readTag y = some x ∧
-      ∀ u v, p.rel u v → (edge K x u ↔ edge K y v) := by
-    rintro x ⟨time,⟨c,hc⟩,_⟩
+      (∀ u v, p.rel u v → (edge K x u ↔ edge K y v)) ∧
+      ∀ z, z.time < k → edge K y z → ∃ u, p.rel u z := by
+    rintro x ⟨time,⟨c,hc⟩,free⟩
     obtain ⟨j,hj⟩ := listed k x (time ▸ nk)
+    obtain ⟨L,hL⟩ := p.left x (Nat.le_of_eq time.symm) free
+    let image (u : W C) := if h : ∃ v, p.rel u v then Classical.choose h else u
+    have maps (u v : W C) (h : p.rel u v) : image u = v := by
+      have e : ∃ v, p.rel u v := ⟨v,h⟩
+      exact (dite_eq_left e).trans ((p.good.one (Classical.choose_spec e) h).mp rfl)
     let P (v : W C) := ∃ u, p.rel u v ∧ edge K x u
-    refine ⟨born k c (.inr j) P,hc,rfl,congrArg some hj,?_⟩
-    intro u v huv
-    rw [born_spec K k c _ P v (Nat.lt_trans (hm _ _ huv).2 mk)]
-    constructor
-    · intro e
-      exact ⟨(kr _ _ _ _ hc (p.good.colors huv)).mp e.1,u,huv,e⟩
-    · rintro ⟨_,u',hu',e⟩
-      have eq := (p.good.one hu' huv).mpr rfl
-      exact eq ▸ e
+    obtain ⟨y,hy,ht,htag,he⟩ := born K k c (.inr j) (L.map image) P
+    refine ⟨y,hy.symm ▸ hc,ht,htag.trans (congrArg some hj),?_,?_⟩
+    · intro u v huv
+      rw [he v (Nat.lt_trans (hm _ _ huv).2 mk)]
+      constructor
+      · intro e
+        exact ⟨(kr _ _ _ _ hc (p.good.colors huv)).mp e.1,
+          List.mem_map.mpr ⟨u,hL u v huv e,maps u v huv⟩,u,huv,e⟩
+      · rintro ⟨_,_,u',hu',e⟩
+        have eq := (p.good.one hu' huv).mpr rfl
+        exact eq ▸ e
+    · intro z hz e
+      obtain ⟨u,hu,_⟩ := ((he z hz).mp e).2.2
+      exact ⟨u,hu⟩
   let f (x : W C) := if h : want x then Classical.choose (choose_image x h) else x
   have spec (x : W C) (h : want x) :
       R (color x) (color (f x)) ∧ (f x).time = k ∧ readTag (f x) = some x ∧
-      ∀ u v, p.rel u v → (edge K x u ↔ edge K (f x) v) := by
+      (∀ u v, p.rel u v → (edge K x u ↔ edge K (f x) v)) ∧
+      ∀ z, z.time < k → edge K (f x) z → ∃ u, p.rel u z := by
     simpa only [f, dite_eq_left h] using Classical.choose_spec (choose_image x h)
   let U (x y : W C) := p.rel x y ∨ want x ∧ f x = y
   have uq : Match K R U := by
@@ -235,10 +299,10 @@ private theorem advance (ks : ∀ a b, K a b → K b a)
         exact Option.some.inj he
     · rintro x y z w (h|⟨h,rfl⟩) (l|⟨l,rfl⟩)
       · exact p.good.adj h l
-      · have e := (spec z l).2.2.2 _ _ h
+      · have e := (spec z l).2.2.2.1 _ _ h
         exact ⟨fun a => symm K ks (e.mp (symm K ks a)),
           fun a => symm K ks (e.mpr (symm K ks a))⟩
-      · exact (spec x h).2.2.2 _ _ l
+      · exact (spec x h).2.2.2.1 _ _ l
       · exact iff_of_false (same K (h.1.trans l.1.symm))
           (same K ((spec x h).2.1.trans (spec z l).2.1.symm))
   have ub : ∃ b, ∀ x y, U x y → x.time < b ∧ y.time < b := by
@@ -249,7 +313,27 @@ private theorem advance (ks : ∀ a b, K a b → K b a)
     · have := h.1
       have := (spec x h).2.1
       omega
-  refine ⟨⟨U,uq,ub⟩,fun _ _ h => .inl h,?_⟩
+  have ul : Sparse K (n+1) U := by
+    intro z hz free
+    obtain ⟨L,hL⟩ := p.left z (by omega) (fun ⟨v,hv⟩ => free ⟨v,.inl hv⟩)
+    obtain ⟨D,hD⟩ := earlier_neighbours K z
+    refine ⟨L++D,?_⟩
+    rintro u v (h|⟨h,_⟩) e
+    · exact List.mem_append.mpr (.inl (hL u v h e))
+    · exact List.mem_append.mpr (.inr (hD u (Nat.le_trans (Nat.le_of_eq h.1) (by omega)) e))
+  have ur : Sparse K r (fun y x => U x y) := by
+    intro z hz free
+    obtain ⟨L,hL⟩ := p.right z hz (fun ⟨u,hu⟩ => free ⟨u,.inl hu⟩)
+    obtain ⟨D,hD⟩ := earlier_neighbours K z
+    refine ⟨L++D,?_⟩
+    rintro v u (h|⟨h,rfl⟩) e
+    · exact List.mem_append.mpr (.inl (hL v u h e))
+    · by_cases small : z.time < k
+      · obtain ⟨a,ha⟩ := (spec u h).2.2.2.2 z small (symm K ks e)
+        exact False.elim (free ⟨a,.inl ha⟩)
+      · exact List.mem_append.mpr (.inr (hD (f u)
+          (Nat.le_trans (Nat.le_of_eq (spec u h).2.1) (Nat.le_of_not_lt small)) e))
+  refine ⟨⟨U,uq,ub,ul,ur⟩,fun _ _ h => .inl h,?_⟩
   intro x hx hr
   by_cases h : ∃ y, p.rel x y
   · obtain ⟨y,hy⟩ := h
@@ -259,10 +343,10 @@ private theorem advance (ks : ∀ a b, K a b → K b a)
 
 private theorem both (ks : ∀ a b, K a b → K b a)
     (kr : ∀ a b c d, R a b → R c d → (K a c ↔ K b d))
-    (n : Nat) (p : Part K R) :
-    ∃ q : Part K R, p.includes q ∧ covers n q ∧ covers n q.flip := by
-  obtain ⟨a,ha,ca⟩ := advance ks kr p n
-  obtain ⟨b,hb,cb⟩ := advance ks (fun _ _ _ _ u v => (kr _ _ _ _ u v).symm) a.flip n
+    (n : Nat) (p : Part K R n n) :
+    ∃ q : Part K R (n+1) (n+1), p.includes q ∧ covers n q ∧ covers n q.flip := by
+  obtain ⟨a,ha,ca⟩ := advance ks kr p
+  obtain ⟨b,hb,cb⟩ := advance ks (fun _ _ _ _ u v => (kr _ _ _ _ u v).symm) a.flip
   refine ⟨b.flip, fun x y h => hb y x (ha x y h),?_,cb⟩
   intro x hx hr
   obtain ⟨y,hy⟩ := ca x hx hr
@@ -270,11 +354,11 @@ private theorem both (ks : ∀ a b, K a b → K b a)
 
 private theorem chain (ks : ∀ a b, K a b → K b a)
     (kr : ∀ a b c d, R a b → R c d → (K a c ↔ K b d))
-    (p : Part K R) :
-    ∃ s : Nat → Part K R, s 0 = p ∧
+    (p : Part K R 0 0) :
+    ∃ s : (n : Nat) → Part K R n n, s 0 = p ∧
       (∀ n m, n ≤ m → (s n).includes (s m)) ∧
       (∀ n, covers n (s (n+1)) ∧ covers n (s (n+1)).flip) := by
-  let s : Nat → Part K R := Nat.rec p (fun n q => Classical.choose (both ks kr n q))
+  let s : (n : Nat) → Part K R n n := Nat.rec (motive := fun n => Part K R n n) p (fun n q => Classical.choose (both ks kr n q))
   have step (n : Nat) : (s n).includes (s (n+1)) ∧
       covers n (s (n+1)) ∧ covers n (s (n+1)).flip :=
     Classical.choose_spec (both ks kr n (s n))
@@ -297,8 +381,10 @@ theorem extend (ks : ∀ a b, K a b → K b a) (R : C → C → Prop)
       (∀ x, (∃ c, R (color x) c) → ∃ y, U x y) ∧
       (∀ y, (∃ c, R c (color y)) → ∃ x, U x y) := by
   obtain ⟨n,hn⟩ := cutoff L
-  let p : Part K R := ⟨T,t,⟨n,fun x y h =>
-    ⟨hn x (small x y h).1, hn y (small x y h).2⟩⟩⟩
+  let p : Part K R 0 0 := ⟨T,t,⟨n,fun x y h =>
+    ⟨hn x (small x y h).1, hn y (small x y h).2⟩⟩,
+    fun _ _ _ => ⟨L,fun x y h _ => (small x y h).1⟩,
+    fun _ _ _ => ⟨L,fun y x h _ => (small x y h).2⟩⟩
   obtain ⟨s,zero,mono,st⟩ := Part.chain ks kr p
   let U (x y : W C) := ∃ j, (s j).rel x y
   have join {x y z w} (h : U x y) (l : U z w) :

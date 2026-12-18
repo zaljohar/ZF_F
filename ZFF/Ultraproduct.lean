@@ -3,7 +3,7 @@ import ZFF.Filter
 import ZFF.Incidence
 
 /-!
-# Ultraproducts for the pure ZF reduct
+# Ultraproducts for the pure membership reduct
 
 The model carrier is a quotient of dependent sections. Formula transfer for
 the two schemes is an induction on the derivation of `Pure` in the product.
@@ -212,125 +212,6 @@ theorem sectionPure (a : ∀ i, M i) {n : Nat} {p : Ctx (UProd D M) n → Prop}
     intro x
     exact fe (fun i => (x i,ρ i))
 
-
-/-- The ultraproduct satisfies all the listed ZF axioms and both full
-parameterized schemes, for every derivation of pure definability. -/
-theorem zf (z : ∀ i, ZF (B i)) : ZF (base D B) := by
-  let d : ∀ i, M i := fun i => Classical.choose (z i).empty
-  have m := mem_mk D B
-  have e := mk_eq D (M := M)
-  refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
-  · refine Transfer.of_each (D := D) (fun i => (z i).ext) ?_
-    apply Transfer.all d
-    intro x
-    apply Transfer.all d
-    intro y
-    refine Transfer.imp ?_ (e x y)
-    apply Transfer.all d
-    intro w
-    exact Transfer.iff (m w x) (m w y)
-  · refine Transfer.of_each (D := D) (fun i => (z i).empty) ?_
-    apply Transfer.ex d
-    intro a
-    apply Transfer.all d
-    intro x
-    exact Transfer.neg (m x a)
-  · refine Transfer.of_each (D := D) (fun i => (z i).pair) ?_
-    apply Transfer.all d
-    intro a
-    apply Transfer.all d
-    intro b
-    apply Transfer.ex d
-    intro p
-    exact pair_mk D B a b p
-  · refine Transfer.of_each (D := D) (fun i => (z i).union) ?_
-    apply Transfer.all d
-    intro a
-    apply Transfer.ex d
-    intro b
-    apply Transfer.all d
-    intro y
-    refine Transfer.iff (m y b) ?_
-    apply Transfer.ex d
-    intro x
-    exact Transfer.and (m x a) (m y x)
-  · refine Transfer.of_each (D := D) (fun i => (z i).power) ?_
-    apply Transfer.all d
-    intro x
-    apply Transfer.ex d
-    intro p
-    apply Transfer.all d
-    intro y
-    exact Transfer.iff (m y p) (sub_mk D B y x)
-  · refine Transfer.of_each (D := D) (fun i => (z i).infinity) ?_
-    apply Transfer.ex d
-    intro I
-    apply Transfer.and
-    · apply Transfer.ex d
-      intro a
-      refine Transfer.and (m a I) ?_
-      apply Transfer.all d
-      intro x
-      exact Transfer.neg (m x a)
-    · apply Transfer.all d
-      intro x
-      refine Transfer.imp (m x I) ?_
-      apply Transfer.ex d
-      intro y
-      refine Transfer.and (m y I) ?_
-      apply Transfer.all d
-      intro w
-      exact Transfer.iff (m w y) (Transfer.or (m w x) (e w x))
-  · refine Transfer.of_each (D := D) (fun i => (z i).foundation) ?_
-    apply Transfer.all d
-    intro a
-    apply Transfer.imp
-    · apply Transfer.ex d
-      intro x
-      exact m x a
-    · apply Transfer.ex d
-      intro x
-      refine Transfer.and (m x a) (Transfer.neg ?_)
-      unfold Overlap
-      apply Transfer.ex d
-      intro w
-      exact Transfer.and (m w x) (m w a)
-  · intro a φ hφ
-    obtain ⟨s,rfl⟩ := surj D a
-    obtain ⟨f,hf,t⟩ := sectionPure D B d hφ
-    refine Transfer.of_each (D := D) (fun i =>
-      (z i).sep (s i) (fun x => f i (x,PUnit.unit)) (hf i)) ?_
-    apply Transfer.ex d
-    intro b
-    apply Transfer.all d
-    intro x
-    exact Transfer.iff (m x b) (Transfer.and (m x s) (t (fun i => (x i,PUnit.unit))))
-  · intro a φ hφ
-    obtain ⟨s,rfl⟩ := surj D a
-    obtain ⟨f,hf,t⟩ := sectionPure D B d hφ
-    have r (x y : ∀ i, M i) :
-        Transfer D (φ (mk D x) (mk D y)) (fun i => f i (y i,x i,PUnit.unit)) :=
-      t (fun i => (y i,x i,PUnit.unit))
-    refine Transfer.of_each (D := D) (fun i =>
-      (z i).repl (s i) (fun x y => f i (y,x,PUnit.unit)) (hf i)) ?_
-    apply Transfer.imp
-    · apply Transfer.all d
-      intro x
-      refine Transfer.imp (m x s) ?_
-      apply Transfer.ex d
-      intro y
-      refine Transfer.and (r x y) ?_
-      apply Transfer.all d
-      intro w
-      exact Transfer.imp (r x w) (e w y)
-    · apply Transfer.ex d
-      intro b
-      apply Transfer.all d
-      intro y
-      refine Transfer.iff (m y b) ?_
-      apply Transfer.ex d
-      intro x
-      exact Transfer.and (m x s) (r x y)
 
 end UProd
 end ZFF

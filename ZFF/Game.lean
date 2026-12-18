@@ -45,16 +45,6 @@ theorem Wins.valid {n : Nat} {b : Board M} (h : Wins B S P n b) : Valid B S P b 
 def nil (M : Type u) : Board M := ⟨fun _ _ => False, fun _ _ => False⟩
 end Board
 
-/-- A finite-depth instance has a genuine pure ZF model as arena. -/
-structure Instance (n : Nat) where
-  M : Type u
-  B : Base M
-  S : M
-  P : M
-  zf : ZF B
-  pow : ∀ x, B.mem x P ↔ Sub B x S
-  win : Board.Wins B S P n (Board.nil M)
-
 structure Strategy (B : Base M) (S P : M) (I : Type v) where
   atIndex : I → Board M
   start : I

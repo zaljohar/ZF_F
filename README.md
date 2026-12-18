@@ -1,63 +1,50 @@
-# A direct Lean proof of consistency for $\mathsf{ZF}_F$
+# A graph reduction to the extensional finite basis for NF
 
-The public declarations in [ZFF.lean](ZFF.lean) establish both a model and syntactic consistency in Lean 4.36.0. They have no hypotheses.
+This is a **standalone research project** for Lean 4.36.0. Keep it separate from the original ZF_F repository. Both projects use the namespace ZFF with different source files.
 
-```lean
-ZFF.model_ZF_F : ZFF.HasModel.{1}
-ZFF.con_ZF_F : ZFF.Con
-ZFF.no_derivation_of_false : ¬ ZFF.FOL.Derives [] ZFF.FOL.Formula.bot
-```
+[Read the metatheoretic analysis](Metatheory-of-ZF-F-and-NF.md) for the interpretation of the bounds, a comparison with TTT and the additional proposal involving Zermelo set theory with Choice. The main statements are in [SmallNF.lean](SmallNF.lean).
 
-Here `HasModel.{1}` quantifies over an ambient type in `Type 1`, a membership relation, a distinguished element $S$ and a binary relation $F$. The definition of `Con` is the last displayed proposition. The object calculus is classical first-order natural deduction with equality. Its derivations are finite inductive objects. The proof obtains consistency by constructing a model and proving soundness.
+## Results
 
-## The theory
+| Lean declaration | Conclusion |
+|---|---|
+| `ZFF.Small.factorSize` | The full tagged domain at each game depth has the size of the palette. |
+| `ZFF.Small.ultraproductSize` | Its ultraproduct has the size of the power set of the palette. |
+| `ZFF.Small.countableBasis` | An extensional model satisfying all five principles admits an injection into the naturals. |
+| `ZFF.gameWindow` | A finite horizon depending only on game depth suffices for the adjacent-triple comparison. |
+| `ZFF.nat_subset_model_ZF_F` | The whole original model can be recoded on a subset of the naturals. |
+| `ZFF.Force.HS_quotient_no_small_bound` | The full name quotient cannot inject into any one small type. |
 
-[Theory.lean](ZFF/Theory.lean) defines the semantics. [Language.lean](ZFF/Language.lean), [Axioms.lean](ZFF/Axioms.lean) and [Calculus.lean](ZFF/Calculus.lean) give the syntax, axioms and inference rules. The base is ZF with parameters including $S$. The syntactic purity test excludes every occurrence of $F$ from the formulas used in Separation and Replacement. There is no object axiom of Choice.
+The first three are the results of the standalone graph reduction. The fourth is an additional combinatorial lemma. The final two concern the full ZF_F proof only. For the precise formulas of the five principles, see [SmallNF/Basic.lean](SmallNF/Basic.lean). The implication to the stratified comprehension scheme uses the separate mathematical theorem in [Al-Johar, arXiv 2009.03185v4](https://arxiv.org/pdf/2009.03185v4). This archive does not formalize a first-order derivation of NF consistency inside ZC or ZFC.
 
-The seven additional axioms are D, CD, I, Surj, U, UC and UIRS. In particular $F$ is an external bijection on the members of $S$ onto **every subset of $S$ that exists in the ambient model**. Unordered pairs allow repeated entries. The constant $S$ and all arguments of $F$ live in the same first-order domain.
+## Checks
 
-Two further theorems check the boundary. `model_and_boundary` simultaneously asserts satisfaction of every syntactic axiom under every assignment and failure of Separation for the formula $\neg\exists y\,(F(x,y)\land x\in y)$. The theorem `diagonal_separation_underivable` proves that this instance is underivable. [Controls.lean](ZFF/Controls.lean) also rules out internal set coding of the graph of $F$.
-
-## The construction
-
-The central idea is to preserve **the family of unordered relations** on $S$ and on its internal power set. A bijection of points that transports such relations in both directions suffices. Incidence on loops gives images and preimages of internal sets, and the overlap relation gives UIRS. This reduces the construction of $F$ to a specific comparison of two incidence structures.
-
-| Step | Lean declaration | What is proved |
-|---|---|---|
-| Encode subsets by graph neighbourhoods | `Ray.powerBijection` | Supported subsets correspond equivariantly to records in a region enlarged by one level. |
-| Match finite observations | `graph_agreement` | For each depth a pair of overlapping triples yields equal finite incidence types. |
-| Realize both frames in ZF | `Force.realizeFrames` | In one pure model, a set and its internal power set realize exactly the two families of supported relations. |
-| Discharge the transfer | `pure_transfer`, `finite_of_copy` | The construction gives a ZF model with the required finite game strategy at every depth. |
-| Obtain a single model | `model_of_finite` | An ultraproduct supplies an indefinitely extendible strategy. A hull closed under its replies and pure witnesses supplies the point bijection. |
-| Interpret the seven axioms | `Comparison.models` | The resulting external relation has all seven required properties. |
-| Pass to syntax | `FOL.Derives.sound`, `con_of_model` | A derivation of falsity would contradict the constructed model. |
-
-Read [GRAPH.md](GRAPH.md) for the finite support argument, [SYMMETRIC.md](SYMMETRIC.md) for the pure realization, and [BRIDGE.md](BRIDGE.md) for the final comparison and the seven axioms. [SYNTAX-AUDIT.md](SYNTAX-AUDIT.md) discusses the correspondence to the stated language.
-
-## Dependencies and scope
-
-The proof shares coloured graphs, back-and-forth, neighbourhood coding, finite supports, equivariant maps and permutation arguments on fibres with the motivating work. All required lemmas are proved in this project. The only other Lean imports are `Init` and `Std`. It uses neither the Boffa–Tupailo nor the TTT consistency theorem. It does not construct a Boffa automorphism of the set universe or a model of tangled type theory. It obtains $F$ by matching points and graph tests in two domains.
-
-This is a theorem in Lean's classical foundations with universes. The reported axioms are `propext`, `Classical.choice` and `Quot.sound`. No consistency assumption or pre-existing model of ZF is supplied. There is no claim here that ZF proves its own consistency. The subsequent interpretation of NF is outside this formalization. The source establishes the derivation and its dependencies. Historical priority requires separate assessment.
-
-## Reproduce
-
-Use the pinned full Lean 4.36.0 toolchain. Run these commands from the directory containing this README.
+Use the full Linux Lean 4.36.0 distribution, with its bin directory on PATH. Run from the directory containing this README.
 
 ```bash
-lake build
-lake env lean -t 0 checks/End.lean
-lake env lean -t 0 checks/SyntaxReview.lean
-```
-
-For the complete recorded checks on Linux with Bash, Python 3 and the verifier executables bundled with the full toolchain, run
-
-```bash
-sha256sum -c SHA256SUMS
 bash checks/verify.sh
-python3 checks/source_audit.py
+python3 checks/trust-zero.py
+bash audit/check.sh
+bash audit/check.sh reference reduced-graph
 ```
 
-The Bash script copies only source and configuration files to a temporary directory, rebuilds, checks the statements, replays each project module, then exports the public theorems with dependencies. The export is checked by the ordinary and paranoid Lean kernels, Lean4Lean and Nanoda. Both Lean kernel executables print the same success string. The Nanoda configuration permits exactly the three axioms above. If only Lean and its standard kernel checker are installed, `bash checks/verify.sh core` stops after module replay.
+The first command builds an isolated source copy, checks the statements and axiom lists, performs fresh kernel replay, exports the results, and checks the export with the default kernel, paranoid kernel, Lean4Lean and Nanoda. The second command compiles all 40 graph-reduction modules at trust level zero in a new directory and checks the finite-window result. The final two commands verify the original-model audits using separate source copies, first with the uploaded graph and then with the new finite-neighbour graph. The scripts fail on errors. Verification logs are included in [logs](logs).
 
-The Python check validates the project import graph and recompiles all project modules in dependency order with `lean -t 0` in a separate search path. Its text scan is supplementary. The logs are [verification.txt](checks/verification.txt) and [source-audit.txt](checks/source-audit.txt). The checker counts differ because they group declarations differently.
+To reproduce the original full verification with the new graph in a disposable directory, use
+
+```bash
+scratch="$(mktemp -d)"
+cp -r reference "$scratch/project"
+cp ZFF/UniversalGraph.lean "$scratch/project/ZFF/"
+bash "$scratch/project/checks/verify.sh" full
+```
+
+An optional GitHub workflow is included for running the four commands in a separate repository. The supplied logs were produced locally. No run on GitHub is implied.
+
+## Source layout
+
+- The main Lake project imports only the modules under `SmallNF/`, the reduced `ZFF/` directory and the Lean distribution. It retains the original graph and game machinery with a new homogeneous graph and deletes the full-model realization.
+- `reference/` contains unchanged Lean sources, Lake inputs and the files required by the original verification script from the supplied ZF_F snapshot. It is outside the main import graph. The original upload's SHA-256 was `4381375b74667c9c7e88d3fb94ba87a281d3f8f20ec8f83aad5c62d8a9351430`.
+- `audit/NameAudit.lean` and `audit/CountableAudit.lean` are compiled against that reference by the audit script. `audit/FiniteWindow.lean` uses the reduced project.
+- The TTT archive was consulted for comparison only. No part of that proof or of a Boffa proof is imported.
+- `SHA256SUMS` covers the delivered files except the checksum list itself.
