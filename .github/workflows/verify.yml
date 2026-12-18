@@ -1,1 +1,40 @@
+name: Verify ZF_F
 
+'on':
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lean proof and independent checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the selected revision
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Install the full Lean toolchain
+        run: |
+          set -euo pipefail
+          version="$(tr -d '[:space:]' < lean-toolchain)"
+          [[ "$version" == "leanprover/lean4:v4.36.0" ]]
+          archive="lean-4.36.0-linux.tar.zst"
+          url="https://github.com/leanprover/lean4/releases/download/v4.36.0/$archive"
+          curl --fail --location --retry 4 --output "$RUNNER_TEMP/$archive" "$url"
+          mkdir -p "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/$archive" --strip-components=1 -C "$RUNNER_TEMP/lean"
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/lean/bin/lean" --version
+
+      - name: Rebuild and verify the proof with all checkers
+        run: bash checks/verify.sh full
+
+      - name: Compile every module at trust level zero
+        run: python3 checks/source_audit.py
