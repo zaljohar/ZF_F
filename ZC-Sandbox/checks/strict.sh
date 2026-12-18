@@ -19,7 +19,11 @@ check_comparison() {
   grep -Fxq 'Your solution is okay!' "$file"
 }
 bash checks/comparator/verify.sh "$out/comparator" comparator-proof.ndjson 2>&1 | tee "$out/compare.log"
-check_comparison "$out/compare.log"
+# The outer transcript includes the required NanoDa error for the negative control.
+# Check the six positive replays in the separate log recorded by Comparator.
+if grep -Eqi 'Sandbox disabled|not trustworthy' "$out/compare.log"; then exit 1; fi
+grep -Fq 'PASS NanoDa rejected Classical.choice when removed from the permitted axioms.' "$out/compare.log"
+check_comparison "$out/comparator/combined.log"
 echo "PASS sandboxed comparison of the pinned solution export."
 fresh=$(mktemp -d)
 trap 'rm -rf -- "$fresh"' EXIT
