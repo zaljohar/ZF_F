@@ -1,0 +1,5 @@
+{
+  "name": "zff-proof-explorer",
+  "private": true,
+  "dependencies": { "@viz-js/viz": "3.32.0" }
+}

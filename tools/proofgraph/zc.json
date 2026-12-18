@@ -1,0 +1,382 @@
+{
+  "notes": {
+    "ZCNF.zc_con_nf": {
+      "title": "ZC proves Con(NF)",
+      "description": "Apply internal soundness to the NF model to obtain one ZC proof covering all internal proof depths."
+    },
+    "ZCNF.zc_internal_model": {
+      "title": "An internal NF model",
+      "description": "ZC proves that an NF structure exists together with tables for syntax, assignments and truth."
+    },
+    "ZF.Code.zc_soundness": {
+      "title": "Internal soundness",
+      "description": "Prove in ZC that an internal NF model implies Con(NF), using the same pairing for both sentences."
+    },
+    "ZF.Code.free_consistency": {
+      "title": "Exclude falsity",
+      "description": "Use Separation to collect valid judgments into a set closed under the NF rules that omits falsity in the empty context."
+    },
+    "ZCNF.zc_internal_basis": {
+      "title": "An extensional basis",
+      "description": "Obtain a nonempty set with an extensional membership relation satisfying five existence principles."
+    },
+    "ZF.Bridge.zc_basis_model": {
+      "title": "From basis to model",
+      "description": "Combine the algebra of assignment predicates, normalization and the construction of truth tables into a ZC implication."
+    },
+    "ZCNF.zc_internal_games": {
+      "title": "Games at every depth",
+      "description": "For each natural number in the model, ZC supplies a frame and a strategy for that many rounds."
+    },
+    "ZF.Bridge.zc_games_basis": {
+      "title": "From games to a basis",
+      "description": "Pass from strategies for each finite length to one unrestricted strategy and then to the five existence principles."
+    },
+    "ZF.Prod.passage": {
+      "title": "One strategy by ultraproduct",
+      "description": "Use a free ultrafilter on the internal natural numbers to combine the finite games into a single back-and-forth strategy."
+    },
+    "ZF.Skolem.basis": {
+      "title": "A countable subframe",
+      "description": "Restrict the strategy to an internally countable subframe and use the resulting matching to define membership."
+    },
+    "ZCNF.zc_record_comparison": {
+      "title": "Compare record spaces",
+      "description": "Prove in ZC that a supported power and the next record space admit injections in both directions that respect the symmetries."
+    },
+    "ZF.Factor.zc_record_games": {
+      "title": "From records to games",
+      "description": "Derive in ZC that the two record injections suffice for games of every internally finite length."
+    },
+    "ZF.Record.bothDirections": {
+      "title": "Two compatible injections",
+      "description": "Build both injections on the same graph for any four increasing indices below the internal bound."
+    },
+    "ZF.Record.upper_injection": {
+      "title": "Encode supported subsets",
+      "description": "Use listings of supports and tags to encode each supported subset as a distinct record."
+    },
+    "ZF.Record.Probe.injection": {
+      "title": "Recover records by probes",
+      "description": "Use marker and probe tests to embed the next record space back into the supported power."
+    },
+    "ZF.Record.enums": {
+      "title": "List least supports",
+      "description": "For each least support, use the smallest internal natural number that can index a bijective listing of its elements."
+    },
+    "ZF.Factor.recordGames": {
+      "title": "Play from the comparison",
+      "description": "Use the two injections to construct a family of frames and select one that supports the required number of rounds."
+    },
+    "ZF.Factor.recordProfiles": {
+      "title": "Match overlapping triples",
+      "description": "Use one table of record actions to compare overlapping triples with an action and its supported power."
+    },
+    "ZF.Hom.Tail.local_shift": {
+      "title": "Shift between cuts",
+      "description": "Match the record actions at the lower and upper cuts while preserving the local tests on pairs."
+    },
+    "ZF.Factor.mutualLocal": {
+      "title": "Equivariant Cantor–Bernstein",
+      "description": "Combine the two injections into a bijection that respects symmetries and preserves local comparisons."
+    },
+    "ZF.Factor.actions": {
+      "title": "Build the frames",
+      "description": "Turn the matching actions into incidence tables that present a weak frame for each pair of overlapping triples."
+    },
+    "ZF.Compare.allGames": {
+      "title": "Select a playable frame",
+      "description": "Choose overlapping triples from the comparison and use their frame to obtain the required strategy."
+    },
+    "ZF.Compare.comparisons": {
+      "title": "A common finite bound",
+      "description": "For each internal game length, find a bound that works for both the graph palette and the comparison of frames."
+    },
+    "ZF.Bridge.zc_basis_algebra": {
+      "title": "Recode the basis",
+      "description": "Choose an admissible pairing and express the basis in that coding to obtain the algebra required for normalization."
+    },
+    "ZF.Code.Norm.basisToAlgebra": {
+      "title": "Build the algebra",
+      "description": "Combine the singleton levels with a family of predicates for every full assignment space."
+    },
+    "ZF.Code.Lift.levels": {
+      "title": "Iterate singletons",
+      "description": "Use internal induction to construct the singleton levels for every natural number coded in the syntax table."
+    },
+    "ZF.Code.Norm.algebra": {
+      "title": "Predicates on assignments",
+      "description": "Build predicates closed under implication and existential projection, and represent their unary sections by sets."
+    },
+    "ZF.Code.Norm.zc_algebra_realization": {
+      "title": "Realize the NF axioms",
+      "description": "Prove in ZC that the algebra supplies a nonempty relation satisfying extensionality and stratified comprehension."
+    },
+    "ZF.Code.Norm.normalize": {
+      "title": "Recover comprehension",
+      "description": "Take a unary section of the formula’s predicate and pull it back through the level map to obtain the required set."
+    },
+    "ZF.Code.Norm.ev_all": {
+      "title": "Represent stratified formulas",
+      "description": "Induct on internal stratifications to represent each formula by an assignment predicate once the type range is large enough."
+    },
+    "ZF.Code.zc_realization": {
+      "title": "Complete the model",
+      "description": "Equip the relation with syntax, assignments and satisfaction tables to obtain a coded NF model."
+    },
+    "ZF.Code.canonicalCodes": {
+      "title": "Construct the syntax table",
+      "description": "Collect canonical syntax codes and prove induction rules for numbers, stratifications, formulas and contexts."
+    },
+    "ZF.Code.allTruth": {
+      "title": "Construct truth tables",
+      "description": "For any nonempty domain and relation, build all assignments and the satisfaction tables for formulas and contexts."
+    },
+    "EncodingAudit.zc_numbered": {
+      "title": "No numbered refutation",
+      "description": "Apply the biconditional to the original ZC proof of Con(NF) to exclude internally enumerated refutations."
+    },
+    "ZF.Code.Finite.Numbered.zc_numbered_iff": {
+      "title": "The numbered biconditional",
+      "description": "Prove within ZC that the original consistency sentence is equivalent to the absence of a numbered NF refutation."
+    },
+    "ZF.Code.Finite.Numbered.internal_iff": {
+      "title": "Keep the same coding",
+      "description": "Show that a pairing witnessing either sentence also witnesses the other in each model of ZC."
+    },
+    "ZF.Code.Finite.Numbered.each_coding": {
+      "title": "Numbered proofs and closure",
+      "description": "For a fixed admissible pairing, equate consistency with the absence of a refutation whose lines the model can list."
+    },
+    "ZF.Code.Finite.Numbered.enumerate": {
+      "title": "Enumerate the lines",
+      "description": "Give every internally finite set of lines an enumeration indexed by an initial segment of the model’s natural numbers."
+    },
+    "ZF.Code.Finite.Numbered.insert_list": {
+      "title": "Extend a list",
+      "description": "Append a new line at the next index while preserving the enumeration of all earlier entries."
+    },
+    "ZF.Code.Finite.Ranked.table_iff": {
+      "title": "Ranked proofs and closure",
+      "description": "A table closed under the rules can omit falsity exactly when no ranked proof yields it from the empty context."
+    },
+    "ZF.Code.Finite.Ranked.sound_any": {
+      "title": "Rule out a missing line",
+      "description": "Use Foundation to show that a missing line of minimal level would have all its premises in the closed table."
+    },
+    "ZF.Code.Finite.Ranked.proof_closed": {
+      "title": "Check all 55 rules",
+      "description": "Show that facts with ranked proofs form a table closed under each of the 55 clauses of the calculus."
+    },
+    "ZF.Code.Finite.Ranked.prepare": {
+      "title": "Combine premise proofs",
+      "description": "Merge the proofs of a finite list of premises so that all their levels lie below a common bound."
+    },
+    "ZF.Code.Finite.Ranked.append": {
+      "title": "Add the conclusion",
+      "description": "Place the conclusion at a fresh level above its premises and raise the bound by one."
+    },
+    "EncodingAudit.zc_all_numbered": {
+      "title": "Uniform exclusion",
+      "description": "Prove in ZC that every admissible pair coding rules out numbered NF refutations."
+    },
+    "EncodingAudit.all_iff": {
+      "title": "Read the universal sentence",
+      "description": "Interpret the closed sentence as the absence of numbered refutations in every structure induced by an admissible pairing."
+    },
+    "ZCNF.zc_all_codings": {
+      "title": "All pair codings",
+      "description": "Use the internal basis to prove one ZC sentence excluding refutation certificates for every admissible coding."
+    },
+    "ZF.Bridge.zc_basis_all": {
+      "title": "One basis for all codings",
+      "description": "Prove in ZC that the existence of a basis suffices to exclude certificates uniformly across pair codings."
+    },
+    "ZF.Bridge.omitEverywhere": {
+      "title": "Exclude every certificate",
+      "description": "Apply internal soundness in the chosen coding and use the certificate criterion to rule out each proposed refutation."
+    },
+    "ZF.Bridge.modelsEverywhere": {
+      "title": "A model in each coding",
+      "description": "Recode the basis and apply normalization to obtain an internal NF model for any admissible pairing."
+    },
+    "ZF.Code.Lift.recode": {
+      "title": "Change the pairing",
+      "description": "Rebuild the membership table with the new pair operation while preserving the carrier and the basis laws."
+    },
+    "ZF.Code.interpreted_consistency": {
+      "title": "Soundness in one coding",
+      "description": "Use Separation to obtain a closed set of judgments that omits falsity in the empty context."
+    },
+    "ZF.Code.Finite.trace_iff": {
+      "title": "Exclude all traces",
+      "description": "Equate consistency with the absence of a refutation trace in any domain of codes."
+    },
+    "ZF.Code.Finite.con_iff": {
+      "title": "A fixed domain of codes",
+      "description": "Use the least closed table to show that consistency is equivalent to the absence of a certificate for the refuting judgment."
+    },
+    "EncodingAudit.relative": {
+      "title": "Relative consistency",
+      "description": "Assuming ZC has no proof of falsity, rule out a deduction of falsity from the empty context in named-variable NF."
+    },
+    "ZF.Code.refutation_transfer": {
+      "title": "Transfer a refutation",
+      "description": "Combine an indexed NF refutation with the ZC proof of Con(NF) to derive falsity in ZC."
+    },
+    "ZF.Code.refutation_falsifies": {
+      "title": "Test the consistency sentence",
+      "description": "Show that an external NF refutation would make the consistency sentence false in every model of pure ZC."
+    },
+    "ZF.Code.ConNF.external": {
+      "title": "Exclude external refutations",
+      "description": "A closed table omitting falsity in the empty context rules out any ordinary indexed NF refutation."
+    },
+    "ZF.Code.Closed.proof": {
+      "title": "Encode external deductions",
+      "description": "Induct on a de Bruijn deduction to show that every closed table contains the code of its concluding sequent."
+    },
+    "Direct.DB.NamedAudit.refutation": {
+      "title": "Translate a refutation",
+      "description": "Turn a named deduction of falsity with no premises into an indexed deduction with the same conclusion and context."
+    },
+    "Direct.DB.NamedAudit.translate": {
+      "title": "From names to indices",
+      "description": "Translate each rule of named natural deduction into the de Bruijn calculus for any assignment of free names to indices."
+    },
+    "Direct.DB.NamedAudit.Wff.substDB": {
+      "title": "Capture-free substitution",
+      "description": "Show that translating after substitution agrees with first updating the map from names to indices."
+    },
+    "Direct.DB.NamedAudit.Wff.integer_iff": {
+      "title": "Shift integer types",
+      "description": "Show that a formula admits an integer stratification exactly when it admits one using natural numbers."
+    },
+    "Direct.DB.NamedAudit.Wff.compDB": {
+      "title": "Translate comprehension",
+      "description": "Translate comprehension when the set variable is fresh and distinct from the variable for its elements."
+    },
+    "Direct.DB.NamedAudit.Wff.strat": {
+      "title": "Preserve stratification",
+      "description": "Relate a typing of the indexed formula to the typing it induces on the original variable names."
+    }
+  },
+  "routes": {
+    "zc": {
+      "title": "ZC · consistency",
+      "conclusionLabel": "ZC ⊢ Con(NF)",
+      "statement": "Zermelo set theory with Choice proves the consistency of NF",
+      "root": "ZCNF.zc_con_nf",
+      "steps": [
+        "ZCNF.zc_internal_model",
+        "ZF.Code.zc_soundness",
+        "ZF.Code.free_consistency",
+        "ZCNF.zc_internal_basis",
+        "ZF.Bridge.zc_basis_model",
+        "ZCNF.zc_internal_games",
+        "ZF.Bridge.zc_games_basis",
+        "ZF.Prod.passage",
+        "ZF.Skolem.basis",
+        "ZCNF.zc_record_comparison",
+        "ZF.Factor.zc_record_games"
+      ]
+    },
+    "games": {
+      "title": "ZC · finite games",
+      "conclusionLabel": "Games at every internal depth",
+      "statement": "Comparing record spaces gives strategies for every internally finite game length",
+      "root": "ZCNF.zc_internal_games",
+      "steps": [
+        "ZCNF.zc_record_comparison",
+        "ZF.Record.bothDirections",
+        "ZF.Record.upper_injection",
+        "ZF.Record.Probe.injection",
+        "ZF.Record.enums",
+        "ZF.Factor.recordGames",
+        "ZF.Factor.recordProfiles",
+        "ZF.Hom.Tail.local_shift",
+        "ZF.Factor.mutualLocal",
+        "ZF.Factor.actions",
+        "ZF.Compare.allGames",
+        "ZF.Compare.comparisons"
+      ]
+    },
+    "model": {
+      "title": "ZC · internal model",
+      "conclusionLabel": "An internal NF model",
+      "statement": "From five closure principles to stratified comprehension and an internal NF model",
+      "root": "ZCNF.zc_internal_model",
+      "steps": [
+        "ZCNF.zc_internal_basis",
+        "ZF.Bridge.zc_basis_model",
+        "ZF.Bridge.zc_basis_algebra",
+        "ZF.Code.Norm.basisToAlgebra",
+        "ZF.Code.Lift.levels",
+        "ZF.Code.Norm.algebra",
+        "ZF.Code.Norm.zc_algebra_realization",
+        "ZF.Code.Norm.normalize",
+        "ZF.Code.Norm.ev_all",
+        "ZF.Code.zc_realization",
+        "ZF.Code.canonicalCodes",
+        "ZF.Code.allTruth"
+      ]
+    },
+    "encoding": {
+      "title": "Audit · numbered proofs",
+      "conclusionLabel": "No numbered refutation",
+      "statement": "ZC proves that no internally numbered proof refutes NF",
+      "root": "EncodingAudit.zc_numbered",
+      "steps": [
+        "ZCNF.zc_con_nf",
+        "ZF.Code.Finite.Numbered.zc_numbered_iff",
+        "ZF.Code.Finite.Numbered.internal_iff",
+        "ZF.Code.Finite.Numbered.each_coding",
+        "ZF.Code.Finite.Numbered.enumerate",
+        "ZF.Code.Finite.Numbered.insert_list",
+        "ZF.Code.Finite.Ranked.table_iff",
+        "ZF.Code.Finite.Ranked.sound_any",
+        "ZF.Code.Finite.Ranked.proof_closed",
+        "ZF.Code.Finite.Ranked.prepare",
+        "ZF.Code.Finite.Ranked.append"
+      ]
+    },
+    "codings": {
+      "title": "Audit · all codings",
+      "conclusionLabel": "All admissible codings",
+      "statement": "ZC rules out numbered NF refutations for every admissible pair coding",
+      "root": "EncodingAudit.zc_all_numbered",
+      "steps": [
+        "EncodingAudit.all_iff",
+        "ZCNF.zc_all_codings",
+        "ZCNF.zc_internal_basis",
+        "ZF.Bridge.zc_basis_all",
+        "ZF.Bridge.omitEverywhere",
+        "ZF.Bridge.modelsEverywhere",
+        "ZF.Code.Lift.recode",
+        "ZF.Code.interpreted_consistency",
+        "ZF.Code.Finite.trace_iff",
+        "ZF.Code.Finite.con_iff",
+        "ZF.Code.Finite.Numbered.each_coding"
+      ]
+    },
+    "named": {
+      "title": "Audit · named variables",
+      "conclusionLabel": "Con(ZC) → Con(NF)",
+      "statement": "Consistency of ZC implies consistency of NF with named variables",
+      "root": "EncodingAudit.relative",
+      "steps": [
+        "ZCNF.zc_con_nf",
+        "ZF.Code.refutation_transfer",
+        "ZF.Code.refutation_falsifies",
+        "ZF.Code.ConNF.external",
+        "ZF.Code.Closed.proof",
+        "Direct.DB.NamedAudit.refutation",
+        "Direct.DB.NamedAudit.translate",
+        "Direct.DB.NamedAudit.Wff.substDB",
+        "Direct.DB.NamedAudit.Wff.integer_iff",
+        "Direct.DB.NamedAudit.Wff.compDB",
+        "Direct.DB.NamedAudit.Wff.strat"
+      ]
+    }
+  }
+}

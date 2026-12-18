@@ -1,0 +1,131 @@
+name: ZF_F proof graphs
+on:
+  push:
+    branches: [main]
+    paths: ['tools/proofgraph/**', '.github/workflows/proof-graph.yml', 'ZFF.lean', 'ZFF/**', 'lean-toolchain', 'lake-manifest.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: zff-proof-graphs
+  cancel-in-progress: false
+
+jobs:
+  graph:
+    name: Build and check all three proof graphs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: refs/heads/reduction
+          path: inputs/reduction
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: refs/heads/zc-sandbox-audit
+          path: inputs/zc
+          persist-credentials: false
+      - name: Check hashes and record all source revisions
+        run: |
+          set -euo pipefail
+          for key in main reduction zc; do
+            src="$GITHUB_WORKSPACE/inputs/$key"
+            if [[ "$key" == main ]]; then src="$GITHUB_WORKSPACE"; fi
+            (cd "$src" && sha256sum --quiet -c SHA256SUMS)
+            mkdir -p "$RUNNER_TEMP/graph/$key"
+            git -C "$src" rev-parse HEAD | tee "$RUNNER_TEMP/graph/$key/revision"
+          done
+      - name: Install the full Lean toolchain
+        run: |
+          set -euo pipefail
+          version="$(tr -d '[:space:]' < lean-toolchain)"
+          [[ "$version" == "leanprover/lean4:v4.36.0" ]]
+          archive="lean-4.36.0-linux.tar.zst"
+          url="https://github.com/leanprover/lean4/releases/download/v4.36.0/$archive"
+          curl --fail --location --retry 4 --output "$RUNNER_TEMP/$archive" "$url"
+          mkdir -p "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/$archive" --strip-components=1 -C "$RUNNER_TEMP/lean"
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/lean/bin/lean" --version
+      - name: Install Graphviz and the pinned browser renderer
+        run: |
+          set -euo pipefail
+          if ! command -v dot >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y graphviz
+          fi
+          npm ci --prefix tools/proofgraph --ignore-scripts --no-audit --no-fund
+          cp tools/proofgraph/node_modules/@viz-js/viz/dist/viz-global.js "$RUNNER_TEMP/graph/viz.js"
+      - name: Compile in isolation at trust zero, compare all edges and replay both kernels
+        run: |
+          set -euo pipefail
+          ulimit -Ss 131072
+          for key in main reduction zc; do
+            src="$GITHUB_WORKSPACE/inputs/$key"
+            if [[ "$key" == main ]]; then src="$GITHUB_WORKSPACE"; fi
+            d="$RUNNER_TEMP/graph/$key"
+            echo "::group::Checking $key"
+            bash tools/proofgraph/export.sh "$key" "$src" "$d"
+            leanchecker --from-export "$d/safe.ndjson" | tee "$d/kernel.log"
+            leanchecker-paranoid --from-export "$d/safe.ndjson" | tee "$d/paranoid.log"
+            echo "::endgroup::"
+          done
+      - name: Generate interactive views, SVG diagrams and the offline edition
+        run: python3 tools/proofgraph/generate.py --data "$RUNNER_TEMP/graph" --out site
+      - name: Test the newly built standalone file without network access
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/pw"
+          "$RUNNER_TEMP/pw/bin/python" -m pip install -q playwright==1.55.0
+          CHROMIUM=$(command -v google-chrome) "$RUNNER_TEMP/pw/bin/python" tools/proofgraph/smoke.py site/ZF_F-Proof-Explorer.html
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ZF_F-proof-explorer
+          path: site/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: ZF_F-graph-evidence
+          path: ${{ runner.temp }}/graph/
+          if-no-files-found: error
+          retention-days: 90
+
+  published:
+    name: Test the live site and the published offline edition in Chrome
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/proofgraph
+      - uses: actions/checkout@v6
+        with:
+          ref: refs/heads/gh-pages
+          path: snapshot
+          persist-credentials: false
+      - name: Test all eleven views, source links, path expansion, SVG export and mobile layout
+        run: |
+          set -euo pipefail
+          mkdir previews
+          python3 -m venv "$RUNNER_TEMP/pw"
+          "$RUNNER_TEMP/pw/bin/python" -m pip install -q playwright==1.55.0
+          export CHROMIUM=$(command -v google-chrome)
+          SCREENSHOTS=previews "$RUNNER_TEMP/pw/bin/python" tools/proofgraph/smoke.py https://zaljohar.github.io/ZF_F/
+          "$RUNNER_TEMP/pw/bin/python" tools/proofgraph/smoke.py snapshot/ZF_F-Proof-Explorer.html
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: ZF_F-graph-previews
+          path: previews/
+          retention-days: 30

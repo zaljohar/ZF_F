@@ -1,0 +1,185 @@
+{
+  "notes": {
+    "ZFF.con_ZF_F": {
+      "title": "Con(ZF_F)",
+      "description": "No derivation in the first-order calculus of ZF_F proves falsity from the empty context."
+    },
+    "ZFF.con_of_model": {
+      "title": "Consistency from a model",
+      "description": "A derivation of falsity would make falsity true in any model of ZF_F."
+    },
+    "ZFF.model_ZF_F": {
+      "title": "A model of ZF_F",
+      "description": "The construction gives a ZF model with a distinguished set S and an external relation F satisfying all seven additional axioms."
+    },
+    "ZFF.FOL.Derives.sound": {
+      "title": "Soundness of deduction",
+      "description": "Induction on derivations shows that each conclusion holds in every model under any assignment satisfying its premises."
+    },
+    "ZFF.model_of_finite": {
+      "title": "From games to a model",
+      "description": "An ultraproduct combines the finite strategies, and a hull closed under replies and witnesses yields a model of ZF_F."
+    },
+    "ZFF.finite_of_copy": {
+      "title": "Finite comparisons",
+      "description": "Given the transfer to pure ZF, agreement of the two frames yields a winning strategy at each finite depth."
+    },
+    "ZFF.pure_transfer": {
+      "title": "Transfer to pure ZF",
+      "description": "A set and its internal power set in a ZF model reproduce the two prescribed incidence types at any given finite depth."
+    },
+    "ZFF.Force.realizeFrames": {
+      "title": "Two frames in ZF",
+      "description": "In one ZF model, the graphs on a set and on its internal power set correspond exactly to the supported symmetric relations on the two frames."
+    },
+    "ZFF.graph_agreement": {
+      "title": "Matching finite types",
+      "description": "At each depth, overlapping triples select a graph region whose incidence type agrees with that of its supported power."
+    },
+    "ZFF.Ray.powerBijection": {
+      "title": "Supported subsets",
+      "description": "An equivariant bijection identifies all finitely supported subsets of the point domain with records in an enlarged region."
+    },
+    "ZFF.Limit.advance": {
+      "title": "Extend a play",
+      "description": "A tail of coordinates still has rounds left, so the ultraproduct strategy can answer the next request."
+    },
+    "ZFF.Strategy.subcomparison": {
+      "title": "Bijection on the hull",
+      "description": "In the hull, the strategy gives a bijection between the members of S and its internal subsets that transports unordered relations both ways."
+    },
+    "ZFF.Comparison.models": {
+      "title": "The seven F axioms",
+      "description": "Transport of graph loops and the overlap relation gives the closure properties needed for the comparison map to satisfy all seven axioms."
+    },
+    "ZFF.diagonal_separation_underivable": {
+      "title": "Diagonal not derivable",
+      "description": "Soundness and the constructed model rule out a derivation of Separation for the formula ¬∃y (F(x,y) ∧ x ∈ y)."
+    },
+    "ZFF.FOL.no_mixed_separation": {
+      "title": "Failure on S",
+      "description": "In any model of ZF_F, applying this Separation instance to S would produce the forbidden diagonal set."
+    },
+    "ZFF.Models.no_diagonal": {
+      "title": "The diagonal argument",
+      "description": "If the diagonal set existed, surjectivity would give it a preimage x in S, forcing x to belong to that set exactly when it does not."
+    },
+    "ZFF.FOL.Axiom.sound": {
+      "title": "Truth of the axioms",
+      "description": "Every syntactic axiom of ZF_F holds under every assignment in a model of the theory."
+    },
+    "ZFF.FOL.sep_true": {
+      "title": "F-free Separation",
+      "description": "Every Separation instance with an F-free formula follows from the underlying ZF model’s Separation scheme."
+    },
+    "ZFF.FOL.Formula.definable": {
+      "title": "Pure definability",
+      "description": "An F-free formula interpreted with admissible parameters defines a pure predicate in the membership language."
+    },
+    "ZFF.FOL.Formula.sub_true": {
+      "title": "Substitution",
+      "description": "Evaluating a substituted formula gives the same truth value as evaluating the original formula under the updated assignment."
+    },
+    "ZFF.Force.powerRealization": {
+      "title": "Internal power set",
+      "description": "The internal subsets of the named point set are exactly the classes of names for finitely supported subsets."
+    },
+    "ZFF.Force.frameRealization": {
+      "title": "Graph transport",
+      "description": "The point correspondence carries supported symmetric relations to internally coded graphs and recovers a supported relation from each such graph."
+    },
+    "ZFF.Force.memTrace": {
+      "title": "Supported traces",
+      "description": "For each selected name, a finite set of vertices supports its membership trace on any equivariant family of test names in the carrier."
+    },
+    "ZFF.Force.lift_common": {
+      "title": "Compatible lifts",
+      "description": "Every graph automorphism fixing a suitable finite set of vertices lifts to a symmetry that sends the given condition to a compatible one."
+    },
+    "ZFF.Force.BV.Good.zf": {
+      "title": "ZF in the quotient",
+      "description": "When the condition decides formulas and the selected names supply witnesses, the quotient inherits the forced ZF axioms."
+    },
+    "ZFF.Force.System.zf": {
+      "title": "ZF for names",
+      "description": "The weakest condition forces all pure ZF axioms over the hereditarily symmetric names."
+    },
+    "ZFF.Force.System.replacement": {
+      "title": "Replacement",
+      "description": "Choosing possible outputs for each child and condition bounds the image of a pure functional relation and yields a name for it."
+    },
+    "ZFF.Force.System.power": {
+      "title": "Power Set",
+      "description": "Membership tables indexed by children and conditions supply enough names to form the power set of each name."
+    },
+    "ZFF.Force.BV.select": {
+      "title": "Witness selection",
+      "description": "One condition decides formulas on a family of names closed under witnesses and identifies each member of the named point set."
+    },
+    "ZFF.Force.meetDense": {
+      "title": "Dense requirements",
+      "description": "On a closed forcing order, one strengthening can meet all persistent dense requirements indexed within the closure bound."
+    },
+    "ZFF.Force.copiedPoints": {
+      "title": "Names for points",
+      "description": "Each point gets a hereditarily symmetric name that moves with the point, and distinct points remain distinct at every condition."
+    }
+  },
+  "routes": {
+    "direct": {
+      "title": "ZF_F · consistency",
+      "conclusionLabel": "Con(ZF_F)",
+      "statement": "A model of ZF_F rules out a derivation of falsity",
+      "root": "ZFF.con_ZF_F",
+      "steps": [
+        "ZFF.con_of_model",
+        "ZFF.model_ZF_F",
+        "ZFF.FOL.Derives.sound",
+        "ZFF.model_of_finite",
+        "ZFF.finite_of_copy",
+        "ZFF.pure_transfer",
+        "ZFF.Force.realizeFrames",
+        "ZFF.graph_agreement",
+        "ZFF.Ray.powerBijection",
+        "ZFF.Limit.advance",
+        "ZFF.Strategy.subcomparison",
+        "ZFF.Comparison.models"
+      ]
+    },
+    "boundary": {
+      "title": "ZF_F · Separation",
+      "conclusionLabel": "Diagonal not derivable",
+      "statement": "ZF_F cannot derive Separation for the F-diagonal",
+      "root": "ZFF.diagonal_separation_underivable",
+      "steps": [
+        "ZFF.FOL.no_mixed_separation",
+        "ZFF.Models.no_diagonal",
+        "ZFF.model_ZF_F",
+        "ZFF.FOL.Derives.sound",
+        "ZFF.FOL.Axiom.sound",
+        "ZFF.FOL.sep_true",
+        "ZFF.FOL.Formula.definable",
+        "ZFF.FOL.Formula.sub_true"
+      ]
+    },
+    "frames": {
+      "title": "ZF_F · symmetric names",
+      "conclusionLabel": "Two frames in ZF",
+      "statement": "A set and its internal power set realize both incidence frames",
+      "root": "ZFF.Force.realizeFrames",
+      "steps": [
+        "ZFF.Force.powerRealization",
+        "ZFF.Force.frameRealization",
+        "ZFF.Force.memTrace",
+        "ZFF.Force.lift_common",
+        "ZFF.Force.BV.Good.zf",
+        "ZFF.Force.System.zf",
+        "ZFF.Force.System.replacement",
+        "ZFF.Force.System.power",
+        "ZFF.Force.BV.select",
+        "ZFF.Force.meetDense",
+        "ZFF.Force.copiedPoints"
+      ]
+    }
+  }
+}

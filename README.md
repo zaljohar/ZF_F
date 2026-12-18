@@ -10,6 +10,21 @@ ZFF.no_derivation_of_false : ¬ ZFF.FOL.Derives [] ZFF.FOL.Formula.bot
 
 Here `HasModel.{1}` quantifies over an ambient type in `Type 1`, a membership relation, a distinguished element $S$ and a binary relation $F$. The definition of `Con` is the last displayed proposition. The object calculus is classical first-order natural deduction with equality. Its derivations are finite inductive objects. The proof obtains consistency by constructing a model and proving soundness.
 
+## Dependency graphs
+
+**[Open the interactive proof explorer](https://zaljohar.github.io/ZF_F/#overview)** · [Offline ZIP](https://github.com/zaljohar/ZF_F/archive/refs/heads/gh-pages.zip) · [Data and verification](https://github.com/zaljohar/ZF_F/tree/main/tools/proofgraph)
+
+| Proof | Explore the Lean declarations |
+|---|---|
+| Direct proof | [Consistency](https://zaljohar.github.io/ZF_F/#overview) · [Separation boundary](https://zaljohar.github.io/ZF_F/#boundary/overview) · [Realization of frames](https://zaljohar.github.io/ZF_F/#frames/overview) |
+| Graph reduction | [Countable basis](https://zaljohar.github.io/ZF_F/#basis/overview) · [Ultraproduct size](https://zaljohar.github.io/ZF_F/#size/overview) |
+| ZC proof | [ZC ⊢ Con(NF)](https://zaljohar.github.io/ZF_F/#zc/overview) · [Internal games](https://zaljohar.github.io/ZF_F/#games/overview) · [Internal model](https://zaljohar.github.io/ZF_F/#model/overview) |
+| Encoding audit | [Numbered syntax](https://zaljohar.github.io/ZF_F/#encoding/overview) · [Admissible codings](https://zaljohar.github.io/ZF_F/#codings/overview) · [Relative consistency](https://zaljohar.github.io/ZF_F/#named/overview) |
+
+Select a node to see its Lean source. Click a numbered arrow to expand the intervening declarations. **Dependencies** shows direct references, **Used by** shows the reverse direction, and **Foundations** traces the selected proof to Lean axioms. Each graph uses its own source revision.
+
+[![Direct proof of consistency for ZF_F — dependency graph](https://raw.githubusercontent.com/zaljohar/ZF_F/gh-pages/direct.svg)](https://zaljohar.github.io/ZF_F/#overview)
+
 ## The theory
 
 [Theory.lean](ZFF/Theory.lean) defines the semantics. [Language.lean](ZFF/Language.lean), [Axioms.lean](ZFF/Axioms.lean) and [Calculus.lean](ZFF/Calculus.lean) give the syntax, axioms and inference rules. The base is ZF with parameters including $S$. The syntactic purity test excludes every occurrence of $F$ from the formulas used in Separation and Replacement. There is no object axiom of Choice.

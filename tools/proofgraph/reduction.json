@@ -1,0 +1,142 @@
+{
+  "notes": {
+    "ZFF.Small.countableBasis": {
+      "title": "Countable basis model",
+      "description": "The point domain carries a nonempty extensional model of all five principles and admits an injection into the natural numbers."
+    },
+    "ZFF.Small.Link.basis": {
+      "title": "The five principles",
+      "description": "The induced membership is extensional and supports Sheffer stroke, singletons, union, unordered composition and the relation of nonempty intersection."
+    },
+    "ZFF.Small.limit": {
+      "title": "Countable structure",
+      "description": "Finite winning strategies yield a countable structure with a bijection between the two domains that transports graphs both ways."
+    },
+    "ZFF.Small.product": {
+      "title": "Weak axioms transfer",
+      "description": "The ultraproduct preserves the weak axioms, including Separation on points and the existence of graphs for symmetrized binary formulas."
+    },
+    "ZFF.Small.shrink": {
+      "title": "Preserve witnesses",
+      "description": "A substructure containing both domain parameters and closed under the chosen witness functions retains the weak axioms and the same edge tests."
+    },
+    "ZFF.Strategy.hull_code": {
+      "title": "Count the hull",
+      "description": "A stage number and a position in its finite list encode each element of the strategy hull by a natural number."
+    },
+    "ZFF.Limit.advance": {
+      "title": "Extend a play",
+      "description": "A tail of coordinates still has rounds left, so the ultraproduct strategy can answer the next request."
+    },
+    "ZFF.Small.factors": {
+      "title": "Tagged structures",
+      "description": "At each finite depth, a tagged structure of the same size as the palette satisfies the weak axioms and admits a winning strategy."
+    },
+    "ZFF.Small.weak": {
+      "title": "Weak axioms",
+      "description": "The tagged structure represents pure definable subsets of the point domain and symmetrized definable relations on either domain."
+    },
+    "ZFF.Small.pure2": {
+      "title": "Finite support",
+      "description": "Under a membership-preserving action with finitely supported parameters, every pure binary formula has finite support."
+    },
+    "ZFF.EF.wins": {
+      "title": "Winning strategy",
+      "description": "Matching incidence colours for n rounds yield a winning strategy from the empty board."
+    },
+    "ZFF.graph_agreement": {
+      "title": "Matching finite types",
+      "description": "At each depth, overlapping triples select a graph region whose incidence type agrees with that of its supported power."
+    },
+    "ZFF.Ray.powerBijection": {
+      "title": "Supported subsets",
+      "description": "An equivariant bijection identifies all finitely supported subsets of the point domain with records in an enlarged region."
+    },
+    "ZFF.Small.ultraproductSize": {
+      "title": "Ultraproduct size",
+      "description": "For every free ultrafilter on the natural numbers, the ultraproduct of the chosen structures and the power set of the palette inject into each other."
+    },
+    "ZFF.Ray.uprod_code": {
+      "title": "Upper bound",
+      "description": "Choosing one representative per ultraproduct class and coding its graph gives an injection into the power set of the palette."
+    },
+    "ZFF.Ray.uprod_lower": {
+      "title": "Lower bound",
+      "description": "Coding each palette predicate on successively more rays keeps distinct predicates distinguishable in the ultraproduct."
+    },
+    "ZFF.Ray.section_code": {
+      "title": "Encode sections",
+      "description": "A set of colours records every index and the corresponding value of a section through the factors."
+    },
+    "ZFF.Small.factorSize": {
+      "title": "Size of each factor",
+      "description": "For every game depth, the chosen factor and the ray palette admit injections in both directions."
+    },
+    "ZFF.Small.carrier_lower": {
+      "title": "Embed the palette",
+      "description": "A vertex tag retains an arbitrary colour, giving an injection from the palette into the point sort of every tagged structure."
+    },
+    "ZFF.Small.carrier_bound": {
+      "title": "Encode the domain",
+      "description": "Two supported power bijections suffice to encode points, pairs and graphs at both levels, along with the two domain markers, by colours."
+    },
+    "ZFF.Small.graph_injection": {
+      "title": "Encode relations",
+      "description": "Equivariant pairing turns each supported symmetric relation into a supported subset of a record region without losing information."
+    },
+    "ZFF.Small.point_bound": {
+      "title": "Encode points",
+      "description": "The points of any record region inject into the finite lists of colours."
+    },
+    "ZFF.Small.records_code": {
+      "title": "Record codes",
+      "description": "Given codes for the vertices, the tag and a finite list of names encode each record as a word of colours."
+    },
+    "ZFF.Ray.vertexCode_inj": {
+      "title": "Vertex codes",
+      "description": "Packing the finite description of a vertex into one colour gives an injection from the graph into the palette."
+    }
+  },
+  "routes": {
+    "basis": {
+      "title": "SmallNF · finite basis",
+      "conclusionLabel": "Countable basis model",
+      "statement": "A countable extensional model of the five principles",
+      "root": "ZFF.Small.countableBasis",
+      "steps": [
+        "ZFF.Small.Link.basis",
+        "ZFF.Small.limit",
+        "ZFF.Small.product",
+        "ZFF.Small.shrink",
+        "ZFF.Strategy.hull_code",
+        "ZFF.Limit.advance",
+        "ZFF.Small.factors",
+        "ZFF.Small.weak",
+        "ZFF.Small.pure2",
+        "ZFF.EF.wins",
+        "ZFF.graph_agreement",
+        "ZFF.Ray.powerBijection"
+      ]
+    },
+    "size": {
+      "title": "SmallNF · cardinality",
+      "conclusionLabel": "Ultraproduct size",
+      "statement": "The ultraproduct has the size of the power set of the palette",
+      "root": "ZFF.Small.ultraproductSize",
+      "steps": [
+        "ZFF.Ray.uprod_code",
+        "ZFF.Ray.uprod_lower",
+        "ZFF.Ray.section_code",
+        "ZFF.Small.factorSize",
+        "ZFF.Small.factors",
+        "ZFF.Small.carrier_lower",
+        "ZFF.Small.carrier_bound",
+        "ZFF.Small.graph_injection",
+        "ZFF.Small.point_bound",
+        "ZFF.Small.records_code",
+        "ZFF.Ray.vertexCode_inj",
+        "ZFF.Ray.powerBijection"
+      ]
+    }
+  }
+}
