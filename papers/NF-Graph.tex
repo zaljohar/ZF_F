@@ -1,0 +1,2494 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amsthm,amssymb,mathrsfs}
+\usepackage[sc]{mathpazo}
+\usepackage{courier}
+\usepackage{microtype}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{booktabs,array,enumitem,fancyhdr,xcolor}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{22,54,76}
+\hypersetup{colorlinks=true,allcolors=ink,pdfauthor={Zuhair Al-Johar},
+ pdftitle={New Foundations from finitely supported graphs},
+ pdfsubject={Mathematical logic and foundations},pdfkeywords={New Foundations, stratification, finite supports, symmetric models, Zermelo set theory}}
+\urlstyle{same}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.7em}
+\linespread{1.045}
+\setlist{topsep=.38em,itemsep=.24em,parsep=0pt,leftmargin=1.9em}
+\setlist[enumerate]{label=\textup{(\roman*)}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO]{\small\scshape New Foundations from finitely supported graphs}
+\fancyhead[RE]{\small\scshape Zuhair Al-Johar}
+\renewcommand{\headrulewidth}{.32pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=4000
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\NF}{\mathsf{NF}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\ZC}{\mathsf{ZC}}
+\newcommand{\ZFF}{\mathsf{ZF}_{F}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\Ps}{\mathcal P_{\mathrm{s}}}
+\newcommand{\Ds}{\mathcal D_{\mathrm{s}}}
+\newcommand{\Fr}{\mathcal D}
+\newcommand{\pow}{\mathcal P}
+\newcommand{\Fin}{\operatorname{Fin}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ep}{\mathrel{\varepsilon}}
+\newcommand{\aux}{\mathcal A}
+\newcommand{\bmem}{\mathrel{B}}
+\newcommand{\Eg}{\operatorname{Ed}}
+\newcommand{\Nat}{\mathbb N}
+\newcommand{\rel}{\mathscr R}
+\newcommand{\agr}{\equiv}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\forces}{\Vdash}
+\newcommand{\restr}{\mathbin{\upharpoonright}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\mbox{\nolinkurl{doi:#1}}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{\nolinkurl{arXiv:#1}}}}
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\LARGE\bfseries New Foundations from finitely supported graphs\par}
+\vspace{1.05em}
+{\large Zuhair Al-Johar\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+\footnote{Department of Medicine, College of Medicine, University of Baghdad, Baghdad, Iraq.}\endgroup\par}
+\vspace{.32em}
+18 December 2026
+\end{center}
+\setcounter{footnote}{0}
+\vspace{.32em}
+\begin{abstract}
+We give a direct construction of a countable model of Quine's New
+Foundations in Zermelo set theory with Choice and full Separation.
+The key step is to compare the finitely supported symmetric binary
+relations on a domain of finite records with those on its supported
+power set. A coloured graph encodes each supported subset by a record
+whose entries may lie one step beyond the original region. A finite
+colouring argument then produces agreement to any prescribed depth.
+First-order compactness turns this agreement into a bijection transporting
+relations in both directions. Iterated singletons give a direct proof
+of stratified comprehension. In a second construction we realize the
+two families of relations in pure set theory and show that ZF is
+equiconsistent with an expansion admitting an external bijection
+between a set and its internal power set, subject to three closure
+axioms.
+\end{abstract}
+\smallskip
+\noindent{\small\textit{2020 Mathematics Subject Classification.} Primary 03E70. Secondary 03E35, 03C35, 03B35.}\par
+\noindent{\small\textit{Keywords.} New Foundations, finite support, symmetric models, stratified comprehension.}
+
+\section{Introduction}\label{sec:intro}
+
+A bijection between a set and a family of its subsets gives a membership relation. What additional information must the bijection preserve in order that this relation satisfy stratified comprehension? We show that it suffices to transport a family of \emph{undirected graphs with loops}. The diagonal of a graph carries unary information. An edge joining a singleton to a set can test membership by intersection. These two observations allow each variable in a stratified formula to be represented at a common level.
+
+We use $\NF$ for Quine's theory \cite{Quine} in the language of equality and one membership relation. It asserts Extensionality and the existence of $\{x:\varphi(x,\bar a)\}$ for each stratified formula, with parameters. A stratification assigns integer levels to variables after renaming bound variables apart. The levels agree in an equality, and the level on the right of a membership atom is one higher than that on the left. Adding a constant to all levels makes them nonnegative. The new set variable is fresh. We use $\ZC$ for Extensionality, Empty Set, Pairing, Union, Power Set, Infinity, Foundation, full Separation and Choice. In particular we allow arbitrary quantifiers in Separation.
+
+\begin{mainthm}\label{thm:A}
+In $\ZC$ there exists a countable nonempty structure satisfying Extensionality and all instances of stratified comprehension. In particular $\ZC$ proves the consistency of $\NF$.
+\end{mainthm}
+
+Here and below a countable domain is one admitting an injection into $\Nat$. For Theorem~\ref{thm:A} we may equivalently use a structure coded on a subset of $\Nat$. The proof of its upper bound will keep separate the existence, for every natural number $n$, of a suitable structure for $n$ rounds, and the existence of any sequence of such structures.
+
+The second application concerns a theory $\ZFF$ in which the subsets available for comparison are precisely the subsets existing in a model of ZF. Its additional primitive $F$ is a binary relation. It expresses a bijection between the members of a distinguished set $S$ and the members of its internal power set, with specified closure properties for unions and unordered relations. Separation and Replacement use only the reduct without $F$. Section~\ref{sec:zff} gives the exact axioms.
+
+\begin{mainthm}\label{thm:B}
+If $\ZF$ is consistent, there exists a countable model of $\ZFF$. Conversely every model of $\ZFF$ has a reduct satisfying $\ZF$. Thus the two theories are equiconsistent.
+\end{mainthm}
+
+Theorem~\ref{thm:B} is a relative statement in ordinary metamathematics, for which we use $\ZFC$. For each fixed finite list of pure axioms we build a set structure
+in which the two families of relations are exactly the ones needed.
+The passage to all axioms is external to the ground model.
+Theorem~\ref{thm:A} uses only the first six sections.
+The proofs of both theorems are independent of the computer
+formalization discussed in Section~\ref{sec:lean}.
+
+
+\subsection*{The construction}
+
+The starting point is a structure with two distinguished domains
+$X,Y$. The second represents subsets of the first. Each domain
+comes equipped with the family of symmetric binary relations that
+the structure can code. We call an isomorphism between these two
+systems a \emph{comparison}. Section~\ref{sec:comparison} explains
+why a comparison suffices. The main problem is to find one while
+keeping enough subsets for comprehension.
+
+To do so we first allow the structure to depend on a finite number
+of tests. A coloured graph carries a group of permutations. We use
+records consisting of a tag and a finite family of words in the
+vertices. The group restricts the subsets that can be represented.
+In Sections~\ref{sec:graph} and~\ref{sec:power} we compute the effect
+of taking one supported power set on these records. This calculation
+turns two overlapping triples of indices into the two systems to be
+compared. Section~\ref{sec:games} chooses the triples and passes to a
+single countable structure. Section~\ref{sec:strength} accounts for
+the set existence needed at each step.
+
+\subsection*{Relation to earlier work}
+
+Hailperin's finite axiomatization \cite{Hailperin} and the five
+unordered principles of \cite{AlJohar} suggest working with a small
+number of incidence tests. The direct argument here uses the two
+directions of a comparison to raise binary relations and to lower
+unary predicates. Appendix~\ref{sec:optionalbasis} also derives
+comprehension from the five principles alone, with Extensionality.
+
+Jensen's consistency result for the theory with urelements
+\cite{Jensen} and the typed approaches to $\NF$ use invariance under
+changes of type. Holmes and Wilshaw \cite{Holmes} obtain consistency
+through tangled type theory. The associated Lean project
+\cite{ConNF} constructs a model of that theory.
+Holmes and Wilshaw \cite[\S5.5]{Holmes} ask how far the set-existence
+requirements can be reduced. In the present proof the decisive
+observation is that the required number of rays can be bounded
+\emph{before} constructing the graph. We use full Separation while
+omitting Replacement. For the distinction between Zermelo systems
+and their bounded variants see \cite{Mathias}.
+
+The second theorem is related to work of Boffa \cite{Boffa} and
+Tupailo \cite{Tupailo} on automorphisms and to the external maps
+considered in \cite{Untyped}. The map here acts between two domains
+in a model. The construction imposes no automorphism of the ambient
+membership structure. Our graph uses finite extensions in the spirit
+of homogeneous relational structures \cite{Fraisse,Cameron}.
+We use stabilizers of finite vertex sets as in permutation methods
+\cite{Jech,Pitts}. We prove the needed extension and support properties
+for this particular group.
+\section{From graphs to comprehension}\label{sec:comparison}
+
+\subsection{The auxiliary theory}
+
+For a set $D$ and a family $\rel$ of symmetric relations on $D$, a
+\emph{frame} is the pair $(D,\rel)$. Relations may have loops. An
+isomorphism of frames is a bijection of points whose direct-image action
+on binary relations takes one family onto the other. The family need
+not be given any distinguished enumeration.
+
+Consider a structure $\aux=(M,B,S,P)$ with one binary relation and two
+constants. Write $u\bmem v$ for $B(u,v)$ and $[v]=\{u:u\bmem v\}$.
+Put $X=[S]$ and $Y=[P]$. A formula called \emph{auxiliary} is a
+first-order formula of this language, with arbitrary parameters from
+$M$. For $x,y,r\in M$ write
+\[
+ \Eg_r(x,y)\ \longleftrightarrow\
+ \exists p\bigl(p\bmem r\ \land\
+     \forall z\,(z\bmem p\leftrightarrow(z=x\lor z=y))\bigr).
+\]
+In particular a loop tests for a member of $r$ with singleton
+extension. For $T\in M$, let $\Fr_\aux(T)$ be the frame on $[T]$ whose
+relations are the restrictions of all $\Eg_r$ to $[T]^2$. Repetitions
+among the codes $r$ make no difference.
+
+Let $\mathcal W$ be the following auxiliary theory.
+\begin{enumerate}
+\item $X\ne\varnothing$. Each $u\in Y$ has $[u]\subseteq X$, and for
+$u,v\in Y$, equality of extensions implies $u=v$.
+\item For each auxiliary formula $\varphi(x)$ there is $u\in Y$ with
+$[u]=\{x\in X:\varphi(x)\}$.
+\item For $D=X$ and for $D=Y$, each auxiliary formula $\psi(x,y)$
+has a code $r\in M$ satisfying
+\[
+ \Eg_r(x,y)\ \longleftrightarrow\
+       \psi(x,y)\lor\psi(y,x)\qquad (x,y\in D).
+\]
+\end{enumerate}
+These are first-order schemes, with universal closure in all displayed
+parameters. The third clause says exactly that every auxiliary-definable
+symmetric relation on the given domain is represented. Conversely, every
+represented relation is auxiliary-definable from its code.
+
+A \emph{comparison} is an external isomorphism
+\begin{equation}\label{eq:link}
+        j:\Fr_\aux(S)\longrightarrow\Fr_\aux(P).
+\end{equation}
+Thus, for each $r$ there is $t$ with
+$\Eg_r(x,y)\leftrightarrow\Eg_t(jx,jy)$ on $X$, and for each $t$
+there is such an $r$. There is no demand that $j$ preserve $B$.
+The comparison $j$ is absent from both schemes. Indeed, the subset
+$\{x\in X:x\notin[j(x)]\}$ cannot be represented by any element
+$j(a)$ of $Y$, as is seen by substituting $a$ for $x$. Thus the
+distinction between the represented subsets and the external power
+set is essential.
+
+\subsection{Singletons and normalization}
+
+\begin{theorem}[Comparison theorem]\label{thm:comparison}
+Let $\aux\models\mathcal W$ and let $j$ be a comparison. Then
+$(X,\varepsilon)$ is a model of $\NF$, where
+\begin{equation}\label{eq:mem}
+        x\ep a\quad\longleftrightarrow\quad x\bmem j(a).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+If $a,b$ have the same $\varepsilon$-members, then $j(a),j(b)\in Y$
+have the same extension since both extensions lie in $X$. Hence
+$j(a)=j(b)$ and $a=b$. For comprehension, we first show how to
+change the level of an auxiliary-definable relation.
+
+There is a definable map $s:X\to Y$ given by $[s(x)]=\{x\}$. Existence
+and uniqueness follow from (ii) and (i). Set
+\[
+            q(x)=j^{-1}(s(x)).
+\]
+In the interpreted structure $q(x)$ is the singleton of $x$. It is
+injective. Only $s$ is used as a definable function of the auxiliary
+structure. We make three observations.
+
+\smallskip
+\noindent\emph{Raising a symmetric relation.}
+For an auxiliary-definable symmetric $R$ on $X$, the relation on $Y$
+\[
+        \exists u,v\in X\ (a=s(u)\land b=s(v)\land R(u,v))
+\]
+is symmetric and auxiliary-definable. By (iii) it is represented on $Y$.
+Pulling its code back by \eqref{eq:link} gives a code on $X$ for the
+relation
+\[
+        R^\uparrow=\{(q(u),q(v)):R(u,v)\}.
+\]
+In particular, the new relation is false off $q[X]^2$. Write
+$R^{(k)}$ for $k$ iterations, starting at $R$. All these relations are
+auxiliary-definable using the resulting codes. Applying this to equality
+shows that $D_k=q^k[X]$ is auxiliary-definable by the diagonal of
+the raised equality.
+
+\smallskip
+\noindent\emph{Lowering a unary predicate.}
+For any auxiliary-definable $A\subseteq X$, represent the diagonal
+$\{(a,a):a\in A\}$ on $X$ and transport it forward. If the resulting
+code is $t$, then
+\[
+             x\in q^{-1}[A]\quad\longleftrightarrow\quad
+             \Eg_t(s(x),s(x)).
+\]
+Thus inverse images under any fixed iterate of $q$ are available.
+This uses the opposite direction of the comparison.
+
+\smallskip
+\noindent\emph{Testing membership.}
+On $Y$ use the symmetric relation
+$\exists w\,(w\bmem a\land w\bmem b)$. Let $O$ be its pullback to
+$X$, represented by a code as above. Then
+\begin{equation}\label{eq:norm}
+      O(qx,y)\ \longleftrightarrow\ x\ep y,\qquad
+      O^{(k)}(q^{k+1}x,q^ky)\ \longleftrightarrow\ x\ep y .
+\end{equation}
+
+Fix a stratification $\tau$ of $\varphi(x,\bar a)$, with distinct bound
+variables. Include $x$ even if it does not occur. Choose an integer $N$
+at least as great as each assigned level and set $r_v=N-\tau(v)$.
+Replace a value $v$ by $z_v=q^{r_v}(v)$, taking the normalized values
+of free parameters as auxiliary parameters. Replace equality by equality.
+In an atom $u\ep v$ one has $r_u=r_v+1$, so replace that atom by
+$O^{(r_v)}(z_u,z_v)$. Keep Boolean operations and relativize the
+quantifier for $z_v$ to $D_{r_v}$. The result is a single auxiliary
+formula. For example, in $\exists v\,(u\ep v\land v\ep w)$ the levels
+$0,1,2$ give the test
+\[
+       \exists z\in D_1\,
+        \bigl(O^{(1)}(z_u,z)\land O(z,z_w)\bigr)
+       \quad\text{at }(z_u,z_w)=(q^2u,w).
+\]
+For all assignments, induction on the formula proves equivalence at
+the normalized values. The atomic steps use injectivity and
+\eqref{eq:norm}. For the existential step $q^{r_v}$ maps $X$ onto
+$D_{r_v}$, so witnesses translate in both directions.
+
+Conjoin the domain test $z_x\in D_{r_x}$ to the translated formula,
+even when $x$ is absent. This defines a subset of $D_{r_x}$. Lowering this
+predicate $r_x$ times gives an auxiliary-definable subset of $X$ whose
+members are precisely the original solutions. By (ii) this subset is
+$[b]$ for some $b\in Y$. Its required representative is $j^{-1}(b)$.
+Every use of $j$ in obtaining a defining formula has been to select a
+finite number of parameters externally.
+\end{proof}
+
+\begin{remark}\label{rem:five}
+The five principles of \cite{AlJohar} are immediate instances. In addition
+to the Sheffer operation $\{x:x\notin A\lor x\notin B\}$, singletons
+and union, they give
+\[
+ A\diamond B=\{\{x,z\}:\exists y\,(\{x,y\}\in A\land\{y,z\}\in B)\},
+ \qquad
+ \Omega=\{\{x,y\}:x\cap y\ne\varnothing\}.
+\]
+Here $\in$ denotes the interpreted membership. To read each display
+as comprehension in one free variable, replace a pair term by its defining
+formula. In composition the endpoints and middle point are at one level,
+the pair objects one level higher and the two input sets one higher again.
+In the last relation the common member is one level below the endpoints.
+Pairs exist by comprehension for $z=x\lor z=y$, also when $x=y$.
+\end{remark}
+
+\section{The coloured graph and finite supports}\label{sec:graph}
+
+We construct two frames to which Theorem~\ref{thm:comparison} can
+eventually be applied. We shall have to choose a different graph for each
+finite test. The following form of the extension argument works for an
+arbitrary set of colours. In particular, no enumeration of the vertices
+by natural numbers is involved.
+
+\subsection{A graph with finitely many older neighbours}
+
+Let $C$ be a nonempty set of colours and $K$ a symmetric irreflexive
+compatibility relation on $C$. Construct a coloured graph on $W$ in
+stages $n\in\Nat$. Write $W_{<n}$ for the vertices born before stage
+$n$. At stage $n$ introduce one vertex for every triple
+\[
+        (c,\eta,L),\qquad c\in C,\quad
+        \eta\in\Nat\sqcup W_{<n},\quad L\in\Fin(W_{<n}),
+\]
+where $\Fin(D)$ denotes the set of finite subsets of $D$. The stage is
+part of the identity of a vertex. Write $c(w)$ for its colour and
+$t(w)$ for its stage. If $t(u)<t(w)$, declare $u\sim w$ just when
+$u\in L_w$ and $K(c(u),c(w))$. Make adjacency symmetric and place no
+edges within a stage. The label $\eta$ has no role in the edge test.
+Automorphisms are required to preserve the colours and edges only.
+
+Given a finite set $E$ of old vertices and a colour $c$, we can realize
+any prescribed pattern on $E$ whose positive entries are compatible with
+$c$. Use the positive entries for $L$ at a stage later than all members
+of $E$. Natural number labels allow arbitrarily many distinct
+realizations. In particular one can avoid any additional finite set.
+
+\begin{lemma}[Extension]\label{lem:extension}
+Suppose $\pi:C_0\to C_1$ is a bijection between subsets of $C$ preserving
+and reflecting compatibility. Every finite partial isomorphism of graphs
+whose colours correspond under $\pi$ extends to an isomorphism of the
+induced subgraphs on the vertices of colours in $C_0$ and in $C_1$,
+with colour map $\pi$.
+\end{lemma}
+\begin{proof}
+An intermediate match $f$ is a partial isomorphism with the stated colour
+map. We maintain bounds $l,r$ such that every eligible vertex born before
+$l$ on the left or before $r$ on the right has been matched. Both
+matched sets have bounded stages. In addition, every unmatched vertex
+at or above the corresponding bound has only finitely many neighbours
+in the matched set on its side. Initially take $l=r=0$ and the given
+finite map.
+
+For a forward step fix $k$ above $l$ and above the stages of the two
+matched sets. For each unmatched eligible $x$ of stage $l$ place its
+image on the right at stage $k$, of colour $\pi(c(x))$, with label $x$
+in the second summand. Give it the list
+\[
+                \{f(u):u\in\dom f,\ u\sim x\}.
+\]
+This list is finite by the invariant. The labels are available because
+$l<k$ and make the images distinct. Compatibility ensures that none of
+the required edges is suppressed. The new points on either side form
+independent sets, so the enlarged match is a partial isomorphism.
+
+Increase $l$ by one. Each still outstanding vertex on the left at or
+above the new bound has only finitely many neighbours in the added
+stage, since those neighbours are older. On the right a still
+unmatched vertex earlier than $k$ was on none of the new lists. A
+vertex of stage $k$ has no edge within that stage, and a later vertex
+has only finitely many older neighbours. Thus both finiteness
+requirements persist. The matched stages remain bounded. Apply the
+same construction to the inverse map to increase $r$. Alternating these
+steps and taking the union gives the required isomorphism.
+\end{proof}
+
+Write $G=\Aut(W,c,\sim)$. Lemma~\ref{lem:extension} with $\pi=\id_C$
+makes every finite colour-preserving partial isomorphism extend to an
+element of $G$. Finiteness of the lists will also give an economical
+bound on $W$ in Section~\ref{sec:strength}.
+
+\subsection{Supports and their location}
+
+For a $G$-set $D$, let $\Fix(E)$ denote the pointwise stabilizer in $G$
+of a finite set $E\subseteq W$. An object is \emph{supported by} $E$
+if it is fixed by $\Fix(E)$. We use the induced actions on tuples,
+subsets and relations, so fixing a subset means preserving it setwise.
+Write $\Ps(D)$ for the family of finitely supported subsets of $D$ and
+$\Ds(D)$ for the frame of all finitely supported symmetric binary
+relations on $D$.
+
+\begin{lemma}[Least support]\label{lem:least}
+Every finitely supported object has a least finite support.
+If this support is $E$, the least support of its translate by $g$ is $gE$.
+\end{lemma}
+\begin{proof}
+Let $E,H$ support an object $a$ and let $v\in E\setminus H$.
+Put $E'=E\setminus\{v\}$. Realize a fresh $v'$ of the same colour
+as $v$ with the same adjacencies to $E'\cup H$, avoiding $E\cup H$.
+An automorphism $k$ fixes $E'\cup H$ pointwise and sends $v$ to $v'$.
+
+Take $g\in\Fix(E')$. If $gv=v$, it fixes $a$. Otherwise $gv\notin E$.
+The vertices $v'$ and $gv$ have the same adjacencies to $E'$ and
+neither is adjacent to $v$, since their colour is that of $v$.
+There is therefore $h\in\Fix(E)$ with $hv'=gv$. Both $k$ and $h$
+fix $a$, and $hk$ agrees with $g$ on $E$. Hence $(hk)^{-1}g$ also
+fixes $a$. This deletes $v$ from the support. A support of minimum
+size is consequently contained in every finite support. Conjugating
+stabilizers proves the last assertion.
+\end{proof}
+
+For a $G$-invariant region $V\subseteq W$ define
+\[
+ V^+=V\cup\{w:\exists v\in V\ (w\sim v)\},\qquad
+ X(I,V)=\pow(I)\times\Fin(V^{<\omega}).
+\]
+We call an element $(T,L)$ a record. The tag $T$ is fixed by $G$.
+The family $L$ is a finite \emph{set} of finite words. The empty family,
+the empty word, and words with repetitions are permitted. The entries of
+its words form a finite support of the record. Write
+$\supp(a)$ for the least support of any supported object $a$.
+
+\begin{lemma}[Location of supports]\label{lem:location}
+A supported relation of any fixed finite arity on $X(I,V)$ has least
+support contained in $V^+$. This includes unary subsets.
+\end{lemma}
+\begin{proof}
+Suppose $v$ is in a least support $E$ but outside $V^+$. Fix
+$g\in\Fix(E\setminus\{v\})$ and a tuple of records. Let $D$ consist
+of all the word entries in the tuple. On $D\cup(E\setminus\{v\})$
+use $g$, and on $v$ use the identity. This is injective since $D$ and
+$gD$ lie in $V$. There is no edge from $v$ to either of these sets.
+All other incidences and colours are respected. Extend the resulting
+finite map by Lemma~\ref{lem:extension}. The extension fixes $E$ and
+acts like $g$ on the tuple. The relation therefore has the same value
+on every tuple and its $g$-image. This contradicts minimality of $E$.
+\end{proof}
+
+\subsection{Rays}
+
+Let $J=\{0,\ldots,N-1\}$ for a positive integer $N$. We also consider
+$J=\Nat$ when working in $\ZFC$ in Section~\ref{sec:sizes}.
+Use $I_0=\Nat$ and $I_{i+1}=\pow(I_i)$ as far as required.
+Ray $i\in J$ has colours $(i,0,t)$ for $t\in I_i$, called tips, and
+one colour $(i,k)$ at each height $k>0$. The relation $K$ allows
+exactly consecutive heights on the same ray. Use this palette in the preceding construction.
+Write $i(w)$ and $k(w)$ for the ray and height of $c(w)$, with
+$k(w)=0$ for a tip. For a cutoff $h:J\to\Nat$ put
+\[
+  V_h=\{w:k(w)\ge h(i(w))\},\qquad
+  h^-(i)=\max\{h(i)-1,0\},\qquad X(a,h)=X(I_a,V_h).
+\]
+Then
+\begin{equation}\label{eq:expanded}
+                       V_h^+=V_{h^-}.
+\end{equation}
+One inclusion follows from compatibility. For the other, a vertex just
+below the cutoff has a neighbour one height higher, by the finite
+realization property. The positive heights never end, even when $J$ is
+finite.
+
+\section{Encoding one supported power set}\label{sec:power}
+
+The following bijection accounts for the choice of graph. It increases
+the tag index and decreases the cutoff. Both changes will be used.
+
+\begin{theorem}[One supported power]\label{thm:power}
+Let $a<b$ in $J$ and suppose that $h(i)=0$ exactly for $i\le b$.
+There is a $G$-equivariant bijection
+\begin{equation}\label{eq:power}
+                \Ps(X(a,h))\ \cong\ X(b,h^-).
+\end{equation}
+In particular it induces an isomorphism of their supported frames.
+\end{theorem}
+
+\begin{proof}
+Write $V=V_h$, $X=X(a,h)$ and $X'=X(b,h^-)$. We construct injections
+in both directions.
+
+\smallskip
+\noindent\emph{From a subset to a record.}
+First we describe coding into $I_b$. Each $I_i$ contains $\Nat$ and is
+transitive, since $\Nat$ is transitive and $D\subseteq\pow(D)$ for a
+transitive set $D$. Thus the $I_i$ increase by inclusion. The usual
+pairing on $\Nat$ gives an injection $p_0:I_0^2\to I_0$. Given $p_i$,
+use
+\[
+ p_{i+1}(A,B)=
+   \{p_i(0,t):t\in A\}\cup\{p_i(1,t):t\in B\}.
+\]
+The two parts are recoverable by injectivity. Iterating pairing and
+including a length codes finite sequences over $I_b$ in $I_b$.
+These choices act only on labels, on which $G$ acts trivially.
+A visible tip in $V$ lies on a ray $i\le b$. Hence its index lies in
+$I_b$. The positive-height colours are given by pairs of natural
+numbers. A record tag belongs to $I_{a+1}\subseteq I_b$. All these
+data, together with finite tables of bits, can therefore be coded
+unambiguously in $I_b$.
+
+Fix a well-order of $I_b$ and one of $\pow(I_b)$. For a finite
+enumeration $e$ of distinct vertices and a point $x=(T,L)\in X$
+enumerate $L$ without repetition, concatenate its words, and record
+\begin{enumerate}
+\item $T$, the number of words, their successive lengths and the colours
+of all their entries,
+\item the equality and adjacency matrices of the entries, and the
+equality and adjacency tests of every entry against each successive
+member of $e$.
+\end{enumerate}
+Use the least code in $I_b$ among all enumerations of $L$. Denote
+it by $d(e,x)$. The colours of the anchors $e$ themselves are not
+needed in this code. Simultaneously translating $e$ and $x$ leaves the
+set of codes unchanged, so $d(ge,gx)=d(e,x)$. Moreover
+\begin{equation}\label{eq:diagram}
+  d(e,x)=d(e,x')\quad\Longleftrightarrow\quad
+  (\exists g\in\Fix(\ran e))\ gx=x'.
+\end{equation}
+Indeed, matching presentations with equal codes define a bijection
+on the entries fixing the anchors. The equality tests make the map
+well defined even with repeated entries or overlaps with the anchors.
+The adjacency and colour tests make it a partial isomorphism, so
+Lemma~\ref{lem:extension} applies. The other direction is invariance.
+
+Take $A\in\Ps(X)$ and let $E=\supp(A)\subseteq V^+$ by
+Lemma~\ref{lem:location}. For each repetition-free enumeration $e$ of
+$E$, let
+\[
+ T_e(A)=\{d(e,x):x\in A\}.
+\]
+Since $A$ is invariant under $\Fix(E)$, \eqref{eq:diagram} implies
+$x\in A$ exactly when $d(e,x)\in T_e(A)$. Let $T_*$ be the least of
+the tags $T_e(A)$ and form the record
+\begin{equation}\label{eq:record}
+            \bigl(T_*,\{e:e\text{ enumerates }E,\ T_e(A)=T_*\}\bigr).
+\end{equation}
+Here and throughout this step enumerations have no repetitions. The
+second component is finite and nonempty, including when $E$ is empty,
+in which case it contains the empty word. It lies in the required
+region by \eqref{eq:expanded}. If two outputs agree, any common
+enumeration and the common tag recover both inputs. Equivariance
+follows because the least support translates, the set of possible tags
+is unchanged, and \emph{all} enumerations giving the selected tag are
+retained. Choosing an arbitrary single enumeration could break this
+last property.
+
+\smallskip
+\noindent\emph{From a record to a subset.}
+For $(T,L)\in X'$ take the subset of $X$ consisting of the following
+two sorts of members.
+\begin{align*}
+ &(I_a,\{z\}) &&
+    \text{if }z\in V^{<\omega},\ 
+        \exists t\in L\ (|z|=|t|\land \forall j<|t|\ z_j\sim t_j),\\
+ &(\varnothing,\{(v)\}) &&
+    \text{if }c(v)=(b,0,i)\text{ for some }i\in T.
+\end{align*}
+The notation $(v)$ means a word of length one. The two tags differ
+because $I_a$ is nonempty, and $h(b)=0$ makes every indicated tip
+available. The recipe commutes with $G$, so its output is supported by
+the entries of $L$.
+
+The tip tests recover $T$. If $L$ and $L'$ differ, take, after
+interchanging them if necessary, $t\in L\setminus L'$. For each $j$
+choose $z_j$ one height above $t_j$ on its ray, adjacent to $t_j$ and
+to no other distinct entry anywhere in the two families. This is a
+finite compatible pattern, and $z_j\in V$ by the definition of $h^-$.
+A word in either family passing the test must have precisely the entries
+of $t$ in their given order. When $t$ is empty the length requirement
+alone has the same effect. Thus the output distinguishes the inputs.
+
+\smallskip
+\noindent\emph{Equivariant matching.}
+For equivariant injections $f:D\to E$ and $g:E\to D$, put
+$A_0=D\setminus g[E]$ and let $A$ consist of all points reached from
+$A_0$ by finitely many applications of $gf$. It is invariant, and
+$A=A_0\cup gf[A]$. Use $f$ on $A$ and $g^{-1}$ on $D\setminus A$.
+The images are $f[A]$ and $E\setminus f[A]$, respectively. The map
+is therefore an equivariant bijection. Apply this construction to our
+two injections. A relation and its transport by an equivariant bijection
+have the same supports, which proves the frame assertion.
+\end{proof}
+
+\subsection{Changing the heights on a tail of rays}
+
+The next transport need not commute with the entire group. We give the
+local argument that substitutes for equivariance. For $a<b<c<d$ in
+$J$ define the cutoffs in Table~\ref{tab:cuts}. The operator
+$\ell_{u,v}$ in general has the successive values $0,1,2$ on the three
+intervals ending at $u,v$ and beyond $v$.
+\begin{table}[ht]
+\centering
+\caption{The two cutoffs and the effect of one supported power.}
+\label{tab:cuts}
+\smallskip
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Ray $i$ & $i\le b$ & $b<i\le c$ & $c<i\le d$ & $d<i$\\
+\midrule
+$\ell_{b,c}$ & 0 & 1 & 2 & 2\\
+$h=h_{b,c,d}$ & 0 & 1 & 2 & 3\\
+$h^-=\ell_{c,d}$ & 0 & 0 & 1 & 2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[Tail transport]\label{lem:tail}
+There is a frame isomorphism
+$\Ds(X(a,\ell_{b,c}))\cong\Ds(X(a,h_{b,c,d}))$.
+\end{lemma}
+\begin{proof}
+Fix all colours on rays $i\le d$. On rays $i>d$ match just the positive
+heights $k\ge 1$ to heights $k+1\ge 2$. This partial bijection of
+colours preserves and reflects compatibility. Lemma~\ref{lem:extension}
+with empty starting map yields a match $m$ of the corresponding induced
+graphs. It maps $V_{\ell_{b,c}}^+$ onto $V_h^+$ and $V_{\ell_{b,c}}$
+onto $V_h$. In particular it acts on the word entries to give a
+bijection $\widehat m$ of the record domains.
+
+Let $R$ be a supported symmetric relation on the source domain. It
+has a support $E\subseteq V_{\ell_{b,c}}^+$ by
+Lemma~\ref{lem:location}. Suppose $g\in G$ fixes $mE$ pointwise.
+On $E$ and the entries of any two source records, $m^{-1}gm$ is
+defined, fixes $E$ and preserves colours, because the two changes
+of colour cancel. It also preserves and reflects edges. An extension
+to an automorphism fixing $E$ shows that evaluating the transported
+relation on the two target records is unchanged by $g$. Thus $mE$
+supports the transported relation. Apply the same argument to
+$m^{-1}$ for the reverse inclusion of the relation families.
+\end{proof}
+
+
+\section{Finite comparisons and a countable model}\label{sec:games}
+
+There are two distinct tasks. At each prescribed depth we must find
+a record domain whose frame agrees to that depth with the frame on
+its supported subsets. We must then obtain a single domain on which
+the replies can be continued indefinitely. For the first task we use
+a finite colouring. For the second we express the possibility of
+continuing a history by first-order axioms.
+
+\subsection{Finite incidence types}
+
+In a frame $\mathcal D=(D,\rel)$, a position consists of a list of $p$
+points and a list of $r$ relations from $\rel$. We allow a special
+entry $*$, called a pass, in place of a point. Entries may repeat.
+The diagram of the position consists of the following bits.
+\begin{enumerate}
+\item For each point entry, does it equal $*$?
+\item For each ordered pair of point entries, are they equal?
+\item For each listed relation and each ordered pair of point entries,
+does the relation hold of the pair? A test involving a pass is false.
+\end{enumerate}
+The last tests include repeated indices. No equality between relation
+codes, or between a point and a code, is tested. This convention allows
+us to use the same game on relations and on any family of codes for them.
+
+The type at depth zero is the diagram. At depth $k+1$ the type is the
+triple consisting of the diagram, the set of depth-$k$ types obtained
+by appending one point or pass, and the set of depth-$k$ types obtained
+by appending one relation. Define $d(p,r)=p+p^2+rp^2$. The numbers
+\begin{align*}
+ t_0(p,r)&=2^{d(p,r)},\\
+ t_{k+1}(p,r)&=2^{d(p,r)+t_k(p+1,r)+t_k(p,r+1)}
+\end{align*}
+bound the number of types uniformly over all frames. Indeed one can
+number the diagrams by their bit strings and each set of extension types
+by its characteristic string in the preceding numbering. Unrealized
+types cause no difficulty. Use the notation
+\[
+ \chi_n(\mathcal D)=\text{type of the empty position at depth }4n,
+ \qquad m_n=t_{4n}(0,0).
+\]
+The factor four will account for two point requests and two relation
+requests in a single round.
+
+\begin{lemma}\label{lem:types}
+Frame isomorphisms preserve types at every depth. If two positions
+have equal types at depth $k+1$, any one extension of either position
+can be matched by an extension of the same kind of the other position
+so that the new types agree at depth $k$.
+\end{lemma}
+\begin{proof}
+An isomorphism carries the diagram to itself, taking passes to passes.
+It carries the possible point extensions onto the point extensions
+and the possible relation extensions onto the relation extensions.
+Induction therefore gives the first assertion. For the second, the
+type attained on one side belongs to the corresponding set of extension
+types on the other. Take any extension realizing it. The diagram in
+its type guarantees that a pass is matched exactly by a pass.
+\end{proof}
+
+\subsection{Two overlapping triples}
+
+\begin{lemma}\label{lem:window}
+For a colouring $f$ of increasing triples from $\{0,\ldots,N-1\}$
+with at most $m$ colours, where $N=2^{2^m}+1$, there exist
+$a<b<c<d<N$ with $f(a,b,c)=f(b,c,d)$.
+\end{lemma}
+\begin{proof}
+Set
+\[
+ R(i,j)=\{f(i,j,k):j<k<N\},\qquad
+ T(i)=\{R(i,j):i<j<N\}.
+\]
+The sets $R(i,j)$ have at most $2^m$ possible values, so $T(i)$ has
+at most $2^{2^m}$. Choose $a<b$ with $T(a)=T(b)$. Since $R(a,b)$
+belongs to $T(a)$, there is $c>b$ with $R(a,b)=R(b,c)$. Now
+$f(a,b,c)\in R(a,b)$, so some $d>c$ gives the desired equality.
+\end{proof}
+
+\begin{proposition}[Finite agreement]\label{prop:agreement}
+Fix $n$ and put $N=2^{2^{m_n}}+1$. On the graph of
+Section~\ref{sec:graph} with $J=\{0,\ldots,N-1\}$, or with $J=\Nat$,
+there are $a<b<c<d<N$ such that, for $X=X(a,h_{b,c,d})$,
+\begin{equation}\label{eq:agreement}
+             \chi_n(\Ds(X))=\chi_n(\Ds(\Ps(X))).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Build the graph for the chosen $J$ and colour the increasing triples
+below $N$ by
+\[
+          f(i,j,k)=\chi_n\bigl(\Ds(X(i,\ell_{j,k}))\bigr).
+\]
+Apply Lemma~\ref{lem:window} with $m=m_n$. For the resulting four
+indices write $h=h_{b,c,d}$. The two frame isomorphisms needed are
+\begin{align*}
+ \Ds(X(a,\ell_{b,c})) &\cong \Ds(X(a,h)),\\
+ \Ds(\Ps(X(a,h))) &\cong \Ds(X(b,\ell_{c,d})).
+\end{align*}
+The first is Lemma~\ref{lem:tail}. For the second, $h$ vanishes
+precisely up to $b$, and $h^-=\ell_{c,d}$, so
+Theorem~\ref{thm:power} applies. Lemma~\ref{lem:types} identifies the
+two sides of \eqref{eq:agreement} with $f(a,b,c)$ and $f(b,c,d)$,
+respectively. The number $N$ was determined before the choice of
+graph. The colouring is computed on that graph throughout the proof.
+No agreement between colourings for different choices of $J$ is needed.
+\end{proof}
+
+\subsection{A structure for each finite depth}
+
+\begin{lemma}[Tagged realization]\label{lem:tagged}
+Let $X$ be a nonempty $G$-set each of whose elements has finite
+support, and let $Y=\Ps(X)$. There is a structure
+$\aux\models\mathcal W$ such that
+\[
+          \Fr_\aux(S)\cong\Ds(X),\qquad
+          \Fr_\aux(P)\cong\Ds(Y).
+\]
+\end{lemma}
+\begin{proof}
+Use disjoint tags for copies of $X$ and $Y$, suppressing the tags on
+their elements. Add two distinct objects $S,P$. For $D=X,Y$ add
+objects $p_D(u,v)$ for $(u,v)\in D^2$, and objects $r_D(R)$ for the
+supported symmetric relations $R$ on $D$. Use separate tags for all
+these sorts. The relation $B$ is determined by the extensions
+\begin{align*}
+ [S]&=X, & [P]&=Y,\\
+ {}[x]&=\varnothing\quad(x\in X), &
+ [A]&=\{x\in X:x\in A\}\quad(A\in Y),\\
+ {}[p_D(u,v)]&=\{u,v\},&
+ [r_D(R)]&=\{p_D(u,v):(u,v)\in R\}.
+\end{align*}
+The test $x\in A$ on the right uses the underlying untagged objects.
+The pair objects have ordered indices, although their extensions are
+unordered. The only extensionality required by $\mathcal W$ is on $Y$,
+where it holds by construction.
+
+For $x,y\in D$ we have $\Eg_{r_D(R)}(x,y)$ exactly when $R(x,y)$.
+Indeed, a witnessing member of $r_D(R)$ must be $p_D(u,v)$ with
+$R(u,v)$ and $\{u,v\}=\{x,y\}$. If $x=y$ this forces $u=v=x$.
+Otherwise $(u,v)$ is $(x,y)$ or $(y,x)$, and symmetry suffices.
+Conversely $p_D(x,y)$ witnesses the test whenever $R(x,y)$.
+
+The group acts by transporting the indices within each tag and fixing
+$S,P$. Transport takes a supported subset or relation to one supported
+by the image of its support, by conjugation of stabilizers. Thus the
+action is defined on the whole structure. It preserves $B$, since for every $z$
+we have $[gz]=\{gu:u\in[z]\}$. Every object has finite support, using the union of
+two supports for a pair. For any formula, the union of supports of its
+parameters supports its truth set. This follows by induction since
+the action preserves equality and $B$, commutes with Boolean operations
+and carries witnesses bijectively to witnesses.
+
+Consequently each definable unary trace on $X$ belongs to $Y$. Each
+symmetrized binary trace on either $D$ is supported and so has a code
+$r_D(R)$. This proves the remaining schemes. Finally, an arbitrary
+$z\in M$, regardless of tag, defines a symmetric relation on $D$
+by the formula $\Eg_z(x,y)$. The same argument with parameter $z$
+shows that this relation is supported. Together with the calculation
+for $r_D(R)$ this proves equality of the two families on each sort.
+\end{proof}
+
+\subsection{Coherent replies}
+
+We give the compactness argument by the method of Henkin \cite{Henkin} because the structures
+providing finite agreement may vary with the depth.
+
+\begin{lemma}[Countable compactness]\label{lem:henkin}
+Let $T$ be a set of sentences in a countable relational language with
+equality and constants. If every finite subset of $T$ has a nonempty
+model, then $T$ has a nonempty countable model.
+\end{lemma}
+\begin{proof}
+Adjoin a countably infinite reserve of new constants and enumerate all
+sentences of the enlarged language. Use $\neg,\land,\exists$ as logical
+primitives. Starting with $T$, make finitely many additions at each
+stage, preserving finite satisfiability. For the next sentence $\sigma$
+add $\sigma$ if doing so preserves this property and $\neg\sigma$
+otherwise. If both choices failed, the union of the two finite
+obstructions from the preceding theory could have no model.
+
+When the enumerated sentence is $\exists v\,\theta(v)$ and the positive
+choice is made, also add $\theta(c)$ for the first reserve constant
+absent from $\theta$ and all previous additions. The constant is absent
+from $T$. In a model of any finite part of the preceding theory together
+with $\exists v\,\theta(v)$, interpret $c$ as a witness, proving finite
+satisfiability again. The union $T^*$ decides every sentence and is
+finitely satisfiable since each finite list of additions occurs by
+some stage. In particular, every existential sentence in $T^*$ has a
+witness instance there. Its negative could not have been chosen at
+the stage when it was enumerated.
+
+Use constants as names of elements, identifying $c$ and $d$ if
+$c=d$ belongs to $T^*$. Interpret a relation on their classes according
+as the corresponding atomic sentence belongs to $T^*$. Equality is
+an equivalence and the interpretation is independent of representatives,
+since a failure would contradict finite satisfiability of a finite list
+of atomic or negated atomic sentences. In the resulting structure each
+sentence holds exactly when it belongs to $T^*$. Induct on formulas
+with constants substituted for all free variables. The Boolean clauses
+follow from completeness of the decisions and finite satisfiability.
+An existential in $T^*$ has the indicated witness, and any true instance
+forces the existential into $T^*$ since the instance contradicts the
+negation of the existential. The structure is nonempty and each
+class can be coded by its least constant index.
+\end{proof}
+
+\begin{theorem}[Passage to a comparison]\label{thm:passage}
+Let $T$ be a theory in a countable language extending the auxiliary
+language by relation symbols and constants. Suppose that for every finite
+$T_0\subseteq T$ and every $n$ there exists a model $\aux$ of $T_0$
+with
+\begin{equation}\label{eq:finite-hyp}
+             \chi_n(\Fr_\aux(S))=\chi_n(\Fr_\aux(P)).
+\end{equation}
+Then some countable model of $T$ admits a comparison.
+\end{theorem}
+\begin{proof}
+In a structure with $X=[S]$ and $Y=[P]$ a round consists of a request
+$u\in M$ and replies $a,d,r,q\in M$. Write its matches from the
+left frame to the right frame as follows.
+\[
+\begin{array}{ll}
+ \text{points}& (u,a)\ \text{if }u\in X,\quad
+                (d,u)\ \text{if }u\in Y,\\
+ \text{relation codes}& (u,r),\quad(q,u).
+\end{array}
+\]
+A history of $k$ rounds is a tuple of length $5k$. It is valid when
+all its point matches lie in $X\times Y$ and, for any two of its
+point matches $(x,y),(x',y')$ and any code match $(z,w)$, we have
+\begin{align*}
+       x=x' &\ \longleftrightarrow\ y=y',\\
+       \Eg_z(x,x') &\ \longleftrightarrow\ \Eg_w(y,y').
+\end{align*}
+The equality test applies to the point matches alone. The same point
+match can be used twice. For each $k$ these requirements give a
+first-order formula $V_k$ by taking finite conjunctions, guarding each
+point match by its indicated membership test.
+
+Add a predicate $G_k$ of arity $5k$ for each $k>0$ and read $G_0$ as
+a tautology. Adjoin to $T$ the universal closures, for every $k\ge0$,
+of
+\begin{align}
+ G_k(\bar h)&\ \longrightarrow\ V_k(\bar h),\nonumber\\
+ G_k(\bar h)&\ \longrightarrow\
+   \forall u\,\exists a,d,r,q\ G_{k+1}(\bar h,u,a,d,r,q).
+ \label{eq:replies}
+\end{align}
+The schemes already in $T$ retain their original language.
+
+Take a finite fragment and let $n$ bound all predicate indices appearing
+in it, including those in the conclusions of \eqref{eq:replies}.
+Take $\aux$ as in \eqref{eq:finite-hyp} for this $n$ and the required
+part of $T$. A history gives two positions in the two frames by using
+its point matches in order, inserting a pass on both sides for each
+inapplicable point request. Use the restrictions of the two lists of
+code matches as the two lists of relations. For $k\le n$, let $G_k$
+hold when all point matches are correctly sorted and the resulting
+positions have equal types at depth $4(n-k)$. Assign the remaining
+predicates arbitrarily. The empty history satisfies this condition by
+hypothesis. The diagrams give validity.
+
+If $k<n$ and $G_k$ holds, play $u$ as a left point if possible and
+pass otherwise. Next play $u$ as a right point if possible and pass
+otherwise. Then play the relation with code $u$ on the left, followed
+by the relation with code $u$ on the right. At each move use
+Lemma~\ref{lem:types}, interchanging the frames when appropriate.
+For a reply to a pass use $u$ as the unused entry in the history.
+For a relation reply take any code representing the answering relation.
+The four moves leave equal types at depth $4(n-k-1)$, establishing
+the required extension. In particular, the two uses of $u$ as a
+relation code impose no identification with its possible uses as a
+point. This proves finite satisfiability.
+
+Apply Lemma~\ref{lem:henkin} and enumerate the resulting nonempty
+countable domain, allowing repetitions. Starting with the empty
+history, request each element in turn and use \eqref{eq:replies}
+to continue, taking the first available reply tuple in a fixed
+enumeration. Every finite collection of matches occurs together in
+one valid history. The union of the point matches therefore defines
+an injective function, total on $X$ and onto $Y$ since each element
+has been requested. Call it $j$. For any code match $(z,w)$ and
+$x,x'\in X$, take a history containing this match and the matches
+for both points. It gives
+\[
+            \Eg_z(x,x')\longleftrightarrow \Eg_w(jx,jx').
+\]
+Every code occurs on each side, proving both directions of the frame
+isomorphism. Forgetting the predicates $G_k$ gives the asserted model.
+\end{proof}
+
+\begin{corollary}\label{cor:countable-nf}
+There exists a countable model of $\NF$.
+\end{corollary}
+\begin{proof}
+For each $n$, apply Proposition~\ref{prop:agreement} on its finite
+set of rays. The record domain is nonempty and each record has finite
+support. By Lemmas~\ref{lem:tagged} and~\ref{lem:types} we obtain a
+model of $\mathcal W$ satisfying \eqref{eq:finite-hyp}. Apply
+Theorem~\ref{thm:passage} with $T=\mathcal W$, then
+Theorem~\ref{thm:comparison} to its countable model. The interpreted
+domain is a subset of the countable auxiliary domain.
+\end{proof}
+
+It remains for Theorem~\ref{thm:A} to verify the set existence
+requirements of this argument. We do so in Section~\ref{sec:strength}.
+
+
+\section{The metatheory of the direct construction}\label{sec:strength}
+
+\subsection{Why the finite bound matters}
+
+For a prescribed number of rounds, the graph of
+Proposition~\ref{prop:agreement} has finitely many rays. The number
+of rays is a function of the number of rounds, with no fixed upper
+bound required. In particular, the proof must justify a statement of
+the form
+\[
+   \forall n\in\Nat\ \exists \aux\,
+       \bigl(\aux\models\mathcal W\ \land\ \chi_n(\Fr_\aux(S))=\chi_n(\Fr_\aux(P))\bigr).
+\]
+Collecting a sequence of witnesses for this statement would raise a
+set-existence question. The use of finite satisfiability in
+Lemma~\ref{lem:henkin} lets us avoid it.
+
+We give the details in $\ZC$. Here $\omega=\Nat$ is the least
+inductive subset of an inductive set, obtained by Separation.
+Induction for an arbitrary formula follows by separating its instances
+from $\omega$. Products exist since ordered pairs of elements of $D$
+belong to $\pow(\pow(D))$, using the Kuratowski code and enlarging $D$
+by finite unions as needed. Functions from $A$ to $B$ lie in
+$\pow(A\times B)$. For a set $D$ the spaces
+\[
+ D^{<\omega}\subseteq\pow(\omega\times D),\qquad
+ \Fin(D)\subseteq\pow(D)
+\]
+are sets by Separation, using functions on natural numbers as witnesses
+to finiteness. This also gives all finite strings of integers, the
+finite syntax trees written with parentheses, and finite sequences of
+these data. Natural numbers and their finite strings can be interchanged
+by a fixed coding, for instance by writing the entries in unary with
+separators after a leading binary digit $1$.
+
+\begin{lemma}[Bounded recursion]\label{lem:zc-rec}
+Suppose that for each finite history in a set $D$ a formula with fixed
+parameters specifies a unique next element of $D$. Then there is a
+function on $\omega$ following this rule, even when the formula has
+unbounded quantifiers.
+\end{lemma}
+\begin{proof}
+Induction gives a unique run of each finite length, since one more
+ordered pair can be adjoined by Pairing and Union. Separate from
+$\omega\times D$ the pairs appearing in some finite run. Two such
+runs agree on their common initial segment by uniqueness, which gives
+the required function.
+\end{proof}
+
+When a rule is specified only for histories satisfying an invariant,
+use a fixed element of $D$ on all other histories. Induction shows
+that the resulting run satisfies the invariant at every step.
+
+We use Choice in the form of selectors on the nonempty subsets of a
+set. To recall why the well-orders used earlier are available, fix such
+a selector for $D$. Consider all well-orders on subsets of $D$ in
+which each point is the selected element of $D$ minus its predecessors.
+They form a set of relations in $\pow(D^2)$, using reflexive orders to
+recover the fields. Any two have a largest identical initial segment,
+obtained by uniting their common initial segments. If both continued
+past it, their next elements would be the same by the selector rule.
+Hence the orders are comparable by end extension. Their union is a
+well-order, since for a nonempty subset one may take a segment
+containing any one of its points and find the minimum there. If its
+field omitted any element, appending the selected next point would
+give a larger order in the family.
+
+\subsection{Bounds for the individual constructions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+We verify that Corollary~\ref{cor:countable-nf} and its use of
+stratification are uniform in their natural number inputs.
+
+\smallskip
+\noindent\emph{The palette.}
+The finite tables defining $t_k(p,r)$ can be computed through any
+specified depth using finite number strings. For example, at depth
+$i$ only entries with $p+r\le 4n-i$ are needed for $m_n$. Arithmetic
+on these strings is given by finite runs. For every $N\in\omega$ there
+exists a finite sequence $(I_i)_{i\le N}$ beginning with $\omega$ and
+satisfying $I_{i+1}=\pow(I_i)$. This follows by induction on the
+formula asserting existence of such a sequence. Extend a witness by
+one ordered pair using Power Set. This particular induction has
+unbounded set quantifiers. With $N$ chosen as in
+Proposition~\ref{prop:agreement}, the palette is obtained by
+Separation using $\omega$ and $I_N$. The pairing maps of
+Theorem~\ref{thm:power} can all be recorded inside
+$\pow(I_N^2\times I_N)$.
+
+\smallskip
+\noindent\emph{The vertices.}
+A literal succession of sets of triples of increasing rank need not be
+collected. Represent a vertex by a finite, fully parenthesized word.
+Its root gives a stage and colour, followed by the label, either a
+natural number or a delimited earlier vertex word, and then a list of
+earlier vertex words for the neighbour set. Use distinct symbols for
+the two label alternatives. Require the stages to decrease strictly
+on passage to any child. Order the list without repetitions by length
+and then lexicographically, using a fixed well-order of the alphabet.
+The alphabet is a finite tagged union of the palette, $\omega$ and
+punctuation. Parsing and checking this convention involve only finitely
+many positions. The valid words therefore form a subset of a fixed
+word space. Conversely, finite data of the specified kind combine into
+such a word by sorting and concatenation. This gives exactly the
+vertices needed in Lemma~\ref{lem:extension}, and the edge test is a
+formula on two words. The natural labels and the labels that copy
+earlier vertices remain distinct.
+
+\smallskip
+\noindent\emph{Supports and positions.}
+The automorphisms and all partial matches lie in $\pow(W^2)$. The
+successive extensions in Lemma~\ref{lem:extension} are defined there
+with two additional natural number bounds, taking the least permissible
+new stage at each step. Lemma~\ref{lem:zc-rec} supplies the sequence,
+and its union is a relation on $W$. Use the same lemma for finite
+iteration in the equivariant matching argument, or test reachability
+directly by a finite word. For all the indices of this one comparison
+the record domains are contained in the common set
+\[
+      I_N\times\Fin(W^{<\omega}).
+\]
+Supported subsets and relations are separated from the power sets of
+this set and its square. For the upper points use the power set of the
+record bound in place of the bound itself. These spaces contain all
+the data for the tagged realization, after forming pairs and finite
+tagged unions. Positions are finite words over points, relations and
+the pass symbol. A table of types is a relation on these words and
+natural numbers. The iteration determining it takes place in the
+power set of that product. Every use of an image in these constructions
+can be implemented by Separation on the indicated target.
+
+\smallskip
+\noindent\emph{Truth and compactness.}
+For a set structure of nonempty domain $M$ in a language coded on
+$\omega$, assignments lie in $M^\omega$. Interpretations of symbols
+of variable finite arity can be recorded by subsets of
+$\omega\times M^{<\omega}$. Interpretations of constants are recorded
+in $\omega\times M$. A partial satisfaction relation through
+depth $i$ is a subset of $\omega\times M^\omega$. Start with the
+atomic tests and, at each next depth, extend the table by the truth
+clauses, varying the assigned value of one variable for an existential.
+Separation and Lemma~\ref{lem:zc-rec} give the full table by union.
+Thus satisfaction in set structures is available uniformly, including
+in the assertion that each finite part of a theory has a model.
+
+The axioms of $\mathcal W$ and the history axioms of
+Theorem~\ref{thm:passage} have codes forming a subset of $\omega$.
+In Lemma~\ref{lem:henkin} a state can be a finite list of sentences
+added to that fixed theory. Whether finite satisfiability survives a
+choice of sentence is a formula of set theory. Its quantifiers over
+possible models need no predetermined bound. The states themselves
+are in a fixed set, so Lemma~\ref{lem:zc-rec} applies. The quotient by
+equality can be taken on the least representative codes. The final
+play is again a recursion on finite lists in a fixed set. It gives
+$j$ as a subset of $X\times Y$ and the relation of
+\eqref{eq:mem} as a subset of $X^2$.
+
+\smallskip
+\noindent\emph{The whole scheme.}
+For a formula code, a stratification is witnessed by a finite string
+of levels, one for each free variable and each binder after renaming.
+All the translations of Theorem~\ref{thm:comparison} can be recorded
+by finite strings of formula codes and finite tuples of parameters
+from $M$. For any given level bound one constructs the required
+codes for raised equality and overlap by finite induction using the
+two representation schemes and the comparison. The inverse-image
+steps are finite inductions of the same kind. Induction over the
+formula tree using the satisfaction tables proves the translation
+for all assignments. Thus a single assertion about all codes follows,
+including formulas with vacuous variables. The resulting nonempty
+model has a domain coded on a subset of $\omega$.
+
+Finally take $\Con(T)$ to mean that no finite classical first-order
+deduction of $\bot$ from sentences of $T$ exists. For precision one
+may use natural deduction with $\land,\neg,\exists,\bot$, equality
+by reflexivity and substitution, and classical reductio. A derivation
+is a finite tree with marked discharges and the usual freshness
+condition on the variable in existential elimination. The set of
+codes of $\NF$ axioms exists by the stratification test above.
+Induction on derivations shows that truth of the undischarged
+hypotheses under an assignment implies truth of the conclusion.
+The conjunction and equality rules follow from their truth clauses.
+Negation introduction and reductio use the two truth values, and
+$\bot$ is always false. For existential introduction use the term
+value. For elimination assign a witness to the fresh variable, which
+leaves the other hypotheses and conclusion unchanged. Substitution
+of a free term agrees with changing the assignment by induction on
+formulas, after renaming bound variables. Hence a deduction of $\bot$
+from $\NF$ is impossible in the model just obtained. This proves
+$\ZC\vdash\Con(\NF)$.
+\end{proof}
+
+\subsection{Sizes when all rays are retained}\label{sec:sizes}
+
+We now work in ordinary $\ZFC$ for a separate calculation. The
+countably many rays in the untruncated version give a single graph
+on which every finite comparison can be performed. Put
+$\beth_0=\aleph_0$, $\beth_{\alpha+1}=2^{\beth_\alpha}$, and take
+suprema at limits. Write $C$ for the palette with $J=\Nat$.
+
+\begin{proposition}\label{prop:sizes}
+Choose the indices at each depth $n$ by Proposition~\ref{prop:agreement}
+on this one graph. Let $M_n$ be the full tagged domain of
+Lemma~\ref{lem:tagged}. Then
+\[
+ |W|=|M_n|=|C|=\beth_\omega,\qquad
+ \left|\prod_{n<\omega} M_n/U\right|=\beth_{\omega+1}
+\]
+for any ultrafilter $U$ on $\omega$ containing the tails.
+\end{proposition}
+\begin{proof}
+Put $\lambda=\sup_{i<\omega}|I_i|=\beth_\omega$.
+The tips already attain this supremum in their disjoint union.
+There are only countably many other colours. The finite word coding
+gives $|W|\le\lambda$, and stage zero contains all colours.
+Every record domain used here has size at most $\lambda$.
+It also has size at least $\lambda$. Fix any colour above the cutoff.
+At stage one, vertices of that colour can use as labels distinct
+stage-zero vertices for every colour. A record containing just the
+one-letter word of such a vertex retains its label.
+
+We detail the upper bound on the graph codes. In any one record
+domain $D=X(i,h)$ there is an equivariant injection $D^2\to D$.
+In a single tag store the two tags and one bit indicating whether
+the second word family contains the empty word. This is possible by
+the pairing maps on $I_{i+1}$. Double each letter of each word of the
+first family. For every nonempty word of the second family keep the
+first letter once and double each subsequent letter. Take the union
+of the resulting families. Parity of length separates them and the
+bit restores the empty word. This encoding is injective and commutes
+with every permutation of entries. Consequently a supported binary
+relation on $D$ is determined by its image as a supported subset of
+$D$. For $h=h_{b,c,d}$ apply Theorem~\ref{thm:power} first to $X(a,h)$
+and then to $X(b,h^-)$, since $h^-$ vanishes precisely through $c$.
+This bounds the lower and upper graph codes, respectively, by record
+domains of size $\lambda$. The point, pair and constant tags then give
+the asserted bound on $M_n$.
+
+Here an ultrafilter is a proper filter deciding every subset by
+including it or its complement. One extending the tail filter can
+be obtained by well-ordering $\pow(\omega)$ and adjoining each
+successive subset if it preserves the finite intersection property,
+and its complement otherwise. If both choices failed, two finite
+intersections would already be disjoint. Take the generated filter
+at the end. For the quotient, identify each $M_n$ with $C$ by a chosen bijection.
+Two sequences are equivalent when their agreement set belongs to $U$.
+Coding a sequence by its graph on $\omega\times C$ gives the upper
+bound $2^\lambda$ on the quotient, using Choice to select representatives.
+For the reverse inequality, let $C_n$ contain all colours on rays
+$i\le n$. It has size $|I_n|$. Fix injections $\pow(C_n)\to C$ using
+the tips on ray $n+1$. To each $A\subseteq C$ assign the sequence
+encoding $A\cap C_n$ at coordinate $n$. Distinct subsets disagree
+at a fixed colour, hence their codes differ on a tail. Their classes
+are distinct.
+\end{proof}
+
+For comparison, if a new vertex can specify an arbitrary subset of
+all older vertices, the first nonempty stage has size $\lambda$ and
+a preceding catalogue of size $\nu\ge\lambda$ yields $2^\nu$ new
+entries. The union of these catalogues has size $\beth_{\omega\cdot2}$.
+The finite lists in Lemma~\ref{lem:extension} remove this growth.
+Another useful scale comes from the bounded derivation in
+\cite{TTTarchive}. Starting at $\omega$, that construction applies
+$D\mapsto\bigcup_{i<\omega}\pow^i(D)$ four times. For infinite
+$|D|=\beth_\alpha$ one application has size
+$\sup_{i<\omega}\beth_{\alpha+i}=\beth_{\alpha+\omega}$, so the
+fourth bound is $\beth_{\omega\cdot4}$. It bounds designated proof
+data there, whereas Proposition~\ref{prop:sizes} measures particular
+model domains here. Neither calculation is a lower bound for $\NF$. The proof in $\ZC$
+never forms the union of all tip levels or this ultraproduct. It leaves
+open whether bounded Separation suffices for a comparable consistency
+bound.
+\section{An external bijection in a model of set theory}\label{sec:zff}
+
+We now require the upper points to be \emph{all} the internal subsets
+of a set in a model of pure set theory. There are two questions. Which
+closure conditions on the bijection will be part of the theory? How
+does a comparison of frames supply those conditions?
+
+\subsection{The seven additional axioms}
+
+The language of $\ZFF$ has equality, membership, a constant $S$ and a
+binary predicate $F$. The underlying axioms are Extensionality, Empty
+Set, Pairing, Union, Power Set, Infinity, Foundation, Separation and
+Replacement. Infinity asserts the existence of an inductive set.
+Replacement asserts existence of the exact image of a set under a
+relation total and single-valued on that set. Both schemes allow
+arbitrary set parameters and the constant $S$, and their defining
+formulas must be free of $F$. Choice is absent.
+
+Use the ordinary pure abbreviations for inclusion, unordered pairs
+and nonempty intersection. In particular $u=\{x,y\}$ abbreviates
+$\forall t\,(t\in u\leftrightarrow(t=x\lor t=y))$, with $x=y$
+permitted. The first four additional axioms are the universal closures
+of the following formulas.
+\begin{align*}
+ \text{(D)}\qquad & (\exists y\,F(x,y))\ \longleftrightarrow\ x\in S,\\
+ \text{(CD)}\qquad & F(x,y)\ \longrightarrow\ y\subseteq S,\\
+ \text{(I)}\qquad & F(a,b)\land F(c,d)\ \longrightarrow\
+                         (a=c\longleftrightarrow b=d),\\
+ \text{(Surj)}\qquad & y\subseteq S\ \longrightarrow\ \exists x\,F(x,y).
+\end{align*}
+These axioms permit the abbreviation $f(x)$ for the unique $y$ such
+that $F(x,y)$ when $x\in S$. In particular, to expand an assertion
+about $f(x)$, existentially bind its value with the conjunct $F(x,y)$.
+In the following clauses each displayed equality of the form
+$C=\{t\in S:\theta(t)\}$ means
+$\forall t\,(t\in C\leftrightarrow(t\in S\land\theta(t)))$.
+All three clauses are existence axioms.
+\begin{description}[leftmargin=3.8em,style=multiline,font=\normalfont]
+\item[(U)] For every $A\subseteq S$ there is a $B$ with
+\[
+     B=\{y\in S:\exists a\in A\ (y\in f(a))\}.
+\]
+\item[(UC)] For every $A,D\subseteq S$ there is a $C$ with
+\[
+ \begin{aligned}
+ C=\{c\in S:{}&\exists a\in A\ \exists b\in D\ \exists x,y,z\in S\\
+      & (f(a)=\{x,y\}\land f(b)=\{y,z\}\land f(c)=\{x,z\})\}.
+ \end{aligned}
+\]
+\item[(UIRS)] There is a $J$ with
+\[
+ J=\{c\in S:\exists x,y\in S\
+       (f(c)=\{x,y\}\land f(x)\cap f(y)\ne\varnothing)\}.
+\]
+\end{description}
+The bounds by $S$ on outputs and endpoints are redundant by (D) and
+(CD). In (UC) the three endpoints may coincide in any way. In (U) it
+is the union of the values that is required to exist. No axiom here
+postulates a set collecting the ordered pairs of the map.
+
+\subsection{The comparison suffices}
+
+For $M\models\ZF$ write $[T]$ for the external collection of members
+of $T$ in $M$. An internal set $A$ represents the external set $[A]$.
+The frame $\Fr_M(T)$ has point set $[T]$ and uses all codes $r$ in
+$M$ with the test
+\[
+       \Eg_r(x,y)\quad\longleftrightarrow\quad
+                  M\models\{x,y\}\in r .
+\]
+This is the earlier definition by Pairing and Extensionality.
+Throughout the argument, formation of sets in $M$ uses only pure
+formulas.
+
+\begin{proposition}\label{prop:zff-bridge}
+Let $M\models\ZF$, let $S$ be an element of $M$ and put
+$P=\pow^M(S)$. An external isomorphism
+$j:\Fr_M(S)\to\Fr_M(P)$ yields a model of $\ZFF$ on $M$ by taking
+$F(x,y)$ to mean $x\in[S]$ and $j(x)=y$. It also gives a model
+of $\NF$ on $[S]$ by $x\ep a$ if and only if $M\models x\in j(a)$.
+\end{proposition}
+\begin{proof}
+Write $X=[S]$ and $Y=[P]$. The point bijection gives (D), (CD),
+(I) and (Surj), since $Y$ consists precisely of the internal subsets
+of $S$. The empty subset belongs to $Y$, so $X$ is nonempty.
+
+For every internal $A\subseteq S$ there is an internal subset of $P$
+representing $j([A])$, the direct image of $[A]$. Indeed,
+$\pow^M(A)$ has a loop at $x$ precisely when $x\in[A]$. Transfer this
+graph to a code $Q$ on $Y$ and separate the points $y$ of $P$ with
+$\Eg_Q(y,y)$. Surjectivity shows that these are exactly the required
+points. Transferring loops the other way similarly represents
+$j^{-1}([D])$ for every internal $D\subseteq P$. The formulas
+of Separation use the transferred codes as parameters.
+
+For (U) apply Union in $M$ to the representative of the direct image.
+For (UC) let $A',D'$ represent the two direct images. In $M$ separate
+from $P$ the sets $w$ satisfying
+\[
+   \exists x,y,z\in S\
+   (\{x,y\}\in A'\land\{y,z\}\in D'\land w=\{x,z\}).
+\]
+Taking the represented inverse image gives exactly $C$.
+
+For (UIRS), code on $Y$ the symmetric relation of having a common
+member. Such a code is obtained by separating from $\pow^M(P)$ the
+pairs $\{u,v\}$ with $u,v\in P$ and $u\cap v\ne\varnothing$.
+Transfer the graph back to a code $R$ on $X$. The code may have
+members invisible to all pair tests. Inside $M$ form
+\[
+       D=\{w\in P:w\in R\land \exists x,y\in S\ (w=\{x,y\})\}.
+\]
+The represented inverse image of $D$ has exactly the members
+specified in (UIRS). Filtering the code is essential here because an
+arbitrary value of $j$ need not be a pair.
+
+Finally $(M,\in^M,S,P)$ satisfies $\mathcal W$.
+Extensionality and Power Set give clause (i), and Separation on $S$
+gives (ii). For (iii) separate from $\pow^M(T)$, for $T=S,P$, the
+pairs $\{x,y\}$ of members of $T$ for which the given formula holds
+in at least one order. Equality of unordered pairs leaves just the
+two possible orders, which agree on a loop. Theorem~\ref{thm:comparison}
+now proves the last assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:zff-basis}
+In any model of $\ZFF$, define $x\ep a$ on $[S]$ by
+$x\in[f(a)]$. The interpreted structure satisfies Extensionality and
+the five principles of Remark~\ref{rem:five}.
+\end{proposition}
+\begin{proof}
+By the first four additional axioms, every internal subset of $S$
+is the value of exactly one point, and all values are internal
+subsets. This gives nonemptiness and Extensionality. Pure Separation
+forms the subset of $S$ outside at least one of $f(a),f(b)$ and
+forms each singleton, so their inverse values give the Sheffer
+operation and singletons. Likewise the interpreted pair of $x,y$
+is exactly the inverse value of the internal $\{x,y\}$.
+The inverse values of the outputs of (U), (UC) and (UIRS) therefore
+give union, unordered composition and the intersection relation,
+respectively. For example, in (UC) take $A=f(u)$ and $D=f(v)$.
+The two input pair tests say that the interpreted pairs of $x,y$
+and $y,z$ belong respectively to $u$ and $v$ in the interpreted
+membership. The output point $c$ is the interpreted pair of $x,z$.
+\end{proof}
+
+Appendix~\ref{sec:optionalbasis} gives a direct proof that these
+five principles, with Extensionality, suffice for $\NF$. Thus the
+interpretation applies even when the map $f$ was given only by
+the seven axioms.
+
+\subsection{The restriction on Separation}
+
+\begin{proposition}\label{prop:zff-diagonal}
+In every model of $\ZFF$ the instance of Separation on $S$ for
+$\neg\exists y\,(F(x,y)\land x\in y)$ fails. No pure formula with
+parameters defines $F$ even on $[S]\times[\pow^M(S)]$.
+\end{proposition}
+\begin{proof}
+If the separated set $d$ existed, it would be a subset of $S$.
+Choose $a$ with $F(a,d)$. Then $a\in S$ and functionality gives
+$a\in d$ if and only if $a\notin d$. A pure definition on the stated
+rectangle would give the same separation by bounding $y$ to the
+internal power set of $S$. In particular no internal set of ordered
+pairs can represent the graph even on that rectangle, since testing
+membership of $\{\{x\},\{x,y\}\}$ in such a set is pure.
+\end{proof}
+\section{Realizing the two frames in pure set theory}\label{sec:forcing}
+
+We now require the two point domains to be a set and its \emph{internal}
+power set in a structure for pure set theory. The difficulty is to
+exclude all extra subsets and graphs that the structure might see.
+We realize both frames at once, keeping enough symmetry to control
+every internal code. For the consistency argument we need only a fixed
+finite fragment of the pure axioms at a time. The construction is
+related to the embedding method of Jech and Sochor
+\cite{JechSochor,Jech}. Here a single condition will decide the
+relevant formulas on a set of names and yield a two-valued structure.
+
+\begin{theorem}[Simultaneous realization]\label{thm:realization}
+Fix a finite list $\Delta$ of axioms of $\ZF$, including
+Extensionality, Pairing and Power Set. The following is provable in
+$\ZFC$ for each such list. Let a group $G$ act on sets $W$ and $X$.
+Assume each $x\in X$ is fixed by the pointwise stabilizer of some
+finite subset of $W$. Put $Y=\Ps(X)$. There exist a set structure
+$M\models\Delta$, an element $A$ of $M$, and isomorphisms of frames
+\[
+ \Ds(X)\cong\Fr_M(A),\qquad
+ \Ds(Y)\cong\Fr_M(\mathcal P^M(A)).
+\]
+The point maps $e$ and $k$, respectively, also satisfy
+$M\models e(x)\in k(D)$ if and only if $x\in D$.
+\end{theorem}
+
+The list is fixed \emph{before} the proof in $\ZFC$. Throughout this
+section a class is given by a formula of set theory with set parameters.
+The forcing relation for a fixed formula will itself be given by a
+formula, obtained by a finite translation. We never require one truth
+predicate covering all formulas on a proper class.
+
+\subsection{Conditions, names and symmetry}
+
+Choose an infinite cardinal $\mu$ large enough to index the disjoint
+union of $X$, $Y$, $X^2$, $Y^2$ and the two sets of supported symmetric
+binary relations on these domains. Put $K=\mathcal P(\mu)$.
+Conditions in $\mathbb P$ are partial functions
+\[
+       p:X\times K\times K\rightharpoonup\{0,1\},
+       \qquad |\operatorname{dom}(p)|\leq\mu.
+\]
+Write $q\leq p$ for extension and $\mathbf 1$ for the empty function.
+The pair $(x,i)$ indexes a row and the last coordinate is a column.
+The union of at most $\mu$ mutually compatible conditions is a common extension since
+$\mu\cdot\mu=\mu$. In particular we can meet any list of at most
+$\mu$ dense open requirements below a given condition by successively
+extending, taking unions at limits and at the end.
+
+A lift $\pi=(g,(\sigma_x)_{x\in X})$ of $g\in G$ acts on coordinates by
+\[
+     (x,i,\beta)\longmapsto (gx,\sigma_x(i),\beta),
+\]
+where $\sigma_x$ is an arbitrary permutation of $K$ for each $x$.
+Composition with $(h,(\tau_x)_{x\in X})$ acting first gives the lift of
+$gh$ with row permutations $\sigma_{hx}\circ\tau_x$. The lifts thus form
+a group acting on $W$ through $g$, on rows by the first two coordinates
+above, and on $\mathbb P$ by moving coordinates. Its action on
+$\mathbb P$ is by order automorphisms.
+
+Set $N_0=\varnothing$, $N_{\alpha+1}=\mathcal P(\mathbb P\times N_\alpha)$,
+and take unions at limit ordinals. These stages increase by inclusion.
+A name is an element of some $N_{\alpha+1}$, and its rank is the
+least such $\alpha$. A set of pairs of conditions and names is again
+a name, since Replacement bounds the ranks of its children. Lifts act
+recursively by $\pi a=\{(\pi s,\pi u):(s,u)\in a\}$.
+
+For clarity about definability, the initial sequence of stages through
+any given ordinal is a set. The recursion that constructs it has
+unique initial segments by induction, and at a limit their union
+exists by Replacement. The action on names of bounded rank can likewise
+be computed on a set of stages. Results agree on overlapping segments
+by uniqueness. The same observation applies to the atomic and symmetry
+recursions below, using the maximum of the ranks for a pair of names.
+
+We spell out the truth conditions to avoid any appeal to a generic
+extension. A property holds \emph{densely below} $p$ if every $q\leq p$
+has an extension $r\leq q$ with the property. Call $u$ active in $a$
+at $q$ if $(s,u)\in a$ for some $s$ with $q\leq s$.
+Define $p\Vdash a=b$ by the following requirement in both directions.
+For each $q\leq p$ and each $u$ active in $a$ at $q$, densely below
+$q$ there is a $v$ active in $b$ at the current condition $r$ with
+$r\Vdash u=v$. This recurses on strictly smaller child ranks.
+For membership use the clause
+\[
+ p\Vdash u\in a
+ \ \Longleftrightarrow\
+ \forall q\leq p\ \exists r\leq q\ \exists v\,
+     (v\text{ active in }a\text{ at }r\land r\Vdash u=v).
+\]
+Thus equality requires that every active child of either name be
+forced to belong to the other, at every extension.
+
+\begin{lemma}\label{lem:fr-atomic}
+Atomic forcing persists under strengthening and holds at $p$ whenever
+it holds densely below $p$. At each condition forced equality is an
+equivalence relation and admits substitution in both arguments of
+membership. Lifts preserve and reflect atomic forcing when applied
+simultaneously to the condition and the names.
+\end{lemma}
+\begin{proof}
+Persistence follows by restricting the extensions considered. For
+equality forced densely, fix an active child at $q\leq p$. Below any
+extension of $q$, first obtain equality of the two names and then match
+that still active child. This gives the required density. For membership
+one composes the two dense searches in the same way.
+
+Reflexivity follows by matching a child to itself and inducting on rank.
+Symmetry follows from the two directions of the definition. For
+transitivity, given $a=b$ and $b=c$ forced at $p$, start with any
+active child of $a$ below $p$. Match it densely to a child of $b$ and
+then that child densely to one of $c$. The three child ranks are all
+smaller than the respective parent ranks, so induction on the maximum
+rank gives equality of the outer children at the last condition.
+The reverse matching starts at $c$. This proves transitivity. If
+$p$ forces $u=u'$, $a=a'$ and $u\in a$, match $u$ densely to an active
+child of $a$, then to one of $a'$. Transitivity identifies the latter
+with $u'$. Finally lifts and their inverses preserve activity and
+density, so induction in the equality definition, followed by the
+membership definition, proves the last assertion.
+\end{proof}
+
+A support for a name $a$ is a pair of finite sets $E\subseteq W$ and
+$J\subseteq X\times K$ such that
+$\mathbf 1\Vdash\pi a=a$ whenever $\pi$ fixes $E$ and $J$ pointwise.
+Write $H$ for the names having such a support and having all their
+children in $H$, by recursion on rank. Lifts permute $H$ since a
+conjugate stabilizer fixes the transported support. If $a,b$ have
+all their children in $H$, even before we know that $a,b\in H$,
+we have the useful criterion
+\begin{equation}\label{eq:fr-ext}
+ p\Vdash a=b\quad\Longleftrightarrow\quad
+ \forall q\leq p\ \forall u\in H\,
+   (q\Vdash u\in a\ \Longleftrightarrow\ q\Vdash u\in b).
+\end{equation}
+Indeed, substitution gives one direction. For the other, each active
+child is forced to belong to its parent by reflexivity, so the displayed
+test gives the two inclusions in the equality definition.
+
+\subsection{The pure axioms on symmetric names}
+
+Take all parameters and quantified variables in $H$. A conjunction is
+forced when both conjuncts are forced. A negation is forced when no
+extension forces its argument. An existential is forced when densely
+there is a witness in $H$ at the current condition. Each clause preserves
+persistence and the rule that dense truth implies truth. For negation
+this follows since an extension forcing the argument would preclude
+any further extension forcing its negation. For the existential one
+composes two dense searches. For conjunction one uses dense truth for
+each conjunct. Induction also gives substitution and covariance under
+lifts, using the bijection of $H$ for the existential clause.
+
+Every formula can be decided on a dense set of conditions. Starting
+from any condition, either some extension forces the formula or the
+condition already forces its negation. Consequently failure to force
+a formula at $p$ gives an extension forcing its negation, by the dense
+truth rule. With the classical abbreviations for the other connectives
+we obtain
+\begin{align*}
+ p\Vdash(\varphi\to\psi)
+ &\iff \forall q\leq p\ (q\Vdash\varphi\ \Longrightarrow\ q\Vdash\psi),\\
+ p\Vdash\forall x\,\varphi(x)
+ &\iff \forall u\in H\ (p\Vdash\varphi(u)).
+\end{align*}
+For example, a violation on the right of either line can be strengthened
+to force a counterexample. Likewise a disjunction is forced exactly
+when densely one of its disjuncts is forced, by deciding both.
+In particular the forward implication in \eqref{eq:fr-ext} and its
+converse give forced Extensionality for $H$.
+
+\begin{lemma}[Sets of representatives]\label{lem:fr-list}
+Let $\theta(x)$ be a membership formula with parameters in $H$.
+Suppose $L\subseteq H$ is a set and whenever $p\Vdash\theta(u)$,
+densely below $p$ one has $r\Vdash u=v$ for some $v\in L$.
+Then the name
+\[
+ b=\{(s,v)\in\mathbb P\times L:s\Vdash\theta(v)\}
+\]
+lies in $H$ and $\mathbf 1\Vdash\forall x\,(x\in b\leftrightarrow\theta(x))$.
+\end{lemma}
+\begin{proof}
+At any $p$ and for $u\in H$, membership in $b$ forced at $p$ gives
+$\theta(u)$ densely by substitution, hence at $p$. Conversely the
+assumed dense equalities for $\theta(u)$ give $r\Vdash\theta(v)$,
+so $(r,v)\in b$ and $v$ is active at $r$. This proves the desired
+equivalence of tests at all conditions.
+
+Every lift fixing the union of the supports of the parameters preserves
+the tests for $\theta$ under simultaneous transport of condition and
+argument. Covariance and the equivalence just proved show that $b$
+and $\pi b$ have identical membership tests on $H$. Both have children
+in $H$, so \eqref{eq:fr-ext} gives $\mathbf 1\Vdash\pi b=b$. This
+supplies a support even if the chosen $L$ has no symmetry at all.
+\end{proof}
+
+\begin{proposition}\label{prop:fr-zf}
+For each fixed axiom $\sigma$ of pure $\ZF$, we have $\mathbf 1\Vdash\sigma$ in $H$.
+\end{proposition}
+\begin{proof}
+Extensionality has been proved. A name with no children is empty, and
+a name with two children $u,v\in H$, both attached at $\mathbf 1$,
+represents their unordered pair. The latter assertion follows from
+the disjunction clause, and the union of the two supports suffices.
+We denote this pair name by $[u,v]_{\mathbb P}$.
+
+For $a\in H$ let $L_a$ be the set of all its children, ignoring their
+attached conditions. For Separation apply Lemma~\ref{lem:fr-list} to
+$x\in a\land\varphi(x)$ with list $L_a$. For Union apply it to
+$\exists y\,(y\in a\land x\in y)$ with list
+$\bigcup_{v\in L_a}L_v$. Indeed, densely obtain $y$, then identify it
+with a child $v$ of $a$, and finally identify $x$ with a child of $v$.
+The last set exists by Replacement and Union.
+
+For Power Set let $L$ consist of all names in $H$ which are subsets,
+in the metatheory, of $\mathbb P\times L_a$. This is a set by
+Power Set and Separation. For each $u\in H$ the construction in
+Lemma~\ref{lem:fr-list} for $x\in a\land x\in u$ gives a name
+$b\in L$. Whenever $p\Vdash u\subseteq a$, membership in $b$ and in
+$u$ has the same tests at all extensions of $p$. Thus $p\Vdash u=b$.
+This verifies the hypothesis on representatives for $u\subseteq a$, and another
+application of the lemma yields the power set.
+
+For Replacement fix a formula $\varphi(x,y)$ with its parameters.
+Consider the formula
+\[
+ \theta(y)\equiv\exists x\bigl(x\in a\land\varphi(x,y)
+       \land\forall z\,(\varphi(x,z)\to z=y)\bigr).
+\]
+For each $(v,r)\in L_a\times\mathbb P$ for which there exists
+$w\in H$ with $r\Vdash\varphi(v,w)$, take the least possible rank
+of $w$. This is a definable function on a set, as $\varphi$ is fixed.
+Replacement bounds all these ranks by one ordinal. Choice in the
+metatheory now selects a witness $w_{v,r}$ for each such pair from a
+single set of names. Use their range as the set of representatives. If $p\Vdash\theta(y)$,
+densely choose a witness $x$ and then an extension $r$ identifying
+$x$ with a child $v$ of $a$. Thus $r\Vdash\varphi(v,y)$, and
+uniqueness forces $w_{v,r}=y$ there. The lemma realizes $\theta$.
+At every condition forcing totality and uniqueness on $a$, this
+formula agrees with the required image predicate. Indeed, given an
+input and an output, densely take the unique witness supplied by
+totality and identify the output with that witness. The implication
+clause gives the scheme.
+
+For Infinity define $\check t=\{(\mathbf 1,\check u):u\in t\}$ by recursion on rank for
+each set $t$. These names and all their descendants are fixed by
+every lift. Ground equality and membership between check names are
+forced at every condition when true, and at none when false. To see
+this, induct on the maximum of the ranks of the two ground sets for
+equality, matching children, then use the membership clause. The name
+$\check\omega$ contains $\check 0$, and each forced member is densely
+equal to some $\check n$. The active children of
+$\check{n+1}$ are just those of $\check n$ together with $\check n$.
+The disjunction clause therefore gives the full successor formula even
+for tests by arbitrary names in $H$. This proves inductiveness.
+
+For Foundation suppose $p\Vdash\exists x\,(x\in a)$. Below any
+$q\leq p$ choose $r\leq q$ and $u\in H$ with $r\Vdash u\in a$,
+minimizing the rank of $u$ over all such choices below $q$. If an
+extension forced a common member of $u$ and $a$, one could strengthen
+to obtain a witness and then identify it with a child of $u$. This
+would give a member of $a$ of strictly smaller rank forced below $q$.
+Thus $r$ forces $u$ disjoint from $a$, as required densely below $p$.
+\end{proof}
+
+\subsection{The prescribed points and relations}
+
+For a set $U\subseteq H$ write
+$\langle U\rangle_{\mathbb P}=\{(\mathbf 1,u):u\in U\}$.
+Its membership test asks for dense equality to a member of $U$.
+It belongs to $H$ whenever some finite support preserves $U$ setwise.
+For each row use the name
+\[
+   b_{xi}=\{(p,\check\beta):\beta\in K,\ p(x,i,\beta)=1\},
+\]
+where the displayed equality requires that the bit be defined. This
+name has support consisting of the row alone. A condition assigning
+a one at the indicated coordinate forces $\check\beta\in b_{xi}$.
+A zero forces its negation, since any active child at that column
+would require a one, and check names at different columns are forced
+unequal. For distinct rows and any condition there is a column used
+by neither row, as $|K|>\mu$. Assigning opposite bits in this column
+gives an extension forcing the two row names unequal. Consequently
+no condition can force equality of the names of distinct rows.
+
+We use the names
+\[
+   f_x=\langle\{b_{xi}:i\in K\}\rangle_{\mathbb P},
+   \qquad
+   u_D=\langle\{f_x:x\in D\}\rangle_{\mathbb P}\quad(D\in Y),
+   \qquad a=u_X .
+\]
+A lift of $g$ takes these first two names to $f_{gx}$ and $u_{gD}$
+respectively. Vertex supports for $x$ and $D$ therefore suffice.
+For $x\ne x'$ no condition forces $f_x=f_{x'}$, since any row over
+$x$ would have to be densely equal to one over $x'$. It follows that
+\begin{equation}\label{eq:fr-points}
+ p\Vdash f_x\in u_D\quad\Longleftrightarrow\quad x\in D,
+ \qquad \mathbf 1\Vdash u_D\subseteq a .
+\end{equation}
+For the inclusion, every active child of $u_D$ is also active in $a$.
+A point in the symmetric difference of $D,D'$ distinguishes $u_D$
+from $u_{D'}$ at every condition.
+
+Let $T$ be either $X$ or $Y$, and write $t_v$ for $f_v$ or $u_v$,
+respectively. For each supported symmetric relation $R$ on $T$ put
+\[
+ d_{vw}=[t_v,t_w]_{\mathbb P},\qquad
+ c_R=\langle\{d_{vw}:(v,w)\in R\}\rangle_{\mathbb P}.
+\]
+The pair names move equivariantly, and every vertex support of $R$
+supports $c_R$. At any condition,
+\begin{equation}\label{eq:fr-rel}
+        p\Vdash d_{vw}\in c_R\quad\Longleftrightarrow\quad (v,w)\in R .
+\end{equation}
+Indeed, forced equality of two pair names requires each of their
+point names to match densely one on the other side. By separation of
+distinct point names this gives the same external unordered pair,
+including the case of a loop. Symmetry of $R$ then proves the forward
+direction. The reverse direction uses an active child.
+
+\subsection{One condition and a two-valued structure}
+
+Form an initial set $C_0$ of names consisting of all $f_x,u_D$ and
+all $d_{vw},c_R$ from both sorts. In particular $a\in C_0$. This is
+where the size of the prescribed data matters. We have
+$|C_0|\leq\mu$, although the family of rows over a single point is
+larger.
+
+In addition to $\Delta$ take the atomic formulas for equality and
+membership, the formula $u\subseteq v$, and the formula
+\[
+          \forall w\, (w\in d\leftrightarrow (w=u\lor w=v)).
+\]
+Expand the abbreviations using $\land,\neg,\exists$ and take all
+subformulas. Denote the resulting finite list by $\Phi$. Each member
+of $\Phi$ is tested with all assignments to its free variables. Any
+mention of forcing on this list can be written as finitely many cases.
+
+\begin{lemma}\label{lem:fr-decide}
+There are $C_0\subseteq C\subseteq H$ of size at most $\mu$ and a
+condition $q$ with the following properties.
+\begin{enumerate}
+\item Every formula in $\Phi$ with parameters in $C$ is decided by $q$.
+\item If $\exists u\,\varphi(u,\bar v)$ is in $\Phi$ and is forced
+by $q$ at a tuple $\bar v$ from $C$, then $q\Vdash\varphi(w,\bar v)$
+for some $w\in C$.
+\item If $u\in C$ and $q\Vdash u\in a$, then $q\Vdash u=f_x$ for
+some $x\in X$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First bound all future choices of witnesses by a set. Choose
+$\alpha_0$ such that $C_0\subseteq N_{\alpha_0}$. Given $\alpha_m$,
+consider all existential formulas as in (ii), all tuples from
+$H\cap N_{\alpha_m}$ of the appropriate arity and all conditions $r$.
+Where an individual witness $w\in H$ exists with
+$r\Vdash\varphi(w,\bar v)$, record the least possible rank of $w$.
+As in the proof of Replacement above, this yields a set of ordinals.
+Let $\alpha_{m+1}$ be the least ordinal strictly larger than $\alpha_m$
+and all the recorded ranks. This defines an ordinary recursion on
+$\omega$. For $\lambda=\sup_m\alpha_m$ put $B_*=H\cap N_\lambda$.
+Every finite tuple from $B_*$ occurs at some stage. Thus, for a tuple
+from $B_*$, if some witness works at $r$, a witness in $B_*$ works
+at the same $r$. Fix well-orders
+of $B_*$, $\mathbb P$ and $B_*^{<\omega}$.
+
+Start with $p_0=\mathbf 1$. Given $C_m\subseteq B_*$ and $p_m$,
+request a decision for every formula in $\Phi$ on every appropriate
+tuple in $C_m$. For existential formulas require either a negative
+decision or a specific witness in $B_*$ forced to work.
+For each $u\in C_m$ also require that $u\in a$ be denied or that $u$
+be identified with some $f_x$. The requirements are dense and persist
+under strengthening. For existential formulas this follows from
+the density clause after a positive decision and the bound just
+proved. For the last request it follows from the description of the
+children of $a$.
+
+There are at most $\mu$ requests at each stage since $|C_m|\leq\mu$
+and $\mu$ is infinite. Process them in the induced well-order, taking
+least possible stronger conditions, with unions at limits and at
+the end. All these unions have domains of size at most $\mu$. Call
+the resulting condition $p_{m+1}$ and adjoin to $C_m$ the least
+witness at $p_{m+1}$ for every positively decided existential request.
+This gives $C_{m+1}\subseteq B_*$ of size at most $\mu$. Take
+$C=\bigcup_{m<\omega}C_m$ and $q=\bigcup_{m<\omega}p_m$.
+Every finite tuple occurs together at some stage, and all decisions
+and witnesses persist to $q$.
+\end{proof}
+
+On $C$ put $u\sim_q v$ if $q\Vdash u=v$. Let $M=C/{\sim_q}$, write
+$\rho(u)$ for the class of $u$, and set $\rho(u)\in^M\rho(v)$ if
+$q\Vdash u\in v$. This is well defined by
+Lemma~\ref{lem:fr-atomic}. For each formula in $\Phi$ we have
+\begin{equation}\label{eq:fr-truth}
+     M\models\varphi(\rho(\bar u))\quad\Longleftrightarrow\quad
+                    q\Vdash\varphi(\bar u),
+\end{equation}
+with $\rho$ applied componentwise. The atomic and conjunction steps
+of the induction follow from the definitions. For negation the
+subformula is decided, so its failure to be forced at $q$ means
+its negation is forced there. For an existential forced at $q$, use
+clause (ii) to obtain a witness. Conversely a witness in $M$ has a
+representative in $C$ forcing the matrix at $q$, hence also at all
+stronger conditions. Thus Proposition~\ref{prop:fr-zf} yields
+$M\models\Delta$. Put $A=\rho(a)$. The last clause of
+Lemma~\ref{lem:fr-decide} and \eqref{eq:fr-points} show that
+$e(x)=\rho(f_x)$ bijects $X$ onto the members of $A$.
+
+\subsection{Why every internal trace is supported}
+
+A condition deciding all the tests need not be invariant under the
+group. The unassigned rows permit an adjustment of each lift which
+makes two decisions comparable.
+
+\begin{lemma}[Trace lemma]\label{lem:fr-trace}
+Let $T$ be a $G$-set and suppose $(t_v)_{v\in T}$ is a family in $C$
+such that every lift $\pi$ of $g$ satisfies
+$\mathbf 1\Vdash\pi t_v=t_{gv}$. For each $z\in C$ the set
+\[
+                  \{v\in T:q\Vdash t_v\in z\}
+\]
+has finite vertex support.
+\end{lemma}
+\begin{proof}
+Fix a support $(E,J)$ for $z$ and enlarge $E$ by the union of a finite
+vertex support for each $x$ occurring in a row $(x,i)\in J$.
+If $g$ fixes the enlarged $E$ pointwise, each such $x$ is fixed.
+Let $U\subseteq K$ consist of the row indices occurring anywhere in
+$q$. As $|U|\leq\mu<|K|$, choose a disjoint copy of $U$ in
+$K\setminus U$ and let $\sigma$ exchange each element of $U$ with
+its copy, fixing all remaining elements.
+
+Use the identity row permutation on every fibre fixed by $g$, and
+$\sigma$ on every moved fibre. This lift $\pi$ fixes the support of
+$z$. Moreover $\pi q$ agrees with $q$ over fixed fibres, and over
+moved fibres their row indices are disjoint. Thus $q$ and $\pi q$
+are compatible. By covariance and substitution, $\pi q$ decides
+$t_{gv}\in z$ exactly as $q$ decides $t_v\in z$. The decision of
+$q$ on $t_{gv}\in z$ must agree with that of $\pi q$, since any
+common extension preserves both. This proves the required invariance.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:realization}]
+By \eqref{eq:fr-points} and \eqref{eq:fr-truth},
+$k(D)=\rho(u_D)$ is an internal subset of $A$ with trace $D$ under $e$.
+Conversely, if $M\models\rho(z)\subseteq A$, the trace lemma applied to
+$(f_x)_{x\in X}$ gives
+$D=\{x\in X:M\models e(x)\in\rho(z)\}\in Y$.
+Since every member of $A$ occurs as $e(x)$, Extensionality in $M$
+gives $\rho(z)=k(D)$. This proves the required bijection onto all members
+of $\mathcal P^M(A)$.
+
+For either choice of $T$, apply the trace lemma to the family of pair
+names on $T\times T$ with its diagonal action. By \eqref{eq:fr-truth}
+and Extensionality, $\rho(d_{vw})$ is the unique internal unordered
+pair of $\rho(t_v)$ and $\rho(t_w)$. Thus for any $z\in C$,
+\[
+ M\models\Eg_{\rho(z)}(\rho(t_v),\rho(t_w))
+ \quad\Longleftrightarrow\quad
+ q\Vdash d_{vw}\in z.
+\]
+Every internal code therefore induces a supported symmetric relation.
+Conversely \eqref{eq:fr-rel} realizes each such relation by $\rho(c_R)$.
+The two point bijections therefore identify exactly the two required
+families of traces.
+\end{proof}
+
+\begin{remark}[A set of names for all formulas]\label{rem:inaccessible}
+If $\kappa$ is a regular uncountable strong limit cardinal and the
+initial group actions belong to $V_\kappa$, one can realize the same
+two frames in a model of \emph{all} of $\ZF$ at once. Each
+$V_\xi$ for $\xi<\kappa$ has size less than $\kappa$ by induction,
+using the strong limit property at successors and regularity at limits.
+Thus one can choose $\mu<\kappa$. The strong limit property gives
+$|\mathbb P|<\kappa$. Use only names in $N_\kappa$. Each stage below
+$\kappa$ has size less than $\kappa$, by the strong limit property
+at successors and regularity at limits. Every collection of fewer
+than $\kappa$ condition--child pairs with children in $N_\kappa$
+forms a name there, by the same rank bound. In
+Lemma~\ref{lem:fr-list} restrict the sets of representatives to size
+less than $\kappa$. This holds for the union of child lists by
+regularity, for membership tables by the strong limit property, and
+for Replacement by selecting at most one witness per child and
+condition. The check names needed for columns and Infinity are
+available since $K,\omega\in V_\kappa$.
+
+Now $H$ is a set. Recursion on formula codes gives a forcing relation
+for all formulas, since each existential clause ranges over that
+set. In Lemma~\ref{lem:fr-decide} take $B_*=H$ and use all formulas.
+There are still at most $\mu$ requests at each stage. The truth
+argument and the trace lemma give the conclusion. The finite-fragment
+argument uses only $\ZFC$.
+\end{remark}
+\section{The relative consistency argument}\label{sec:relative}
+
+The issue in passing from finite fragments to the full theory is that
+a model supplied by consistency may be ill-founded and may have
+nonstandard natural numbers. We shall transfer only particular
+first-order sentences out of such a model. All quantification over the
+size of a fragment or the number of rounds in the final passage takes
+place in the metatheory.
+
+\subsection{From consistency to a model}
+
+We use classical first-order deduction with equality and write
+$\Con(T)$ for the absence of a finite deduction of contradiction from
+$T$. We record the syntactic version of Lemma~\ref{lem:henkin}.
+
+\begin{lemma}\label{lem:complete}
+Every consistent theory in a countable relational language with
+constants has a countable model.
+\end{lemma}
+\begin{proof}
+Repeat the enumeration of Lemma~\ref{lem:henkin}, preserving consistency
+in place of finite satisfiability. Adding the reserve of constants to
+the language preserves consistency, since the finitely many new
+constants in any proof of contradiction could be replaced by distinct
+fresh variables, renaming bound and eigenvariables first. If both
+choices of a sentence and its negation led to contradiction, discharging
+the first assumption would prove its negation, giving a contradiction
+by the second deduction. A witness instance $\theta(c)$ may be added
+when $\exists v\,\theta(v)$ has been accepted and $c$ is fresh. A
+contradiction from this instance, with $c$ replaced by a fresh variable,
+would give a contradiction by existential elimination.
+
+The resulting complete set is consistent by finiteness of deductions.
+It contains every sentence it proves, since otherwise it contains the
+negation. Equality and substitution thus give a well-defined structure
+on the equivalence classes of constants. Negation and conjunction have
+their truth conditions by completeness, consistency and the rules for
+conjunction. An existential belongs to the set precisely when some
+constant instance belongs to it, by the witness property and existential
+introduction. The same induction as before proves the truth assertion.
+\end{proof}
+
+\subsection{Obtaining Choice in the ground model}
+
+We include the inner-model argument (cf.\ \cite{JechSet}) to specify exactly where Choice
+enters. The class used below is the class of hereditarily ordinal-definable
+sets. Its definition uses satisfaction for set-sized structures only.
+
+\begin{lemma}\label{lem:constructible}
+Every set model of $\ZF$ has a substructure, with the inherited
+membership relation, satisfying $\ZFC$.
+\end{lemma}
+\begin{proof}
+We first reason in $\ZF$. Let $\mathrm{OD}$ be the class of sets
+uniquely specified over some $(V_\alpha,\in)$ by a formula with a
+finite tuple of ordinal parameters below $\alpha$. This is a single
+definable class. Indeed, for a formula code and a set domain, its truth
+tables on assignments to the finitely many variables are obtained from
+the atomic tables by Boolean operations and projection, working up the
+finite syntax tree. We can thus test that a code specifies a unique
+object. Every ordinal belongs to $\mathrm{OD}$ by use of itself as a
+parameter.
+
+A specification consists of a finite sequence of ordinals recording
+$\alpha$, a natural number coding the formula, and its parameters.
+Order finite ordinal sequences by maximum entry, then by length and
+then lexicographically, putting the empty sequence first. Each
+nonempty set of sequences has a least member by successive minimization,
+and the predecessors of a sequence with maximum $\gamma$ form a set
+of words over $\gamma+1$. Taking the order type of the predecessors
+therefore gives a definable ordinal index, from which the sequence
+can be recovered uniquely. Consequently there is a single definable
+partial decoding function on ordinals with range $\mathrm{OD}$. The
+least index defining a given member exists by bounding the search by
+any one index for it.
+
+We need the following closure fact for each fixed formula. If $x$ is
+uniquely definable in the universe from finitely many members of
+$\mathrm{OD}$, then $x\in\mathrm{OD}$. Replace the parameters by their
+ordinal indices using the decoding formula. The resulting definition
+$\psi(x,\bar\gamma)$ has only ordinal parameters. To reflect it to a
+rank segment, express it with conjunction, negation and existential
+quantification. Start with $V_{\beta_0}$ containing $x$ and the
+parameters. For each existential subformula and each tuple in
+$V_{\beta_i}$ of the appropriate length for which that existential is
+true, take the least ordinal $\delta$ such that some witness belongs
+to $V_\delta$. Each subformula gives a separate application of
+Replacement to collect its ordinals. Take $\beta_{i+1}$ to be the
+least ordinal strictly above $\beta_i$ and every collected ordinal.
+At $\beta=\sup_{i<\omega}\beta_i$ every true existential on that list
+with parameters in $V_\beta$ has a witness there. Induction on the
+subformulas gives agreement between $V_\beta$ and the universe on
+all tuples in $V_\beta$. Thus $\psi$ defines $x$ uniquely also over
+$V_\beta$. The list in this argument is fixed before the proof begins.
+
+Put
+\[
+  H^*=\{x:\text{every member of the transitive closure of }
+                       \{x\}\text{ belongs to }\mathrm{OD}\}.
+\]
+This definable class is transitive and contains all ordinals. If a set
+is uniquely definable from parameters in $H^*$ and all its elements
+belong to $H^*$, then the closure fact puts the set itself in $H^*$.
+Extensionality and Foundation hold by transitivity. The closure
+criterion gives pairs and unions, and the ordinals $0,\omega$ supply
+the empty set and Infinity. For $a\in H^*$ the internal power set is
+$\pow(a)\cap H^*$, formed by Separation and again in $H^*$ by the
+criterion. For any fixed formula, relativize its quantifiers to $H^*$.
+Separation in the universe then forms the required subset of $a$.
+For Replacement, when the relativized relation is total and functional
+on $a$ with values in $H^*$, use Replacement in the universe on this
+relation with the range explicitly restricted to $H^*$. Both resulting
+sets satisfy the criterion. Finally, for a family in $H^*$ of nonempty
+sets, select from each member the element having least ordinal index.
+The graph is definable from the family and its ordered pairs belong
+to $H^*$ by Pairing. Hence the graph belongs to $H^*$, giving Choice.
+
+Now let $U_0$ be any model of $\ZF$. Restrict its domain to the
+elements satisfying the defining formula for $H^*$ in $U_0$. Truth in
+this substructure agrees with truth of the relativizations in $U_0$,
+by induction on each ordinary first-order formula. The preceding
+proof establishes in $\ZF$ the relativization of each individual
+$\ZFC$ axiom. It therefore applies to $U_0$ regardless of what $U_0$
+regards as a formula code.
+\end{proof}
+
+\subsection{Transferring a finite comparison}
+
+Write $\mathcal T$ for pure $\ZF$ in the membership language with
+constants $S,P$, augmented by
+\[
+       \exists x\,(x\in S),\qquad
+       \forall y\,(y\in P\leftrightarrow
+                       \forall z\,(z\in y\to z\in S)).
+\]
+Here $S,P$ can occur as parameters in the pure schemes. For a fixed
+natural number $n$ we explain why
+\begin{equation}\label{eq:finite-sentence}
+         \chi_n(\Fr_M(S))=\chi_n(\Fr_M(P))
+\end{equation}
+is expressible by a single first-order sentence $\eta_n$ about $M$.
+
+For two positions of the same shape use variables for their points
+and arbitrary ambient objects for their graph codes. At depth zero
+require agreement of the finite diagrams, expressing each incidence
+by the formula $\Eg$ of Section~\ref{sec:comparison}. At depth $k+1$
+require diagram agreement and, for each sort and in each direction,
+that every extension by one entry have a matching extension satisfying
+the depth-$k$ formula. Quantify points over the corresponding set and
+codes over the whole domain. The pass is a separate finite case
+requiring a pass on the opposite side, with its incidence tests false.
+By induction these requirements say that the two sets of extension
+types for each sort coincide and that the current diagrams agree,
+precisely equality of the types. Different codes with the same trace
+give identical tests throughout. The empty positions at depth $4n$
+give $\eta_n$.
+
+\begin{lemma}\label{lem:fragment}
+For each fixed finite part $\Delta\subseteq\mathcal T$ and fixed
+$n\in\Nat$, $\ZFC$ proves the existence of a set structure satisfying
+$\Delta\cup\{\eta_n\}$.
+\end{lemma}
+\begin{proof}
+Use Proposition~\ref{prop:agreement} to obtain the record domain $X$
+with matching finite types for $\Ds(X)$ and $\Ds(\Ps(X))$. Each
+record has a finite vertex support. Apply Theorem~\ref{thm:realization}
+to Extensionality, Pairing, Power Set and the pure axioms needed in
+$\Delta$, universally closing over any parameters in place of the
+constants $S,P$. Interpret $S$ by the realized set and $P$
+by its internal power set. The record domain is nonempty, since the
+empty tag and empty family give a record. The two frame isomorphisms
+preserve the types, proving \eqref{eq:finite-sentence}. This proof
+uses only the finitely many indicated formulas in the realization.
+
+The dependence on the list can also be read directly in a given
+set model of $\ZFC$. From the external syntax trees form the list of
+subformulas and, by induction, the formula defining forcing for each.
+Its truth on parameters of the model is evaluated by ordinary
+satisfaction for that set model. At a scheme instance one uses the
+model's Separation or Replacement for the resulting particular
+formula. At the stage of choosing witnesses one joins the finitely
+many tests by a finite disjunction with indices. Thus external
+induction on syntax suffices for arbitrary finite lists, without an
+internal assertion in $\ZFC$ that all finite fragments of $\ZF$
+have models.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Suppose $\Con(\ZF)$. Lemma~\ref{lem:complete} supplies a set model
+of $\ZF$, and Lemma~\ref{lem:constructible} gives a model $U$ of $\ZFC$.
+For any fixed $\Delta,n$ as above, $U$ satisfies the conclusion of
+Lemma~\ref{lem:fragment}. Let $D$ be the domain of a structure there
+and $E$ its interpreted binary relation. Externally take
+\[
+ D'=\{u\in |U|:U\models u\in D\},\qquad
+ E'(u,v)\ \longleftrightarrow\ U\models \langle u,v\rangle\in E
+ \quad(u,v\in D').
+\]
+Here the ordered pair in the test for $E'$ is formed inside $U$.
+Use the indicated elements of $D'$ for the two constants. External
+induction on each fixed formula shows that this external structure satisfies exactly
+the corresponding internal tests in $U$. In the existential step the
+quantifier in $U$ is bounded by $D$, whose entire external extension
+is $D'$. Thus we have an actual model of $\Delta\cup\{\eta_n\}$.
+In particular we have transferred the finite comparison without
+requiring that subsets, supports or automorphisms computed in $U$
+exhaust the corresponding external collections.
+
+Theorem~\ref{thm:passage} now applies to $\mathcal T$. It yields a
+countable model $M$ of that theory with an external comparison of
+the frames on $S$ and $P$. By Proposition~\ref{prop:zff-bridge}
+interpreting $F$ by the graph of this comparison yields a model of
+$\ZFF$ on the same domain, so soundness gives $\Con(\ZFF)$.
+Conversely, consistency of $\ZFF$ gives a model by the same Henkin
+construction, and its membership reduct satisfies $\ZF$. Soundness
+gives $\Con(\ZF)$.
+\end{proof}
+
+\section{The scope of the formalization}\label{sec:lean}
+
+The companion to this paper uses Lean~4.36.0. We distinguish the
+model existence theorems checked in Lean from the bounds on the
+strength of the metatheory established in the preceding sections.
+
+\subsection*{The direct model}
+
+The reduction in \cite{GraphArchive} proves the existence of a
+countable model of Extensionality and the five principles. The
+companion adds a formal language, the lifting operations of
+Section~\ref{sec:comparison} and their induction on formulas. Its
+theorem \code{ZFF.Small.NF.countableModel} asserts that a nonempty
+type $A$ with a binary relation $E$ satisfies the five principles,
+Extensionality and the full scheme, and admits an injection into
+the natural numbers. More explicitly, the comprehension conjunct
+quantifies over each $n$, each stratifiable formula $\varphi$ in
+$n+1$ free slots and every assignment $\bar a$ to the last $n$
+slots. Its conclusion is
+\[
+       \exists y\in A\ \forall x\in A\
+             (E(x,y)\leftrightarrow \varphi^E(x,\bar a)).
+\]
+A binder adds a new first slot and shifts the previous indices.
+Its level can be chosen separately at every occurrence of a binder.
+Equality, membership, negation, conjunction and existential
+quantification are the constructors. The other classical connectives
+are abbreviations.
+
+The formal construction uses the graph with all rays and a free
+ultrafilter. At coordinate $i$ there are initially $i$ rounds.
+After $k$ rounds every coordinate $i>k$ can still answer a request.
+The set of these coordinates is a tail, so the answers maintain the
+finite diagram in the ultraproduct. Closing a countable collection
+under replies and first-order witnesses produces the comparison.
+In the paper, the history predicates in \eqref{eq:replies} serve this
+purpose with no ultraproduct. The companion checks the finite
+colouring bound and the two size comparisons. The passage to a
+finite palette of rays and the proof in $\ZC$ in
+Section~\ref{sec:strength} are mathematical arguments in this article.
+
+\subsection*{The expansion of ZF}
+
+The separate project for $\ZFF$ uses symmetric names in a higher type
+universe. It proves model existence, and its theorem
+\code{ZFF.con\_ZF\_F} states that there is no derivation of falsity
+in its specified first-order calculus. The resulting model admits
+a recoding on a subset of $\Nat$. The full quotient of names lies
+in a higher universe. Indeed, at any fixed condition the
+check names of elements of an arbitrary small type $K$ are pairwise
+distinct modulo forced equality. If the whole quotient injected into
+a small type $D$, taking $K$ to be the predicates on $D$ would inject
+$\pow(D)$ into $D$. An inverse on the range with the empty set
+elsewhere would be a surjection onto $\pow(D)$, contradicting
+diagonalization. Working with fixed finite lists in
+Sections~\ref{sec:forcing} and~\ref{sec:relative} avoids this size
+issue in the relative consistency argument.
+
+The verification scripts recompile the sources at trust level zero,
+replay the imports, and check exported declarations with the default
+and paranoid kernels, Lean4Lean and Nanoda. The reported logical
+dependencies of the principal endpoints are propositional
+extensionality, classical choice and quotient soundness. The $\ZC$
+bound and the relative implication from $\Con(\ZF)$ remain
+unformalized.
+
+\appendix
+\section{Comprehension from the five principles}\label{sec:optionalbasis}
+
+This section gives an independent derivation of the finite-basis
+implication of \cite{AlJohar}. It clarifies what follows from
+Proposition~\ref{prop:zff-basis} alone. The comparison used in
+Theorem~\ref{thm:comparison} will play no role.
+
+\begin{theorem}\label{thm:basis-nf}
+Every nonempty extensional structure satisfying the five principles
+of Remark~\ref{rem:five} satisfies $\NF$. Consequently every model
+of $\ZFF$ interprets $\NF$ on its distinguished set.
+\end{theorem}
+\begin{proof}
+Let $V$ be the domain. Call a subset of $V$ \emph{available} if it
+is the extension of a point. Extensionality allows us to use a set
+and its representing point interchangeably, writing $x\in a$ for
+the interpreted membership. The Sheffer operation gives complements
+and binary unions, hence all finite Boolean operations, including
+$V$ and $\varnothing$. Singletons and therefore unordered pairs are
+available. Write $qx=\{x\}$ and $p(x,y)=\{x,y\}$.
+
+\smallskip
+\noindent\emph{Graphs and diagonals.}
+A symmetric graph $R$ on $V$ is available if its set of pair codes
+$\{p(x,y):R(x,y)\}$ is available. With this convention graphs may
+also be used as unary sets of codes. The universal graph has set
+of codes $V\diamond V$ since any middle point will do. Hence
+available graphs are closed under Boolean operations relative to
+that graph. They are also closed under symmetric composition
+\[
+ (R\diamond T)(x,z)\ \longleftrightarrow\
+ \exists y\,\bigl((R(x,y)\land T(y,z))\lor
+                   (R(z,y)\land T(y,x))\bigr).
+\]
+Taking the union of the set of pair codes gives the set of vertices
+incident with the graph.
+
+Write $O$ for the available graph of overlap, so that $O(x,y)$ says
+that $x,y$ have a common member. Then $O\diamond\neg O$ is inequality.
+Indeed, distinct points differ on some member $u$, and $qu$ overlaps
+exactly one of them. Equal points cannot pass this test. Thus the
+identity graph $I$ is available. Its set of codes is $L=q[V]$. Write
+$B$ for the set of codes of proper two-element sets, obtained by
+deleting $L$ from the universal graph's codes.
+
+For every available $A$ the singleton image $q[A]$ is available.
+The graph consisting of the single loop at the point $A$ has code
+set $\{qA\}$. Compose it with $O$ and take the incident vertices.
+This gives the neighbours of $A$ in $O$, since the centre $A$ is
+itself a neighbour whenever it has any neighbour. Intersecting with
+$L$ gives exactly $q[A]$. This set also codes the identity restricted
+to $A$. Composing that identity with the universal graph gives all
+edges having an endpoint in $A$. Consequently we can restrict any
+graph to both endpoints in $A$ by excluding edges touching its
+complement. For disjoint available sets $A,C$ we can restrict to
+edges between them by requiring an endpoint in each.
+
+Here are two useful consequences. We can find the neighbours of an
+available subset on one side of a graph between disjoint sets, by
+restricting the graph, taking the incident vertices and retaining
+the opposite side. Also, graphs between disjoint sorts can express
+directed tests by specifying the sort of each argument. For example,
+if $A,C,D$ are pairwise disjoint, composing graphs between $A,C$ and
+between $C,D$ gives on $A,D$ exactly the desired test with a common
+witness in $C$.
+
+\smallskip
+\noindent\emph{Lifting a graph.}
+For each available graph $R$ we can form the graph $R^+$ consisting
+of $(qx,qy)$ with $R(x,y)$. Let $H$ be $O$ restricted between $L$
+and $R\cap B$, where $R$ in the intersection denotes its set of
+codes. For distinct $qx,qy$ a common $H$-neighbour must be the
+proper pair $\{x,y\}$ and exists precisely when $R(x,y)$.
+Take $H\diamond H$ restricted to $L$, delete all loops, and add
+the identity restricted to $R\cap L$. These last loops are precisely
+those at $qx$ with $R(x,x)$. This proves the assertion. Write
+$R^{(k)}$ for the $k$-fold lift, with $R^{(0)}=R$.
+
+\smallskip
+\noindent\emph{Coding directed pairs.}
+Use the following variant of the Kuratowski pair to ensure that all
+codes are proper doubletons, even on the diagonal.
+\[
+ K(x,y)=
+ \begin{cases}
+  \{\{x\},\{x,y\}\},&x\ne y,\\
+  \{\{x\},\varnothing\},&x=y.
+ \end{cases}
+\]
+The set $K_{\ne}$ of codes in the first line is the code set of $O$
+restricted between $L$ and $B$. Indeed, a singleton overlaps a
+doubleton exactly when its element is one of the two endpoints.
+The set $K_{=}$ in the second line is the code set of the universal
+graph restricted between $L$ and $\{\varnothing\}$. These disjoint
+sets are available, and their union $K_*$ lies in $B$.
+Each code has a unique singleton member, determining $x$. Its
+remaining member determines $y$ by the two cases.
+
+The two projection graphs connect $K(x,y)$ to $q^2x$ and $q^2y$,
+respectively. The first is $O$ restricted between $K_*$ and $q^2[V]$.
+To construct the second projection on $K_{\ne}$, compose
+$O$ between $K_{\ne}$ and $q[B]$ with $O^+$ between $q[B]$ and
+$q^2[V]$. These three sets are pairwise disjoint. At $K(x,y)$ the
+intermediate point must be $q\{x,y\}$, and the possible endpoints
+are $q^2x,q^2y$. On $K_{\ne}$ subtract the first projection, leaving
+only the endpoint $q^2y$. Adjoin the first projection on $K_{=}$
+to obtain the full second projection.
+
+\smallskip
+\noindent\emph{Arbitrary finite tuples.}
+Let $T_0=V$ and use $K$ to join two codes in $T_m$ into a code in
+$T_{m+1}$. Inductively $T_{m+1}$ is the subset of $K_*$ with both
+projections in $q^2[T_m]$, so it is available by the neighbour
+construction above. Its elements code all tuples of length $2^{m+1}$
+uniquely. For $m\ge1$ and each coordinate $i$ there is an available
+graph $P_i$ between $T_m$ and $q^{2m}[V]$ relating a tuple code $t$
+to $q^{2m}t_i$, where $t_i$ denotes the original coordinate. For
+$m=1$ these are the two projections. For the induction step compose
+the appropriate first or second projection, restricted to $T_{m+1}$,
+with the twice lifted coordinate graph for the selected half. The
+three sets
+\[
+       T_{m+1},\qquad q^2[T_m],\qquad q^{2m+2}[V]
+\]
+are pairwise disjoint. The first consists of doubletons and the other
+two of singletons. Cancelling $q^2$ in the last two reduces their
+disjointness to $T_m\cap q^{2m}[V]=\varnothing$, which follows by
+the same distinction. This proves the claim.
+
+Fix $m\ge1$ and put $T=T_m$, $D=q^{2m}[V]$. For any available graph
+$R$ on $D$, the predicate $R(q^{2m}t_i,q^{2m}t_j)$ cuts out an
+available subset of $T$. First compose $P_i$ with $R$ and restrict
+between $T,D$. At $(t,d)\in T\times D$ this tests exactly
+$R(q^{2m}t_i,d)$, since both endpoints of $R$ are in $D$.
+Compose the result with $P_j$, retain just the loops
+on $T$, and take the incident vertices. The loop test forces the
+same tuple at both ends, so this gives exactly the predicate stated.
+Unary coordinate restrictions follow directly by taking neighbours.
+
+An available subset $A$ of $T$ can also be closed under arbitrary
+changes of coordinate $i$. On $T$ intersect the graphs
+$P_j\diamond P_j$ restricted to $T$ over all $j\ne i$. The resulting
+graph relates tuples agreeing outside $i$, by injectivity of iterated
+singletons. Retain edges touching $A$ and take the incident vertices.
+Reflexivity ensures that this gives precisely the desired closure.
+
+\newpage
+\noindent\emph{Formulas.}
+Assign separate coordinates to all variables of a stratified formula,
+including its distinguished variable and parameters, renaming bound
+variables apart. Pad the list to length $2^m$ with $m\ge1$. As in
+the normalization of Section~\ref{sec:comparison}, write
+$r_i=N-\tau(i)$ for a common upper level $N$ and stratification
+$\tau$, and take $r_i=0$ on unused coordinates. Work in the available
+subset of $T$ with $t_i\in q^{r_i}[V]$ for every $i$. Each such tuple
+is a normalized assignment $t_i=q^{r_i}x_i$. Equality atoms use the
+identity on $D$. A membership atom $x_i\in x_j$ uses the graph
+$O^{(2m+r_j)}$ on $D$, since
+\[
+ O^{(2m+r_j)}(q^{2m}t_i,q^{2m}t_j)
+ \ \longleftrightarrow\ O(qx_i,x_j)
+ \ \longleftrightarrow\ x_i\in x_j .
+\]
+The atom tests just proved, Boolean operations relative to the
+normalized assignments, and closure under changes of a bound
+coordinate followed by restriction to the normalized assignments
+give the truth set by induction. The last operation expresses
+existential quantification because every permitted value of that
+coordinate has a preimage.
+
+Fix the free parameters by their normalized singleton restrictions.
+For the distinguished coordinate $i$ take the neighbours in $D$
+under $P_i$ of the remaining satisfying tuples. This is precisely
+the image of the solution set under $q^{2m+r_i}$. Repeated Union
+recovers the solution set, since $\bigcup q[A]=A$. This proves
+stratified comprehension. The final assertion follows from
+Proposition~\ref{prop:zff-basis}.
+\end{proof}
+
+\section*{Declaration of AI assistance}
+\addcontentsline{toc}{section}{Declaration of AI assistance}
+
+OpenAI's ChatGPT drafted the manuscript, compiled the bibliography,
+wrote and tested Lean code, and helped check the correspondence
+between the formal statements and the theorems in this paper. Its mathematical contributions included
+the finite-support construction, the translation by iterated
+singletons, and the arguments concerning the metatheory. The scope of
+the computer checks is described in Section~\ref{sec:lean}. The author
+is responsible for the mathematical claims and the decision to submit
+the work.
+\clearpage
+
+\begingroup
+\small
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{.65em}
+\setlength{\parskip}{0pt}
+
+\bibitem{AlJohar}
+Z.~A. Al-Johar, \emph{Short axiomatization of stratified comprehension},
+version 4, 2026. \arxiv{2009.03185v4}.
+
+\bibitem{Untyped}
+Z. Al-Johar, \emph{Towards an untyped proof of $\Con(\NF)$},
+2021. \arxiv{2107.11888}.
+
+\bibitem{TTTarchive}
+Z. Al-Johar, \emph{First-order ZFC proves the formal NF consistency
+sentence}, Lean development, 2026.
+\href{https://github.com/zaljohar/TTT/tree/fc2b0417de5bf52d279a9dbb34d0e63eb5392c47/zfc}{TTT, revision \texttt{fc2b0417}}, in particular
+\texttt{ZF/EndToEnd.lean} and \texttt{ZF/BethProof.lean}.
+
+\bibitem{GraphArchive}
+Z. Al-Johar, \emph{A graph reduction to the extensional finite basis
+for NF}, Lean development, 2026.
+\href{https://github.com/zaljohar/ZF_F/tree/238a428f659dab035c493672a87e41e29c2dbf34}{ZF\_F, revision \texttt{238a428f}}.
+
+\bibitem{Boffa}
+M. Boffa, ZFJ and the consistency problem for NF,
+\emph{Jahrbuch der Kurt G\"odel Gesellschaft}, Vienna, 1988, 102--106.
+
+\bibitem{Cameron}
+P.~J. Cameron, The random graph, in R.~L. Graham and J. Ne\v{s}et\v{r}il
+(eds.), \emph{The Mathematics of Paul Erd\H{o}s}, vol.~II, Springer,
+Berlin, 1997, 331--351.
+
+\bibitem{Fraisse}
+R. Fra\"{\i}ss\'e, Sur l'extension aux relations de quelques propri\'et\'es
+des ordres, \emph{Annales scientifiques de l'\'Ecole Normale
+Sup\'erieure}, s\'er.~3, \textbf{71} (1954), 363--388.
+\doi{10.24033/asens.1027}.
+
+\bibitem{Hailperin}
+T. Hailperin, A set of axioms for logic, \emph{Journal of Symbolic
+Logic} \textbf{9} (1944), 1--19. \doi{10.2307/2267307}.
+
+\bibitem{Henkin}
+L. Henkin, The completeness of the first-order functional calculus,
+\emph{Journal of Symbolic Logic} \textbf{14} (1949), 159--166.
+\doi{10.2307/2267044}.
+
+\bibitem{Holmes}
+M.~R. Holmes and S. Wilshaw, \emph{NF is consistent}, version 23,
+2025. \arxiv{1503.01406v23}.
+
+\bibitem{Jech}
+T.~J. Jech, \emph{The Axiom of Choice}, Studies in Logic and the
+Foundations of Mathematics, vol.~75, North-Holland, Amsterdam, 1973.
+
+\bibitem{JechSet}
+T. Jech, \emph{Set Theory}, third millennium edition, revised and expanded,
+Springer, Berlin, 2003. \doi{10.1007/3-540-44761-X}.
+
+\bibitem{JechSochor}
+T. Jech and A. Sochor, Applications of the $\Theta$-model,
+\emph{Bulletin de l'Acad\'emie Polonaise des Sciences, S\'erie des
+Sciences Math\'ematiques, Astronomiques et Physiques} \textbf{14}
+(1966), 351--355.
+
+\bibitem{Jensen}
+R.~B. Jensen, On the consistency of a slight (?) modification of
+Quine's New Foundations, in D. Davidson and J. Hintikka (eds.),
+\emph{Words and Objections}, Reidel, Dordrecht, 1969, 278--291.
+
+\bibitem{Mathias}
+A.~R.~D. Mathias, The strength of Mac Lane set theory,
+\emph{Annals of Pure and Applied Logic} \textbf{110} (2001), 107--234.
+\doi{10.1016/S0168-0072(00)00031-2}.
+
+\bibitem{Pitts}
+A.~M. Pitts, \emph{Nominal Sets: Names and Symmetry in Computer
+Science}, Cambridge Tracts in Theoretical Computer Science, vol.~57,
+Cambridge University Press, 2013. \doi{10.1017/CBO9781139084673}.
+
+\bibitem{Quine}
+W.~V. Quine, New foundations for mathematical logic,
+\emph{American Mathematical Monthly} \textbf{44} (1937), 70--80.
+\doi{10.1080/00029890.1937.11987928}.
+
+\bibitem{Tupailo}
+S. Tupailo, Set theory, automorphisms, and external forcing, in
+\emph{Mini-Workshop: Logic, Combinatorics and Independence Results},
+\href{https://publications.mfo.de/bitstream/handle/mfo/2982/OWR_2006_52.pdf}{Oberwolfach Report 52/2006}, 3119.
+
+\bibitem{ConNF}
+S. Wilshaw and contributors, \emph{New Foundations is consistent},
+Lean formalization and mathematical blueprint.
+\url{https://leanprover-community.github.io/con-nf/}.
+
+\end{thebibliography}
+\endgroup
+\end{document}
