@@ -9,7 +9,7 @@ permissions:
 jobs:
   verify:
     name: Five locks with sandboxed Lake Comparator
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 90
     defaults:
       run:
