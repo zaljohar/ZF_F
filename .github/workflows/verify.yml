@@ -1,4 +1,4 @@
-name: Verify ZF_F
+name: Verify the graph reduction
 
 'on':
   push:
@@ -36,7 +36,12 @@ jobs:
           "$RUNNER_TEMP/lean/bin/lean" --version
 
       - name: Rebuild and verify the proof with all checkers
-        run: bash checks/verify.sh full
+        run: bash checks/verify.sh
 
       - name: Compile every module at trust level zero
-        run: python3 checks/source_audit.py
+        run: python3 checks/trust-zero.py
+
+      - name: Audit the size of the original ZF_F construction
+        run: bash audit/check.sh
+      - name: Test ZF_F with the reduced graph
+        run: bash audit/check.sh reference reduced-graph
