@@ -1,0 +1,29 @@
+import NF.Uniform
+import ZF.CodeSound
+
+/- Separate ZC challenge. Only modules from the earlier, bounded
+development are imported. All nine proof bodies are deliberately omitted.
+This file is compiled in isolation, never on the solution's import path. -/
+namespace ZF.Bridge
+open Code Code.Finite
+def NoCertificate {M : Type} (s : Str M) := ∀ u, ¬ Refutes s u
+def allSentence : Sentence NoCertificate := by reify_fo
+def AllCodings := purify (guardAll allSentence.form)
+end ZF.Bridge
+
+namespace ZCNF
+open ZF ZF.Code ZF.Code.Finite
+theorem zc_con_nf : Proves PureZC NFConsistency := by sorry
+theorem zc_internal_model : Proves PureZC BoundedModel := by sorry
+theorem zc_all_codings : Proves PureZC Bridge.AllCodings := by sorry
+theorem zc_every_certificate {M : Type} {s : Str M} (h : Models s) :
+    ∀ H G t, Admissible s H G → Interprets s H G t → ∀ u, ¬ Refutes t u := by sorry
+theorem zc_nonstandard : NoNonstandardTrace := by sorry
+theorem zc_single_fragment :
+    ∃ A : List Form, (∀ q ∈ A, PureZC q) ∧ Proves (fun q => q ∈ A) NFConsistency := by sorry
+theorem zc_no_refutation : Proves PureZC NoRefutation := by sorry
+theorem zc_successor : Proves PureZC HeightInduction := by sorry
+theorem zc_safe_all {M : Type} {s t : Str M} {H G A : M} (h : Models s)
+    (a : Admissible s H G) (i : Interprets s H G t) (e : BadSet s t H A) :
+    ∀ B k, Safe s A B k := by sorry
+end ZCNF

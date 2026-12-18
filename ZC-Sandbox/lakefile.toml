@@ -1,0 +1,39 @@
+name = "ZCNF"
+version = "0.1.0"
+defaultTargets = ["ZCNF"]
+
+[[lean_lib]]
+name = "Bounded"
+
+[[lean_lib]]
+name = "NF"
+
+[[lean_lib]]
+name = "NFCalculus"
+
+[[lean_lib]]
+name = "NFSyntax"
+
+[[lean_lib]]
+name = "Normalization"
+
+[[lean_lib]]
+name = "Recode"
+
+[[lean_lib]]
+name = "Shrink"
+
+[[lean_lib]]
+name = "SingletonLift"
+
+[[lean_lib]]
+name = "SmallNF"
+
+[[lean_lib]]
+name = "ZCNF"
+
+[[lean_lib]]
+name = "ZF"
+
+[[lean_lib]]
+name = "ZFF"

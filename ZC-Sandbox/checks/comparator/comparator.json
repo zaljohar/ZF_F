@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "ZCNF",
+  "theorem_names": [
+    "ZCNF.zc_con_nf",
+    "ZCNF.zc_internal_model",
+    "ZCNF.zc_all_codings",
+    "ZCNF.zc_every_certificate",
+    "ZCNF.zc_nonstandard",
+    "ZCNF.zc_single_fragment",
+    "ZCNF.zc_no_refutation",
+    "ZCNF.zc_successor",
+    "ZCNF.zc_safe_all"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

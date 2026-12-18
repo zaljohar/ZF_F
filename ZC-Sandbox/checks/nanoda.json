@@ -1,0 +1,21 @@
+{
+  "use_stdin": true,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_to_stdout": true,
+  "pp_declars": [
+    "ZCNF.zc_each_bound",
+    "ZCNF.zc_omega_models",
+    "ZCNF.remaining",
+    "ZCNF.zc_successor_iff",
+    "ZF.Code.zc_links_to_consistency",
+    "ZF.Arena.pure_horizon"
+  ],
+  "print_success_message": true
+}

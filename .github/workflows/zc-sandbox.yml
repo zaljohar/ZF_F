@@ -1,0 +1,96 @@
+name: ZC sandboxed verification
+'on':
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Five locks with sandboxed Lake Comparator
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: ZC-Sandbox
+    env:
+      CI: 'true'
+      JOBS: '2'
+      LEAN_NUM_THREADS: '2'
+
+    steps:
+      - name: Check out the exact revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Verify inputs and confirm stock Bubblewrap isolation
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/evidence"
+          exec > >(tee "$RUNNER_TEMP/evidence/preflight.log") 2>&1
+          echo "$GITHUB_SHA"
+          uname -a
+          sha256sum --quiet -c INPUTS.sha256
+          sha256sum ARCHIVE.sha256 INPUTS.sha256
+          cp INPUTS.sha256 ARCHIVE.sha256 "$RUNNER_TEMP/evidence/"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends bubblewrap zstd
+          export PATH="/usr/bin:/bin"
+          bash checks/sandbox.sh
+
+      - name: Install and verify Lean 4.36.0 and the six checkers
+        run: |
+          set -euo pipefail
+          exec > >(tee "$RUNNER_TEMP/evidence/toolchain.log") 2>&1
+          prefix="$RUNNER_TEMP/lean"
+          mkdir "$prefix"
+          test "$(tr -d '[:space:]' <lean-toolchain)" = 'leanprover/lean4:v4.36.0'
+          curl --fail --location --retry 4 --output "$RUNNER_TEMP/lean.tar.zst" \
+            https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
+          sha256sum "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" --strip-components=1 -C "$prefix"
+          (cd "$prefix/bin" && sha256sum -c "$GITHUB_WORKSPACE/ZC-Sandbox/checks/tools.sha256")
+          (cd "$prefix" && sha256sum -c "$GITHUB_WORKSPACE/ZC-Sandbox/checks/lake.sha256")
+          "$prefix/bin/lean" --version
+          "$prefix/bin/lake" --version
+
+      - name: Compare pinned exports, rebuild inside the sandbox and rerun adversarial tests
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/lean/bin:/usr/bin:/bin"
+          unset COMPARATOR_BWRAP LEAN_PATH LEAN_SRC_PATH LEAN_SYSROOT LAKE_HOME PYTHONOPTIMIZE
+          bash verify.sh
+          echo 'All five locks passed, including two sandboxed Lake comparisons.' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Record the commit, status, replay logs and checksums
+        if: always()
+        env:
+          AUDIT_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/evidence"
+          mkdir -p "$out"
+          for dir in .audit.*/; do
+            [[ -d "$dir" ]] || continue
+            if [[ -f "$dir/run.log" ]]; then cp "$dir/run.log" "$out/"; fi
+            if [[ -f "$dir/exports.sha256" ]]; then cp "$dir/exports.sha256" "$out/"; fi
+            if [[ -d "$dir/work/logs" ]]; then cp -r "$dir/work/logs" "$out/"; fi
+          done
+          cd "$out"
+          printf '%s\n%s\n%s\n' "$AUDIT_STATUS" "$GITHUB_SHA" \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT" > result.txt
+          find . -type f ! -name SHA256SUMS -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+
+      - name: Retain logs even when the sandbox fails
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: zc-sandbox-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence
+          if-no-files-found: error
+          retention-days: 30
