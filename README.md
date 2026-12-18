@@ -4,6 +4,21 @@ This is a **standalone research project** for Lean 4.36.0. Keep it separate from
 
 [Read the metatheoretic analysis](Metatheory-of-ZF-F-and-NF.md) for the interpretation of the bounds, a comparison with TTT and the additional proposal involving Zermelo set theory with Choice. The main statements are in [SmallNF.lean](SmallNF.lean).
 
+## Dependency graphs
+
+**[Open the interactive proof explorer](https://zaljohar.github.io/ZF_F/#basis/overview)** · [Offline ZIP](https://github.com/zaljohar/ZF_F/archive/refs/heads/gh-pages.zip) · [Data and verification](https://github.com/zaljohar/ZF_F/tree/main/tools/proofgraph)
+
+| Proof | Explore the Lean declarations |
+|---|---|
+| Graph reduction | [Countable basis](https://zaljohar.github.io/ZF_F/#basis/overview) · [Ultraproduct size](https://zaljohar.github.io/ZF_F/#size/overview) |
+| Direct proof | [Consistency](https://zaljohar.github.io/ZF_F/#overview) · [Separation boundary](https://zaljohar.github.io/ZF_F/#boundary/overview) · [Realization of frames](https://zaljohar.github.io/ZF_F/#frames/overview) |
+| ZC proof | [ZC ⊢ Con(NF)](https://zaljohar.github.io/ZF_F/#zc/overview) · [Internal games](https://zaljohar.github.io/ZF_F/#games/overview) · [Internal model](https://zaljohar.github.io/ZF_F/#model/overview) |
+| Encoding audit | [Numbered syntax](https://zaljohar.github.io/ZF_F/#encoding/overview) · [Admissible codings](https://zaljohar.github.io/ZF_F/#codings/overview) · [Relative consistency](https://zaljohar.github.io/ZF_F/#named/overview) |
+
+Select a node to see its Lean source. Click a numbered arrow to expand the intervening declarations. **Dependencies** shows direct references, **Used by** shows the reverse direction, and **Foundations** traces the selected proof to Lean axioms. Each graph uses its own source revision.
+
+[![Countable extensional basis for NF — dependency graph](https://raw.githubusercontent.com/zaljohar/ZF_F/gh-pages/basis.svg)](https://zaljohar.github.io/ZF_F/#basis/overview)
+
 ## Results
 
 | Lean declaration | Conclusion |
