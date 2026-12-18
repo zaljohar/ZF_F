@@ -26,8 +26,21 @@ grep -Fxq "'ZFF.con_ZF_F' depends on axioms: [propext, Classical.choice, Quot.so
 grep -Fxq "'ZFF.model_ZF_F' depends on axioms: [propext, Classical.choice, Quot.sound]" ../end.txt
 echo 'Checking interpretations and rules'
 lake env lean -t 0 checks/SyntaxReview.lean
-echo 'Replaying all project modules in the Lean kernel'
-lake env leanchecker -v ZFF
+# ZFF imports every project module, as checked by source_audit.py.
+# Replay the complete import closure once, avoiding parallel per-module
+# replay and teardown. Keep failures fatal, including native crashes.
+echo 'Replaying ZFF and all imports in a fresh Lean kernel'
+(
+  if [[ "$(uname -s)" == Linux ]]; then
+    stack_kib="$(ulimit -Ss)"
+    hard_kib="$(ulimit -Hs)"
+    if [[ "$stack_kib" != unlimited && "$stack_kib" -lt 65536 ]] &&
+       [[ "$hard_kib" == unlimited || "$hard_kib" -ge 65536 ]]; then
+      ulimit -Ss 65536
+    fi
+  fi
+  LEAN_NUM_THREADS=1 lake env leanchecker --fresh -v ZFF
+)
 echo 'Module replay succeeded'
 if [[ "$mode" == core ]]; then
   exit 0
