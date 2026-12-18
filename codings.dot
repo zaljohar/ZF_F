@@ -1,0 +1,29 @@
+digraph proof {
+graph [bgcolor="#f7faf9", margin=0, pad=.32, ranksep=.32, nodesep=.24, labelloc=t, fontname="DejaVu Sans", fontsize=16, fontcolor="#163c39", label="ZC rules out numbered NF refutations for every admissible pair coding\n "]
+node [shape=box, style="rounded,filled", penwidth=1.15, color="#9abaaf", fillcolor="#ffffff", fontname="DejaVu Sans", fontsize=12, fontcolor="#144d42", margin=".17,.11"]
+edge [arrowsize=.64, color="#5f8584", fontcolor="#496d6e", fontsize=9, fontname="DejaVu Sans"]
+n0 [label="Uniform exclusion" tooltip="EncodingAudit.zc_all_numbered" fillcolor="#123f39" color="#123f39" fontcolor="#ffffff" fontsize=14 URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-NF-Encoding-Audit/Endpoint.lean#L40" target="_blank"]
+n1 [label="Read the universal sentence" tooltip="EncodingAudit.all_iff" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-NF-Encoding-Audit/Endpoint.lean#L25" target="_blank"]
+n2 [label="All pair codings" tooltip="ZCNF.zc_all_codings" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/Conclusion.lean#L33" target="_blank"]
+n3 [label="Exclude all traces" tooltip="ZF.Code.Finite.trace_iff" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/NF/Least.lean#L41" target="_blank"]
+n4 [label="Numbered proofs and closure" tooltip="ZF.Code.Finite.Numbered.each_coding" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-NF-Encoding-Audit/Numbered.lean#L88" target="_blank"]
+n5 [label="An extensional basis" tooltip="ZCNF.zc_internal_basis" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/Conclusion.lean#L22" target="_blank"]
+n6 [label="One basis for all codings" tooltip="ZF.Bridge.zc_basis_all" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/BridgeAll.lean#L51" target="_blank"]
+n7 [label="Exclude every certificate" tooltip="ZF.Bridge.omitEverywhere" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/BridgeAll.lean#L22" target="_blank"]
+n8 [label="A model in each coding" tooltip="ZF.Bridge.modelsEverywhere" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/BridgeAll.lean#L16" target="_blank"]
+n9 [label="Soundness in one coding" tooltip="ZF.Code.interpreted_consistency" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/BoundedNF.lean#L85" target="_blank"]
+n10 [label="A fixed domain of codes" tooltip="ZF.Code.Finite.con_iff" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/NF/Least.lean#L30" target="_blank"]
+n11 [label="Change the pairing" tooltip="ZF.Code.Lift.recode" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/LiftRecode.lean#L21" target="_blank"]
+n0 -> n1
+n0 -> n2
+n0 -> n3
+n0 -> n4
+n2 -> n5
+n2 -> n6
+n6 -> n7
+n7 -> n8
+n7 -> n9
+n7 -> n10
+n8 -> n11
+n3 -> n10
+}

@@ -1,0 +1,24 @@
+digraph proof {
+graph [bgcolor="#f7faf9", margin=0, pad=.32, ranksep=.32, nodesep=.24, labelloc=t, fontname="DejaVu Sans", fontsize=16, fontcolor="#163c39", label="Lean foundations · ZC · finite games\n "]
+node [shape=box, style="rounded,filled", penwidth=1.15, color="#9abaaf", fillcolor="#ffffff", fontname="DejaVu Sans", fontsize=12, fontcolor="#144d42", margin=".17,.11"]
+edge [arrowsize=.64, color="#5f8584", fontcolor="#496d6e", fontsize=9, fontname="DejaVu Sans"]
+n0 [label="Games at every depth" tooltip="ZCNF.zc_internal_games" fillcolor="#123f39" color="#123f39" fontcolor="#ffffff" fontsize=14 URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/Conclusion.lean#L19" target="_blank"]
+n1 [label="Classical.byContradiction" tooltip="Classical.byContradiction" URL="https://github.com/leanprover/lean4/blob/v4.36.0/src/Init/Classical.lean#L138" target="_blank"]
+n2 [label="Classical.propDecidable" tooltip="Classical.propDecidable" fillcolor="#edf5ff" color="#9eb4d2" fontcolor="#2b5788" URL="https://github.com/leanprover/lean4/blob/v4.36.0/src/Init/Classical.lean#L81" target="_blank"]
+n3 [label="Classical.choice" tooltip="Classical.choice" fillcolor="#efeafb" color="#ab9acb" fontcolor="#533585" URL="https://github.com/leanprover/lean4/blob/v4.36.0/src/Init/Prelude.lean#L865" target="_blank"]
+n4 [label="Quotient.sound" tooltip="Quotient.sound" URL="https://github.com/leanprover/lean4/blob/v4.36.0/src/Init/Core.lean#L1972" target="_blank"]
+n5 [label="Quot.sound" tooltip="Quot.sound" fillcolor="#efeafb" color="#ab9acb" fontcolor="#533585" URL="https://github.com/leanprover/lean4/blob/v4.36.0/src/Init/Prelude.lean#L543" target="_blank"]
+n6 [label="ZF.Bridge.applyProof" tooltip="ZF.Bridge.applyProof" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/BridgeAll.lean#L61" target="_blank"]
+n7 [label="ZF.complete" tooltip="ZF.complete" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/Proof.lean#L193" target="_blank"]
+n8 [label="ZF.Henkin.Reading.truth" tooltip="ZF.Henkin.Reading.truth" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/Proof.lean#L108" target="_blank"]
+n9 [label="propext" tooltip="propext" fillcolor="#efeafb" color="#ab9acb" fontcolor="#533585" URL="https://github.com/leanprover/lean4/blob/v4.36.0/src/Init/Core.lean#L1605" target="_blank"]
+n1 -> n2
+n2 -> n3
+n4 -> n5
+n0 -> n6
+n6 -> n7
+n8 -> n4
+n8 -> n9
+n7 -> n1
+n7 -> n8
+}

@@ -1,0 +1,30 @@
+digraph proof {
+graph [bgcolor="#f7faf9", margin=0, pad=.32, ranksep=.32, nodesep=.24, labelloc=t, fontname="DejaVu Sans", fontsize=16, fontcolor="#163c39", label="From five closure principles to stratified comprehension and an internal NF model\n "]
+node [shape=box, style="rounded,filled", penwidth=1.15, color="#9abaaf", fillcolor="#ffffff", fontname="DejaVu Sans", fontsize=12, fontcolor="#144d42", margin=".17,.11"]
+edge [arrowsize=.64, color="#5f8584", fontcolor="#496d6e", fontsize=9, fontname="DejaVu Sans"]
+n0 [label="An internal NF model" tooltip="ZCNF.zc_internal_model" fillcolor="#123f39" color="#123f39" fontcolor="#ffffff" fontsize=14 URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/Conclusion.lean#L25" target="_blank"]
+n1 [label="An extensional basis" tooltip="ZCNF.zc_internal_basis" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/Conclusion.lean#L22" target="_blank"]
+n2 [label="From basis to model" tooltip="ZF.Bridge.zc_basis_model" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/BridgeAll.lean#L58" target="_blank"]
+n3 [label="Recode the basis" tooltip="ZF.Bridge.zc_basis_algebra" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/Bridge.lean#L25" target="_blank"]
+n4 [label="Realize the NF axioms" tooltip="ZF.Code.Norm.zc_algebra_realization" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/NormBridge.lean#L42" target="_blank"]
+n5 [label="Complete the model" tooltip="ZF.Code.zc_realization" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/BoundedTruth.lean#L106" target="_blank"]
+n6 [label="Build the algebra" tooltip="ZF.Code.Norm.basisToAlgebra" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/NormBasis.lean#L33" target="_blank"]
+n7 [label="Iterate singletons" tooltip="ZF.Code.Lift.levels" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/LiftLevels.lean#L127" target="_blank"]
+n8 [label="Predicates on assignments" tooltip="ZF.Code.Norm.algebra" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/NormBasis.lean#L18" target="_blank"]
+n9 [label="Recover comprehension" tooltip="ZF.Code.Norm.normalize" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/NormFormula.lean#L198" target="_blank"]
+n10 [label="Represent stratified formulas" tooltip="ZF.Code.Norm.ev_all" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/NormFormula.lean#L164" target="_blank"]
+n11 [label="Construct the syntax table" tooltip="ZF.Code.canonicalCodes" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/BoundedTruth.lean#L54" target="_blank"]
+n12 [label="Construct truth tables" tooltip="ZF.Code.allTruth" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/BoundedTruth.lean#L60" target="_blank"]
+n0 -> n1
+n0 -> n2
+n2 -> n3
+n2 -> n4
+n2 -> n5
+n3 -> n6
+n6 -> n7
+n6 -> n8
+n4 -> n9 [label=" 2 steps" style=dashed]
+n9 -> n10
+n5 -> n11 [label=" 2 steps" style=dashed]
+n5 -> n12 [label=" 2 steps" style=dashed]
+}

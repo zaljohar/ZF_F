@@ -1,0 +1,30 @@
+digraph proof {
+graph [bgcolor="#f7faf9", margin=0, pad=.32, ranksep=.32, nodesep=.24, labelloc=t, fontname="DejaVu Sans", fontsize=16, fontcolor="#163c39", label="The ultraproduct has the size of the power set of the palette\n "]
+node [shape=box, style="rounded,filled", penwidth=1.15, color="#9abaaf", fillcolor="#ffffff", fontname="DejaVu Sans", fontsize=12, fontcolor="#144d42", margin=".17,.11"]
+edge [arrowsize=.64, color="#5f8584", fontcolor="#496d6e", fontsize=9, fontname="DejaVu Sans"]
+n0 [label="Ultraproduct size" tooltip="ZFF.Small.ultraproductSize" fillcolor="#123f39" color="#123f39" fontcolor="#ffffff" fontsize=14 URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/SmallNF.lean#L32" target="_blank"]
+n1 [label="Upper bound" tooltip="ZFF.Ray.uprod_code" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/SmallNF/Count.lean#L41" target="_blank"]
+n2 [label="Lower bound" tooltip="ZFF.Ray.uprod_lower" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/SmallNF/Count.lean#L63" target="_blank"]
+n3 [label="Size of each factor" tooltip="ZFF.Small.factorSize" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/SmallNF.lean#L29" target="_blank"]
+n4 [label="Encode sections" tooltip="ZFF.Ray.section_code" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/SmallNF/Count.lean#L29" target="_blank"]
+n5 [label="Tagged structures" tooltip="ZFF.Small.factors" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/SmallNF.lean#L19" target="_blank"]
+n6 [label="Embed the palette" tooltip="ZFF.Small.carrier_lower" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/SmallNF/Count.lean#L121" target="_blank"]
+n7 [label="Encode the domain" tooltip="ZFF.Small.carrier_bound" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/SmallNF/Bound.lean#L112" target="_blank"]
+n8 [label="Encode relations" tooltip="ZFF.Small.graph_injection" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/SmallNF/Bound.lean#L37" target="_blank"]
+n9 [label="Encode points" tooltip="ZFF.Small.point_bound" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/SmallNF/Bound.lean#L77" target="_blank"]
+n10 [label="Supported subsets" tooltip="ZFF.Ray.powerBijection" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/ZFF/RayMatch.lean#L26" target="_blank"]
+n11 [label="Record codes" tooltip="ZFF.Small.records_code" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/SmallNF/Encoding.lean#L58" target="_blank"]
+n12 [label="Vertex codes" tooltip="ZFF.Ray.vertexCode_inj" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/ZFF/GraphSize.lean#L178" target="_blank"]
+n0 -> n1
+n0 -> n2
+n0 -> n3
+n1 -> n4
+n3 -> n5
+n5 -> n6
+n5 -> n7
+n7 -> n8
+n7 -> n9
+n7 -> n10
+n9 -> n11
+n9 -> n12
+}

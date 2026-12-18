@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZF_F · NF · Proof explorer</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg">
+</head>
+<body>
+<header>
+  <a class="brand" href="#overview" title="Return to the ZF_F proof"><img src="mark.svg" alt="" width="34" height="34">ZF_F · NF <span>Proof explorer</span></a>
+  <select id="route" aria-label="Choose proof or theorem"></select>
+  <div id="finder">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input id="search" type="search" autocomplete="off" placeholder="Find a theorem or declaration" aria-label="Search declarations" aria-controls="results">
+    <kbd>/</kbd><div id="results" hidden></div>
+  </div>
+  <div class="links">
+    <button id="audit" aria-label="Graph audit"><span class="check">✓</span> <span>Graph audit</span></button>
+    <a id="github" target="_blank" rel="noopener" title="View this revision on GitHub" aria-label="GitHub repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1 1.9 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.3-3.2-.2-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2a4.7 4.7 0 0 1 1.3 3.2c0 4.6-2.8 5.6-5.5 5.9.5.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+    </a>
+  </div>
+</header>
+<main>
+  <section id="map" aria-label="Interactive dependency graph">
+    <div id="toolbar">
+      <nav aria-label="Graph views">
+        <button data-mode="overview">Overview</button>
+        <button data-mode="deps">Dependencies</button>
+        <button data-mode="users">Used by</button>
+        <button data-mode="foundation">Foundations</button>
+      </nav>
+      <div class="spacer"></div>
+      <button id="save" title="Download this graph as SVG" aria-label="Download SVG"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></button>
+    </div>
+    <div id="caption"><span id="result" hidden></span><span id="context" aria-live="polite">Reading Lean declarations…</span>
+      <select id="filter" aria-label="Filter edges" hidden><option value="all">All references</option><option value="theorems">Theorems</option><option value="type">Type</option><option value="value">Proof or value</option><option value="extra">Structural</option></select>
+      <span id="pager" hidden><button id="prev" aria-label="Previous group">‹</button><span id="page"></span><button id="next" aria-label="Next group">›</button></span>
+    </div>
+    <div id="canvas" tabindex="0" aria-label="Drag to pan. Click a node to inspect it. Double-click to see its dependencies.">
+      <noscript><a href="direct-foundations.svg">Open the Graphviz foundation graph</a></noscript>
+    </div>
+    <div id="bottom">
+      <div id="legend">
+        <span class="verified">Theorem</span><span class="hypothesis">Hypothesis</span><span class="definition">Definition</span><span class="standard">Axiom</span><button id="help" title="Reading the graph" aria-label="Reading the graph">?</button>
+      </div>
+      <div id="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="fit" title="Fit graph" aria-label="Fit graph">Fit</button><button id="plus" aria-label="Zoom in">+</button></div>
+    </div>
+  </section>
+  <aside id="details" aria-label="Declaration inspector"></aside>
+</main>
+<dialog id="modal"><button id="close" aria-label="Close dialog">×</button><article></article></dialog>
+<script src="viz.js"></script>
+<script src="main.js"></script>
+<script src="reduction.js"></script>
+<script src="zc.js"></script>
+<script src="explorer.js"></script>
+</body>
+</html>
+

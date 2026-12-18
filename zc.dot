@@ -1,0 +1,28 @@
+digraph proof {
+graph [bgcolor="#f7faf9", margin=0, pad=.32, ranksep=.32, nodesep=.24, labelloc=t, fontname="DejaVu Sans", fontsize=16, fontcolor="#163c39", label="Zermelo set theory with Choice proves the consistency of NF\n "]
+node [shape=box, style="rounded,filled", penwidth=1.15, color="#9abaaf", fillcolor="#ffffff", fontname="DejaVu Sans", fontsize=12, fontcolor="#144d42", margin=".17,.11"]
+edge [arrowsize=.64, color="#5f8584", fontcolor="#496d6e", fontsize=9, fontname="DejaVu Sans"]
+n0 [label="ZC proves Con(NF)" tooltip="ZCNF.zc_con_nf" fillcolor="#123f39" color="#123f39" fontcolor="#ffffff" fontsize=14 URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/Conclusion.lean#L29" target="_blank"]
+n1 [label="An internal NF model" tooltip="ZCNF.zc_internal_model" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/Conclusion.lean#L25" target="_blank"]
+n2 [label="Internal soundness" tooltip="ZF.Code.zc_soundness" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/BoundedNF.lean#L102" target="_blank"]
+n3 [label="An extensional basis" tooltip="ZCNF.zc_internal_basis" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/Conclusion.lean#L22" target="_blank"]
+n4 [label="From basis to model" tooltip="ZF.Bridge.zc_basis_model" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/BridgeAll.lean#L58" target="_blank"]
+n5 [label="Exclude falsity" tooltip="ZF.Code.free_consistency" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/Soundness.lean#L107" target="_blank"]
+n6 [label="Games at every depth" tooltip="ZCNF.zc_internal_games" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/Conclusion.lean#L19" target="_blank"]
+n7 [label="From games to a basis" tooltip="ZF.Bridge.zc_games_basis" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/Bridge.lean#L45" target="_blank"]
+n8 [label="Compare record spaces" tooltip="ZCNF.zc_record_comparison" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/Conclusion.lean#L16" target="_blank"]
+n9 [label="From records to games" tooltip="ZF.Factor.zc_record_games" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/HomProfiles.lean#L73" target="_blank"]
+n10 [label="One strategy by ultraproduct" tooltip="ZF.Prod.passage" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/Prod.lean#L13" target="_blank"]
+n11 [label="A countable subframe" tooltip="ZF.Skolem.basis" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/Skolem.lean#L90" target="_blank"]
+n0 -> n1
+n0 -> n2 [label=" 2 steps" style=dashed]
+n1 -> n3
+n1 -> n4
+n2 -> n5 [label=" 2 steps" style=dashed]
+n3 -> n6
+n3 -> n7
+n6 -> n8
+n6 -> n9
+n7 -> n10 [label=" 3 steps" style=dashed]
+n7 -> n11 [label=" 2 steps" style=dashed]
+}

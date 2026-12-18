@@ -1,0 +1,28 @@
+digraph proof {
+graph [bgcolor="#f7faf9", margin=0, pad=.32, ranksep=.32, nodesep=.24, labelloc=t, fontname="DejaVu Sans", fontsize=16, fontcolor="#163c39", label="ZC proves that no internally numbered proof refutes NF\n "]
+node [shape=box, style="rounded,filled", penwidth=1.15, color="#9abaaf", fillcolor="#ffffff", fontname="DejaVu Sans", fontsize=12, fontcolor="#144d42", margin=".17,.11"]
+edge [arrowsize=.64, color="#5f8584", fontcolor="#496d6e", fontsize=9, fontname="DejaVu Sans"]
+n0 [label="No numbered refutation" tooltip="EncodingAudit.zc_numbered" fillcolor="#123f39" color="#123f39" fontcolor="#ffffff" fontsize=14 URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-NF-Encoding-Audit/Endpoint.lean#L14" target="_blank"]
+n1 [label="ZC proves Con(NF)" tooltip="ZCNF.zc_con_nf" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/Conclusion.lean#L29" target="_blank"]
+n2 [label="The numbered biconditional" tooltip="ZF.Code.Finite.Numbered.zc_numbered_iff" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-NF-Encoding-Audit/Numbered.lean#L115" target="_blank"]
+n3 [label="Keep the same coding" tooltip="ZF.Code.Finite.Numbered.internal_iff" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-NF-Encoding-Audit/Numbered.lean#L106" target="_blank"]
+n4 [label="Numbered proofs and closure" tooltip="ZF.Code.Finite.Numbered.each_coding" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-NF-Encoding-Audit/Numbered.lean#L88" target="_blank"]
+n5 [label="Enumerate the lines" tooltip="ZF.Code.Finite.Numbered.enumerate" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-NF-Encoding-Audit/Numbered.lean#L72" target="_blank"]
+n6 [label="Ranked proofs and closure" tooltip="ZF.Code.Finite.Ranked.table_iff" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-NF-Encoding-Audit/Ranked.lean#L477" target="_blank"]
+n7 [label="Extend a list" tooltip="ZF.Code.Finite.Numbered.insert_list" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-NF-Encoding-Audit/Numbered.lean#L34" target="_blank"]
+n8 [label="Rule out a missing line" tooltip="ZF.Code.Finite.Ranked.sound_any" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-NF-Encoding-Audit/Ranked.lean#L155" target="_blank"]
+n9 [label="Check all 55 rules" tooltip="ZF.Code.Finite.Ranked.proof_closed" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-NF-Encoding-Audit/Ranked.lean#L255" target="_blank"]
+n10 [label="Combine premise proofs" tooltip="ZF.Code.Finite.Ranked.prepare" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-NF-Encoding-Audit/Ranked.lean#L136" target="_blank"]
+n11 [label="Add the conclusion" tooltip="ZF.Code.Finite.Ranked.append" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-NF-Encoding-Audit/Ranked.lean#L122" target="_blank"]
+n0 -> n1
+n0 -> n2
+n2 -> n3
+n3 -> n4
+n4 -> n5
+n4 -> n6 [label=" 2 steps" style=dashed]
+n5 -> n7
+n6 -> n8 [label=" 2 steps" style=dashed]
+n6 -> n9
+n9 -> n10 [label=" 2 steps" style=dashed]
+n9 -> n11 [label=" 2 steps" style=dashed]
+}

@@ -1,0 +1,30 @@
+digraph proof {
+graph [bgcolor="#f7faf9", margin=0, pad=.32, ranksep=.32, nodesep=.24, labelloc=t, fontname="DejaVu Sans", fontsize=16, fontcolor="#163c39", label="Consistency of ZC implies consistency of NF with named variables\n "]
+node [shape=box, style="rounded,filled", penwidth=1.15, color="#9abaaf", fillcolor="#ffffff", fontname="DejaVu Sans", fontsize=12, fontcolor="#144d42", margin=".17,.11"]
+edge [arrowsize=.64, color="#5f8584", fontcolor="#496d6e", fontsize=9, fontname="DejaVu Sans"]
+n0 [label="Relative consistency" tooltip="EncodingAudit.relative" fillcolor="#123f39" color="#123f39" fontcolor="#ffffff" fontsize=14 URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-NF-Encoding-Audit/Endpoint.lean#L63" target="_blank"]
+n1 [label="ZC proves Con(NF)" tooltip="ZCNF.zc_con_nf" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/Conclusion.lean#L29" target="_blank"]
+n2 [label="Transfer a refutation" tooltip="ZF.Code.refutation_transfer" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/NF/External.lean#L30" target="_blank"]
+n3 [label="Translate a refutation" tooltip="Direct.DB.NamedAudit.refutation" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-NF-Encoding-Audit/NamedTranslation.lean#L384" target="_blank"]
+n4 [label="Test the consistency sentence" tooltip="ZF.Code.refutation_falsifies" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/NF/External.lean#L15" target="_blank"]
+n5 [label="Exclude external refutations" tooltip="ZF.Code.ConNF.external" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/NF/Embed.lean#L236" target="_blank"]
+n6 [label="Encode external deductions" tooltip="ZF.Code.Closed.proof" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/NF/Embed.lean#L202" target="_blank"]
+n7 [label="From names to indices" tooltip="Direct.DB.NamedAudit.translate" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-NF-Encoding-Audit/NamedTranslation.lean#L317" target="_blank"]
+n8 [label="Capture-free substitution" tooltip="Direct.DB.NamedAudit.Wff.substDB" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-NF-Encoding-Audit/NamedTranslation.lean#L236" target="_blank"]
+n9 [label="Shift integer types" tooltip="Direct.DB.NamedAudit.Wff.integer_iff" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-NF-Encoding-Audit/NamedTranslation.lean#L67" target="_blank"]
+n10 [label="Translate comprehension" tooltip="Direct.DB.NamedAudit.Wff.compDB" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-NF-Encoding-Audit/NamedTranslation.lean#L172" target="_blank"]
+n11 [label="Preserve stratification" tooltip="Direct.DB.NamedAudit.Wff.strat" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-NF-Encoding-Audit/NamedTranslation.lean#L142" target="_blank"]
+n0 -> n1
+n0 -> n2
+n0 -> n3
+n2 -> n4
+n4 -> n5
+n5 -> n6
+n3 -> n7
+n7 -> n8
+n7 -> n9
+n7 -> n10
+n7 -> n11
+h0 [label="Explicit premise\nh : ¬ZF.Proves ZF.PureZC ZF.Form.bot" fillcolor="#fff5dd" color="#dab273" fontcolor="#95580e"]
+n0 -> h0 [label=" assumes" style=dashed]
+}

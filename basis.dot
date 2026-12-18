@@ -1,0 +1,30 @@
+digraph proof {
+graph [bgcolor="#f7faf9", margin=0, pad=.32, ranksep=.32, nodesep=.24, labelloc=t, fontname="DejaVu Sans", fontsize=16, fontcolor="#163c39", label="A countable extensional model of the five principles\n "]
+node [shape=box, style="rounded,filled", penwidth=1.15, color="#9abaaf", fillcolor="#ffffff", fontname="DejaVu Sans", fontsize=12, fontcolor="#144d42", margin=".17,.11"]
+edge [arrowsize=.64, color="#5f8584", fontcolor="#496d6e", fontsize=9, fontname="DejaVu Sans"]
+n0 [label="Countable basis model" tooltip="ZFF.Small.countableBasis" fillcolor="#123f39" color="#123f39" fontcolor="#ffffff" fontsize=14 URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/SmallNF.lean#L41" target="_blank"]
+n1 [label="The five principles" tooltip="ZFF.Small.Link.basis" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/SmallNF/FromLink.lean#L159" target="_blank"]
+n2 [label="Countable structure" tooltip="ZFF.Small.limit" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/SmallNF/Limit.lean#L56" target="_blank"]
+n3 [label="Tagged structures" tooltip="ZFF.Small.factors" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/SmallNF.lean#L19" target="_blank"]
+n4 [label="Weak axioms transfer" tooltip="ZFF.Small.product" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/SmallNF/Product.lean#L12" target="_blank"]
+n5 [label="Preserve witnesses" tooltip="ZFF.Small.shrink" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/SmallNF/Hull.lean#L77" target="_blank"]
+n6 [label="Count the hull" tooltip="ZFF.Strategy.hull_code" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/SmallNF/Count.lean#L89" target="_blank"]
+n7 [label="Extend a play" tooltip="ZFF.Limit.advance" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/ZFF/Limit.lean#L106" target="_blank"]
+n8 [label="Weak axioms" tooltip="ZFF.Small.weak" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/SmallNF/Realize.lean#L43" target="_blank"]
+n9 [label="Winning strategy" tooltip="ZFF.EF.wins" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/ZFF/Types.lean#L224" target="_blank"]
+n10 [label="Matching finite types" tooltip="ZFF.graph_agreement" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/ZFF/Reduction.lean#L9" target="_blank"]
+n11 [label="Finite support" tooltip="ZFF.Small.pure2" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/SmallNF/LogicalSupport.lean#L91" target="_blank"]
+n12 [label="Supported subsets" tooltip="ZFF.Ray.powerBijection" URL="https://github.com/zaljohar/ZF_F/blob/1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe/ZFF/RayMatch.lean#L26" target="_blank"]
+n0 -> n1
+n0 -> n2
+n0 -> n3 [label=" 2 steps" style=dashed]
+n2 -> n4
+n2 -> n5 [label=" 2 steps" style=dashed]
+n2 -> n6 [label=" 2 steps" style=dashed]
+n2 -> n7 [label=" 2 steps" style=dashed]
+n3 -> n8
+n3 -> n9
+n3 -> n10
+n8 -> n11 [label=" 2 steps" style=dashed]
+n10 -> n12 [label=" 2 steps" style=dashed]
+}

@@ -1,0 +1,2210 @@
+{
+  "main": {
+    "repo": "zaljohar/ZF_F",
+    "sha": "cc7a3d4ec5fd688cb4ca1902a67ca55a9124c5aa",
+    "branch": "main",
+    "key": "main",
+    "label": "ZF_F · direct proof",
+    "modules": 59,
+    "total": 4582,
+    "project": 2563,
+    "theorems": 1250,
+    "edges": 60763,
+    "export": {
+      "status": "pass",
+      "environment": "main",
+      "sha256": "a9a14e3224e7721ca0c64610d8ab4eb0d23478de131375997e74fb2c02e44f2c",
+      "expressions": 430679,
+      "exportedDeclarations": 4641,
+      "projectDeclarations": 2563,
+      "modules": 59,
+      "components": {
+        "ZFF": {
+          "modules": 59,
+          "distinct": 2563,
+          "occurrences": 2564
+        }
+      },
+      "excluded": 43,
+      "projectTheorems": 1250,
+      "theoremTypeEdges": 10773,
+      "theoremProofEdges": 26981,
+      "checkedEdges": {
+        "typeDeps": 27149,
+        "valueDeps": 54636,
+        "extraDeps": 1529
+      },
+      "reachableDeclarations": 4582,
+      "exportOnlyDeclarations": 59,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "verifiedAxiomSets": 2563,
+      "cachedAxiomDifferences": [
+        "ZFF.Force.BV.Pure.all",
+        "ZFF.Force.BV.Pure.and",
+        "ZFF.Force.BV.Pure.eq",
+        "ZFF.Force.BV.Pure.ex",
+        "ZFF.Force.BV.Pure.iff",
+        "ZFF.Force.BV.Pure.mem",
+        "ZFF.Force.BV.Pure.or",
+        "ZFF.Force.Seed.pair"
+      ]
+    },
+    "statuses": {
+      "definition": 2356,
+      "verified": 2223,
+      "standard": 3
+    },
+    "components": {
+      "ZFF": 2563
+    },
+    "targets": [
+      "ZFF.con_ZF_F",
+      "ZFF.diagonal_separation_underivable",
+      "ZFF.Force.realizeFrames",
+      "ZFF.con_of_model",
+      "ZFF.model_ZF_F",
+      "ZFF.FOL.Derives.sound",
+      "ZFF.model_of_finite",
+      "ZFF.finite_of_copy",
+      "ZFF.pure_transfer",
+      "ZFF.graph_agreement",
+      "ZFF.Ray.powerBijection",
+      "ZFF.Limit.advance",
+      "ZFF.Strategy.subcomparison",
+      "ZFF.Comparison.models",
+      "ZFF.FOL.no_mixed_separation",
+      "ZFF.Models.no_diagonal",
+      "ZFF.FOL.Axiom.sound",
+      "ZFF.FOL.sep_true",
+      "ZFF.FOL.Formula.definable",
+      "ZFF.FOL.Formula.sub_true",
+      "ZFF.Force.powerRealization",
+      "ZFF.Force.frameRealization",
+      "ZFF.Force.memTrace",
+      "ZFF.Force.lift_common",
+      "ZFF.Force.BV.Good.zf",
+      "ZFF.Force.System.zf",
+      "ZFF.Force.System.replacement",
+      "ZFF.Force.System.power",
+      "ZFF.Force.BV.select",
+      "ZFF.Force.meetDense",
+      "ZFF.Force.copiedPoints"
+    ],
+    "proofLabels": {
+      "ZFF.con_ZF_F": "Con(ZF_F)",
+      "ZFF.con_of_model": "Consistency from a model",
+      "ZFF.model_ZF_F": "A model of ZF_F",
+      "ZFF.FOL.Derives.sound": "Soundness of deduction",
+      "ZFF.model_of_finite": "From games to a model",
+      "ZFF.finite_of_copy": "Finite comparisons",
+      "ZFF.pure_transfer": "Transfer to pure ZF",
+      "ZFF.Force.realizeFrames": "Two frames in ZF",
+      "ZFF.graph_agreement": "Matching finite types",
+      "ZFF.Ray.powerBijection": "Supported subsets",
+      "ZFF.Limit.advance": "Extend a play",
+      "ZFF.Strategy.subcomparison": "Bijection on the hull",
+      "ZFF.Comparison.models": "The seven F axioms",
+      "ZFF.diagonal_separation_underivable": "Diagonal not derivable",
+      "ZFF.FOL.no_mixed_separation": "Failure on S",
+      "ZFF.Models.no_diagonal": "The diagonal argument",
+      "ZFF.FOL.Axiom.sound": "Truth of the axioms",
+      "ZFF.FOL.sep_true": "F-free Separation",
+      "ZFF.FOL.Formula.definable": "Pure definability",
+      "ZFF.FOL.Formula.sub_true": "Substitution",
+      "ZFF.Force.powerRealization": "Internal power set",
+      "ZFF.Force.frameRealization": "Graph transport",
+      "ZFF.Force.memTrace": "Supported traces",
+      "ZFF.Force.lift_common": "Compatible lifts",
+      "ZFF.Force.BV.Good.zf": "ZF in the quotient",
+      "ZFF.Force.System.zf": "ZF for names",
+      "ZFF.Force.System.replacement": "Replacement",
+      "ZFF.Force.System.power": "Power Set",
+      "ZFF.Force.BV.select": "Witness selection",
+      "ZFF.Force.meetDense": "Dense requirements",
+      "ZFF.Force.copiedPoints": "Names for points"
+    },
+    "notes": {
+      "ZFF.con_ZF_F": "No derivation in the first-order calculus of ZF_F proves falsity from the empty context.",
+      "ZFF.con_of_model": "A derivation of falsity would make falsity true in any model of ZF_F.",
+      "ZFF.model_ZF_F": "The construction gives a ZF model with a distinguished set S and an external relation F satisfying all seven additional axioms.",
+      "ZFF.FOL.Derives.sound": "Induction on derivations shows that each conclusion holds in every model under any assignment satisfying its premises.",
+      "ZFF.model_of_finite": "An ultraproduct combines the finite strategies, and a hull closed under replies and witnesses yields a model of ZF_F.",
+      "ZFF.finite_of_copy": "Given the transfer to pure ZF, agreement of the two frames yields a winning strategy at each finite depth.",
+      "ZFF.pure_transfer": "A set and its internal power set in a ZF model reproduce the two prescribed incidence types at any given finite depth.",
+      "ZFF.Force.realizeFrames": "In one ZF model, the graphs on a set and on its internal power set correspond exactly to the supported symmetric relations on the two frames.",
+      "ZFF.graph_agreement": "At each depth, overlapping triples select a graph region whose incidence type agrees with that of its supported power.",
+      "ZFF.Ray.powerBijection": "An equivariant bijection identifies all finitely supported subsets of the point domain with records in an enlarged region.",
+      "ZFF.Limit.advance": "A tail of coordinates still has rounds left, so the ultraproduct strategy can answer the next request.",
+      "ZFF.Strategy.subcomparison": "In the hull, the strategy gives a bijection between the members of S and its internal subsets that transports unordered relations both ways.",
+      "ZFF.Comparison.models": "Transport of graph loops and the overlap relation gives the closure properties needed for the comparison map to satisfy all seven axioms.",
+      "ZFF.diagonal_separation_underivable": "Soundness and the constructed model rule out a derivation of Separation for the formula ¬∃y (F(x,y) ∧ x ∈ y).",
+      "ZFF.FOL.no_mixed_separation": "In any model of ZF_F, applying this Separation instance to S would produce the forbidden diagonal set.",
+      "ZFF.Models.no_diagonal": "If the diagonal set existed, surjectivity would give it a preimage x in S, forcing x to belong to that set exactly when it does not.",
+      "ZFF.FOL.Axiom.sound": "Every syntactic axiom of ZF_F holds under every assignment in a model of the theory.",
+      "ZFF.FOL.sep_true": "Every Separation instance with an F-free formula follows from the underlying ZF model’s Separation scheme.",
+      "ZFF.FOL.Formula.definable": "An F-free formula interpreted with admissible parameters defines a pure predicate in the membership language.",
+      "ZFF.FOL.Formula.sub_true": "Evaluating a substituted formula gives the same truth value as evaluating the original formula under the updated assignment.",
+      "ZFF.Force.powerRealization": "The internal subsets of the named point set are exactly the classes of names for finitely supported subsets.",
+      "ZFF.Force.frameRealization": "The point correspondence carries supported symmetric relations to internally coded graphs and recovers a supported relation from each such graph.",
+      "ZFF.Force.memTrace": "For each selected name, a finite set of vertices supports its membership trace on any equivariant family of test names in the carrier.",
+      "ZFF.Force.lift_common": "Every graph automorphism fixing a suitable finite set of vertices lifts to a symmetry that sends the given condition to a compatible one.",
+      "ZFF.Force.BV.Good.zf": "When the condition decides formulas and the selected names supply witnesses, the quotient inherits the forced ZF axioms.",
+      "ZFF.Force.System.zf": "The weakest condition forces all pure ZF axioms over the hereditarily symmetric names.",
+      "ZFF.Force.System.replacement": "Choosing possible outputs for each child and condition bounds the image of a pure functional relation and yields a name for it.",
+      "ZFF.Force.System.power": "Membership tables indexed by children and conditions supply enough names to form the power set of each name.",
+      "ZFF.Force.BV.select": "One condition decides formulas on a family of names closed under witnesses and identifies each member of the named point set.",
+      "ZFF.Force.meetDense": "On a closed forcing order, one strengthening can meet all persistent dense requirements indexed within the closure bound.",
+      "ZFF.Force.copiedPoints": "Each point gets a hereditarily symmetric name that moves with the point, and distinct points remain distinct at every condition."
+    },
+    "routes": {
+      "direct": {
+        "title": "ZF_F · consistency",
+        "conclusionLabel": "Con(ZF_F)",
+        "statement": "A model of ZF_F rules out a derivation of falsity",
+        "root": "ZFF.con_ZF_F",
+        "reachable": 3619,
+        "reachableTheorems": 1897,
+        "reachableProject": 1627,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "foundations": [
+          [
+            "ZFF.FOL.Derives.sound",
+            "ZFF.FOL.Formula.inst_true"
+          ],
+          [
+            "ZFF.FOL.Formula.inst_true",
+            "funext"
+          ],
+          [
+            "ZFF.FOL.Formula.inst_true",
+            "propext"
+          ],
+          [
+            "ZFF.con_ZF_F",
+            "ZFF.con_of_model"
+          ],
+          [
+            "ZFF.con_ZF_F",
+            "ZFF.model_ZF_F"
+          ],
+          [
+            "ZFF.con_of_model",
+            "ZFF.FOL.Derives.sound"
+          ],
+          [
+            "ZFF.model_ZF_F",
+            "ZFF.model_of_transfer"
+          ],
+          [
+            "ZFF.model_of_finite",
+            "Classical.choice"
+          ],
+          [
+            "ZFF.model_of_transfer",
+            "ZFF.model_of_finite"
+          ],
+          [
+            "funext",
+            "Quot.sound"
+          ]
+        ],
+        "milestones": [
+          "ZFF.con_of_model",
+          "ZFF.model_ZF_F",
+          "ZFF.FOL.Derives.sound",
+          "ZFF.model_of_finite",
+          "ZFF.finite_of_copy",
+          "ZFF.pure_transfer",
+          "ZFF.Force.realizeFrames",
+          "ZFF.graph_agreement",
+          "ZFF.Ray.powerBijection",
+          "ZFF.Limit.advance",
+          "ZFF.Strategy.subcomparison",
+          "ZFF.Comparison.models"
+        ],
+        "overview": [
+          [
+            "ZFF.con_ZF_F",
+            "ZFF.con_of_model"
+          ],
+          [
+            "ZFF.con_ZF_F",
+            "ZFF.model_ZF_F"
+          ],
+          [
+            "ZFF.con_of_model",
+            "ZFF.FOL.Derives.sound"
+          ],
+          [
+            "ZFF.model_ZF_F",
+            "ZFF.model_of_finite"
+          ],
+          [
+            "ZFF.model_ZF_F",
+            "ZFF.finite_of_copy"
+          ],
+          [
+            "ZFF.model_ZF_F",
+            "ZFF.pure_transfer"
+          ],
+          [
+            "ZFF.model_of_finite",
+            "ZFF.Limit.advance"
+          ],
+          [
+            "ZFF.model_of_finite",
+            "ZFF.Strategy.subcomparison"
+          ],
+          [
+            "ZFF.model_of_finite",
+            "ZFF.Comparison.models"
+          ],
+          [
+            "ZFF.finite_of_copy",
+            "ZFF.graph_agreement"
+          ],
+          [
+            "ZFF.pure_transfer",
+            "ZFF.Force.realizeFrames"
+          ],
+          [
+            "ZFF.graph_agreement",
+            "ZFF.Ray.powerBijection"
+          ]
+        ],
+        "lengths": {
+          "ZFF.con_ZF_F": {
+            "ZFF.con_of_model": 1,
+            "ZFF.model_ZF_F": 1
+          },
+          "ZFF.con_of_model": {
+            "ZFF.FOL.Derives.sound": 1
+          },
+          "ZFF.model_ZF_F": {
+            "ZFF.model_of_finite": 2,
+            "ZFF.finite_of_copy": 2,
+            "ZFF.pure_transfer": 1
+          },
+          "ZFF.model_of_finite": {
+            "ZFF.Limit.advance": 2,
+            "ZFF.Strategy.subcomparison": 2,
+            "ZFF.Comparison.models": 3
+          },
+          "ZFF.finite_of_copy": {
+            "ZFF.graph_agreement": 1
+          },
+          "ZFF.pure_transfer": {
+            "ZFF.Force.realizeFrames": 1
+          },
+          "ZFF.graph_agreement": {
+            "ZFF.Ray.powerBijection": 2
+          }
+        }
+      },
+      "boundary": {
+        "title": "ZF_F · Separation",
+        "conclusionLabel": "Diagonal not derivable",
+        "statement": "ZF_F cannot derive Separation for the F-diagonal",
+        "root": "ZFF.diagonal_separation_underivable",
+        "reachable": 3621,
+        "reachableTheorems": 1898,
+        "reachableProject": 1629,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "foundations": [
+          [
+            "Classical.byContradiction",
+            "Classical.propDecidable"
+          ],
+          [
+            "Classical.propDecidable",
+            "Classical.choice"
+          ],
+          [
+            "ZFF.FOL.Derives.sound",
+            "Classical.byContradiction"
+          ],
+          [
+            "ZFF.FOL.Derives.sound",
+            "ZFF.FOL.Formula.inst_true"
+          ],
+          [
+            "ZFF.FOL.Formula.inst_true",
+            "funext"
+          ],
+          [
+            "ZFF.FOL.Formula.inst_true",
+            "propext"
+          ],
+          [
+            "ZFF.diagonal_separation_underivable",
+            "ZFF.FOL.Derives.sound"
+          ],
+          [
+            "funext",
+            "Quot.sound"
+          ]
+        ],
+        "milestones": [
+          "ZFF.FOL.no_mixed_separation",
+          "ZFF.Models.no_diagonal",
+          "ZFF.model_ZF_F",
+          "ZFF.FOL.Derives.sound",
+          "ZFF.FOL.Axiom.sound",
+          "ZFF.FOL.sep_true",
+          "ZFF.FOL.Formula.definable",
+          "ZFF.FOL.Formula.sub_true"
+        ],
+        "overview": [
+          [
+            "ZFF.diagonal_separation_underivable",
+            "ZFF.FOL.no_mixed_separation"
+          ],
+          [
+            "ZFF.diagonal_separation_underivable",
+            "ZFF.model_ZF_F"
+          ],
+          [
+            "ZFF.diagonal_separation_underivable",
+            "ZFF.FOL.Derives.sound"
+          ],
+          [
+            "ZFF.FOL.no_mixed_separation",
+            "ZFF.Models.no_diagonal"
+          ],
+          [
+            "ZFF.FOL.Derives.sound",
+            "ZFF.FOL.Axiom.sound"
+          ],
+          [
+            "ZFF.FOL.Axiom.sound",
+            "ZFF.FOL.sep_true"
+          ],
+          [
+            "ZFF.FOL.sep_true",
+            "ZFF.FOL.Formula.definable"
+          ],
+          [
+            "ZFF.FOL.sep_true",
+            "ZFF.FOL.Formula.sub_true"
+          ]
+        ],
+        "lengths": {
+          "ZFF.diagonal_separation_underivable": {
+            "ZFF.FOL.no_mixed_separation": 1,
+            "ZFF.model_ZF_F": 1,
+            "ZFF.FOL.Derives.sound": 1
+          },
+          "ZFF.FOL.no_mixed_separation": {
+            "ZFF.Models.no_diagonal": 1
+          },
+          "ZFF.FOL.Derives.sound": {
+            "ZFF.FOL.Axiom.sound": 1
+          },
+          "ZFF.FOL.Axiom.sound": {
+            "ZFF.FOL.sep_true": 1
+          },
+          "ZFF.FOL.sep_true": {
+            "ZFF.FOL.Formula.definable": 1,
+            "ZFF.FOL.Formula.sub_true": 1
+          }
+        }
+      },
+      "frames": {
+        "title": "ZF_F · symmetric names",
+        "conclusionLabel": "Two frames in ZF",
+        "statement": "A set and its internal power set realize both incidence frames",
+        "root": "ZFF.Force.realizeFrames",
+        "reachable": 2589,
+        "reachableTheorems": 1285,
+        "reachableProject": 822,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "foundations": [
+          [
+            "Classical.propDecidable",
+            "Classical.choice"
+          ],
+          [
+            "ZFF.Force.powerRealization",
+            "Classical.propDecidable"
+          ],
+          [
+            "ZFF.Force.realizeFrames",
+            "ZFF.Force.powerRealization"
+          ],
+          [
+            "ZFF.Force.realizeFrames",
+            "ZFF.Force.relCopy"
+          ],
+          [
+            "ZFF.Force.realizeFrames",
+            "funext"
+          ],
+          [
+            "ZFF.Force.relCopy",
+            "propext"
+          ],
+          [
+            "funext",
+            "Quot.sound"
+          ]
+        ],
+        "milestones": [
+          "ZFF.Force.powerRealization",
+          "ZFF.Force.frameRealization",
+          "ZFF.Force.memTrace",
+          "ZFF.Force.lift_common",
+          "ZFF.Force.BV.Good.zf",
+          "ZFF.Force.System.zf",
+          "ZFF.Force.System.replacement",
+          "ZFF.Force.System.power",
+          "ZFF.Force.BV.select",
+          "ZFF.Force.meetDense",
+          "ZFF.Force.copiedPoints"
+        ],
+        "overview": [
+          [
+            "ZFF.Force.realizeFrames",
+            "ZFF.Force.powerRealization"
+          ],
+          [
+            "ZFF.Force.realizeFrames",
+            "ZFF.Force.frameRealization"
+          ],
+          [
+            "ZFF.Force.realizeFrames",
+            "ZFF.Force.BV.Good.zf"
+          ],
+          [
+            "ZFF.Force.realizeFrames",
+            "ZFF.Force.System.zf"
+          ],
+          [
+            "ZFF.Force.realizeFrames",
+            "ZFF.Force.BV.select"
+          ],
+          [
+            "ZFF.Force.realizeFrames",
+            "ZFF.Force.copiedPoints"
+          ],
+          [
+            "ZFF.Force.powerRealization",
+            "ZFF.Force.memTrace"
+          ],
+          [
+            "ZFF.Force.frameRealization",
+            "ZFF.Force.memTrace"
+          ],
+          [
+            "ZFF.Force.memTrace",
+            "ZFF.Force.lift_common"
+          ],
+          [
+            "ZFF.Force.System.zf",
+            "ZFF.Force.System.replacement"
+          ],
+          [
+            "ZFF.Force.System.zf",
+            "ZFF.Force.System.power"
+          ],
+          [
+            "ZFF.Force.BV.select",
+            "ZFF.Force.meetDense"
+          ]
+        ],
+        "lengths": {
+          "ZFF.Force.realizeFrames": {
+            "ZFF.Force.powerRealization": 1,
+            "ZFF.Force.frameRealization": 1,
+            "ZFF.Force.BV.Good.zf": 1,
+            "ZFF.Force.System.zf": 1,
+            "ZFF.Force.BV.select": 1,
+            "ZFF.Force.copiedPoints": 1
+          },
+          "ZFF.Force.powerRealization": {
+            "ZFF.Force.memTrace": 1
+          },
+          "ZFF.Force.frameRealization": {
+            "ZFF.Force.memTrace": 1
+          },
+          "ZFF.Force.memTrace": {
+            "ZFF.Force.lift_common": 3
+          },
+          "ZFF.Force.System.zf": {
+            "ZFF.Force.System.replacement": 1,
+            "ZFF.Force.System.power": 1
+          },
+          "ZFF.Force.BV.select": {
+            "ZFF.Force.meetDense": 4
+          }
+        }
+      }
+    },
+    "sha256": "9250053ae57ff8c95459fa7bf1133d29f4ad4b74d108b9c5adc5b9abcde00516"
+  },
+  "reduction": {
+    "repo": "zaljohar/ZF_F",
+    "sha": "1bb55cd095f0ae067c61a2d7a28cc37a1b8486fe",
+    "branch": "reduction",
+    "key": "reduction",
+    "label": "Reduction · finite basis",
+    "modules": 40,
+    "total": 3762,
+    "project": 1738,
+    "theorems": 911,
+    "edges": 50828,
+    "export": {
+      "status": "pass",
+      "environment": "reduction",
+      "sha256": "7d2912b17db2662d40ba04b104b467f7a66d8554451492517b6702d15125b786",
+      "expressions": 344022,
+      "exportedDeclarations": 3819,
+      "projectDeclarations": 1738,
+      "modules": 40,
+      "components": {
+        "SmallNF": {
+          "modules": 13,
+          "distinct": 314,
+          "occurrences": 314
+        },
+        "ZFF": {
+          "modules": 27,
+          "distinct": 1424,
+          "occurrences": 1424
+        }
+      },
+      "excluded": 33,
+      "projectTheorems": 911,
+      "theoremTypeEdges": 8165,
+      "theoremProofEdges": 21564,
+      "checkedEdges": {
+        "typeDeps": 21993,
+        "valueDeps": 46634,
+        "extraDeps": 914
+      },
+      "reachableDeclarations": 3762,
+      "exportOnlyDeclarations": 57,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "verifiedAxiomSets": 1738,
+      "cachedAxiomDifferences": [
+        "ZFF.Small.D.atom",
+        "ZFF.Small.D.loPair",
+        "ZFF.Small.D.p",
+        "ZFF.Small.D.s"
+      ]
+    },
+    "statuses": {
+      "definition": 1860,
+      "verified": 1899,
+      "standard": 3
+    },
+    "components": {
+      "ZFF": 1424,
+      "SmallNF": 314
+    },
+    "targets": [
+      "ZFF.Small.countableBasis",
+      "ZFF.Small.ultraproductSize",
+      "ZFF.Small.Link.basis",
+      "ZFF.Small.limit",
+      "ZFF.Small.product",
+      "ZFF.Small.shrink",
+      "ZFF.Strategy.hull_code",
+      "ZFF.Limit.advance",
+      "ZFF.Small.factors",
+      "ZFF.Small.weak",
+      "ZFF.Small.pure2",
+      "ZFF.EF.wins",
+      "ZFF.graph_agreement",
+      "ZFF.Ray.powerBijection",
+      "ZFF.Ray.uprod_code",
+      "ZFF.Ray.uprod_lower",
+      "ZFF.Ray.section_code",
+      "ZFF.Small.factorSize",
+      "ZFF.Small.carrier_lower",
+      "ZFF.Small.carrier_bound",
+      "ZFF.Small.graph_injection",
+      "ZFF.Small.point_bound",
+      "ZFF.Small.records_code",
+      "ZFF.Ray.vertexCode_inj"
+    ],
+    "proofLabels": {
+      "ZFF.Small.countableBasis": "Countable basis model",
+      "ZFF.Small.Link.basis": "The five principles",
+      "ZFF.Small.limit": "Countable structure",
+      "ZFF.Small.product": "Weak axioms transfer",
+      "ZFF.Small.shrink": "Preserve witnesses",
+      "ZFF.Strategy.hull_code": "Count the hull",
+      "ZFF.Limit.advance": "Extend a play",
+      "ZFF.Small.factors": "Tagged structures",
+      "ZFF.Small.weak": "Weak axioms",
+      "ZFF.Small.pure2": "Finite support",
+      "ZFF.EF.wins": "Winning strategy",
+      "ZFF.graph_agreement": "Matching finite types",
+      "ZFF.Ray.powerBijection": "Supported subsets",
+      "ZFF.Small.ultraproductSize": "Ultraproduct size",
+      "ZFF.Ray.uprod_code": "Upper bound",
+      "ZFF.Ray.uprod_lower": "Lower bound",
+      "ZFF.Ray.section_code": "Encode sections",
+      "ZFF.Small.factorSize": "Size of each factor",
+      "ZFF.Small.carrier_lower": "Embed the palette",
+      "ZFF.Small.carrier_bound": "Encode the domain",
+      "ZFF.Small.graph_injection": "Encode relations",
+      "ZFF.Small.point_bound": "Encode points",
+      "ZFF.Small.records_code": "Record codes",
+      "ZFF.Ray.vertexCode_inj": "Vertex codes"
+    },
+    "notes": {
+      "ZFF.Small.countableBasis": "The point domain carries a nonempty extensional model of all five principles and admits an injection into the natural numbers.",
+      "ZFF.Small.Link.basis": "The induced membership is extensional and supports Sheffer stroke, singletons, union, unordered composition and the relation of nonempty intersection.",
+      "ZFF.Small.limit": "Finite winning strategies yield a countable structure with a bijection between the two domains that transports graphs both ways.",
+      "ZFF.Small.product": "The ultraproduct preserves the weak axioms, including Separation on points and the existence of graphs for symmetrized binary formulas.",
+      "ZFF.Small.shrink": "A substructure containing both domain parameters and closed under the chosen witness functions retains the weak axioms and the same edge tests.",
+      "ZFF.Strategy.hull_code": "A stage number and a position in its finite list encode each element of the strategy hull by a natural number.",
+      "ZFF.Limit.advance": "A tail of coordinates still has rounds left, so the ultraproduct strategy can answer the next request.",
+      "ZFF.Small.factors": "At each finite depth, a tagged structure of the same size as the palette satisfies the weak axioms and admits a winning strategy.",
+      "ZFF.Small.weak": "The tagged structure represents pure definable subsets of the point domain and symmetrized definable relations on either domain.",
+      "ZFF.Small.pure2": "Under a membership-preserving action with finitely supported parameters, every pure binary formula has finite support.",
+      "ZFF.EF.wins": "Matching incidence colours for n rounds yield a winning strategy from the empty board.",
+      "ZFF.graph_agreement": "At each depth, overlapping triples select a graph region whose incidence type agrees with that of its supported power.",
+      "ZFF.Ray.powerBijection": "An equivariant bijection identifies all finitely supported subsets of the point domain with records in an enlarged region.",
+      "ZFF.Small.ultraproductSize": "For every free ultrafilter on the natural numbers, the ultraproduct of the chosen structures and the power set of the palette inject into each other.",
+      "ZFF.Ray.uprod_code": "Choosing one representative per ultraproduct class and coding its graph gives an injection into the power set of the palette.",
+      "ZFF.Ray.uprod_lower": "Coding each palette predicate on successively more rays keeps distinct predicates distinguishable in the ultraproduct.",
+      "ZFF.Ray.section_code": "A set of colours records every index and the corresponding value of a section through the factors.",
+      "ZFF.Small.factorSize": "For every game depth, the chosen factor and the ray palette admit injections in both directions.",
+      "ZFF.Small.carrier_lower": "A vertex tag retains an arbitrary colour, giving an injection from the palette into the point sort of every tagged structure.",
+      "ZFF.Small.carrier_bound": "Two supported power bijections suffice to encode points, pairs and graphs at both levels, along with the two domain markers, by colours.",
+      "ZFF.Small.graph_injection": "Equivariant pairing turns each supported symmetric relation into a supported subset of a record region without losing information.",
+      "ZFF.Small.point_bound": "The points of any record region inject into the finite lists of colours.",
+      "ZFF.Small.records_code": "Given codes for the vertices, the tag and a finite list of names encode each record as a word of colours.",
+      "ZFF.Ray.vertexCode_inj": "Packing the finite description of a vertex into one colour gives an injection from the graph into the palette."
+    },
+    "routes": {
+      "basis": {
+        "title": "SmallNF · finite basis",
+        "conclusionLabel": "Countable basis model",
+        "statement": "A countable extensional model of the five principles",
+        "root": "ZFF.Small.countableBasis",
+        "reachable": 3136,
+        "reachableTheorems": 1652,
+        "reachableProject": 1126,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "foundations": [
+          [
+            "Classical.choose",
+            "Classical.indefiniteDescription"
+          ],
+          [
+            "Classical.indefiniteDescription",
+            "Classical.choice"
+          ],
+          [
+            "ZFF.EF.wins",
+            "funext"
+          ],
+          [
+            "ZFF.EF.wins",
+            "propext"
+          ],
+          [
+            "ZFF.Small.countableBasis",
+            "ZFF.Small.family"
+          ],
+          [
+            "ZFF.Small.factors",
+            "ZFF.EF.wins"
+          ],
+          [
+            "ZFF.Small.family",
+            "Classical.choose"
+          ],
+          [
+            "ZFF.Small.family",
+            "ZFF.Small.factors"
+          ],
+          [
+            "funext",
+            "Quot.sound"
+          ]
+        ],
+        "milestones": [
+          "ZFF.Small.Link.basis",
+          "ZFF.Small.limit",
+          "ZFF.Small.product",
+          "ZFF.Small.shrink",
+          "ZFF.Strategy.hull_code",
+          "ZFF.Limit.advance",
+          "ZFF.Small.factors",
+          "ZFF.Small.weak",
+          "ZFF.Small.pure2",
+          "ZFF.EF.wins",
+          "ZFF.graph_agreement",
+          "ZFF.Ray.powerBijection"
+        ],
+        "overview": [
+          [
+            "ZFF.Small.countableBasis",
+            "ZFF.Small.Link.basis"
+          ],
+          [
+            "ZFF.Small.countableBasis",
+            "ZFF.Small.limit"
+          ],
+          [
+            "ZFF.Small.countableBasis",
+            "ZFF.Small.factors"
+          ],
+          [
+            "ZFF.Small.limit",
+            "ZFF.Small.product"
+          ],
+          [
+            "ZFF.Small.limit",
+            "ZFF.Small.shrink"
+          ],
+          [
+            "ZFF.Small.limit",
+            "ZFF.Strategy.hull_code"
+          ],
+          [
+            "ZFF.Small.limit",
+            "ZFF.Limit.advance"
+          ],
+          [
+            "ZFF.Small.factors",
+            "ZFF.Small.weak"
+          ],
+          [
+            "ZFF.Small.factors",
+            "ZFF.EF.wins"
+          ],
+          [
+            "ZFF.Small.factors",
+            "ZFF.graph_agreement"
+          ],
+          [
+            "ZFF.Small.weak",
+            "ZFF.Small.pure2"
+          ],
+          [
+            "ZFF.graph_agreement",
+            "ZFF.Ray.powerBijection"
+          ]
+        ],
+        "lengths": {
+          "ZFF.Small.countableBasis": {
+            "ZFF.Small.Link.basis": 1,
+            "ZFF.Small.limit": 1,
+            "ZFF.Small.factors": 2
+          },
+          "ZFF.Small.limit": {
+            "ZFF.Small.product": 1,
+            "ZFF.Small.shrink": 2,
+            "ZFF.Strategy.hull_code": 2,
+            "ZFF.Limit.advance": 2
+          },
+          "ZFF.Small.factors": {
+            "ZFF.Small.weak": 1,
+            "ZFF.EF.wins": 1,
+            "ZFF.graph_agreement": 1
+          },
+          "ZFF.Small.weak": {
+            "ZFF.Small.pure2": 2
+          },
+          "ZFF.graph_agreement": {
+            "ZFF.Ray.powerBijection": 2
+          }
+        }
+      },
+      "size": {
+        "title": "SmallNF · cardinality",
+        "conclusionLabel": "Ultraproduct size",
+        "statement": "The ultraproduct has the size of the power set of the palette",
+        "root": "ZFF.Small.ultraproductSize",
+        "reachable": 2755,
+        "reachableTheorems": 1400,
+        "reachableProject": 840,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "foundations": [
+          [
+            "Classical.byContradiction",
+            "Classical.propDecidable"
+          ],
+          [
+            "Classical.propDecidable",
+            "Classical.choice"
+          ],
+          [
+            "ZFF.Ray.uprod_lower",
+            "Classical.byContradiction"
+          ],
+          [
+            "ZFF.Ray.uprod_lower",
+            "funext"
+          ],
+          [
+            "ZFF.Ray.uprod_lower",
+            "propext"
+          ],
+          [
+            "ZFF.Small.ultraproductSize",
+            "ZFF.Ray.uprod_lower"
+          ],
+          [
+            "funext",
+            "Quot.sound"
+          ]
+        ],
+        "milestones": [
+          "ZFF.Ray.uprod_code",
+          "ZFF.Ray.uprod_lower",
+          "ZFF.Ray.section_code",
+          "ZFF.Small.factorSize",
+          "ZFF.Small.factors",
+          "ZFF.Small.carrier_lower",
+          "ZFF.Small.carrier_bound",
+          "ZFF.Small.graph_injection",
+          "ZFF.Small.point_bound",
+          "ZFF.Small.records_code",
+          "ZFF.Ray.vertexCode_inj",
+          "ZFF.Ray.powerBijection"
+        ],
+        "overview": [
+          [
+            "ZFF.Small.ultraproductSize",
+            "ZFF.Ray.uprod_code"
+          ],
+          [
+            "ZFF.Small.ultraproductSize",
+            "ZFF.Ray.uprod_lower"
+          ],
+          [
+            "ZFF.Small.ultraproductSize",
+            "ZFF.Small.factorSize"
+          ],
+          [
+            "ZFF.Ray.uprod_code",
+            "ZFF.Ray.section_code"
+          ],
+          [
+            "ZFF.Small.factorSize",
+            "ZFF.Small.factors"
+          ],
+          [
+            "ZFF.Small.factors",
+            "ZFF.Small.carrier_lower"
+          ],
+          [
+            "ZFF.Small.factors",
+            "ZFF.Small.carrier_bound"
+          ],
+          [
+            "ZFF.Small.carrier_bound",
+            "ZFF.Small.graph_injection"
+          ],
+          [
+            "ZFF.Small.carrier_bound",
+            "ZFF.Small.point_bound"
+          ],
+          [
+            "ZFF.Small.carrier_bound",
+            "ZFF.Ray.powerBijection"
+          ],
+          [
+            "ZFF.Small.point_bound",
+            "ZFF.Small.records_code"
+          ],
+          [
+            "ZFF.Small.point_bound",
+            "ZFF.Ray.vertexCode_inj"
+          ]
+        ],
+        "lengths": {
+          "ZFF.Small.ultraproductSize": {
+            "ZFF.Ray.uprod_code": 1,
+            "ZFF.Ray.uprod_lower": 1,
+            "ZFF.Small.factorSize": 1
+          },
+          "ZFF.Ray.uprod_code": {
+            "ZFF.Ray.section_code": 1
+          },
+          "ZFF.Small.factorSize": {
+            "ZFF.Small.factors": 1
+          },
+          "ZFF.Small.factors": {
+            "ZFF.Small.carrier_lower": 1,
+            "ZFF.Small.carrier_bound": 1
+          },
+          "ZFF.Small.carrier_bound": {
+            "ZFF.Small.graph_injection": 1,
+            "ZFF.Small.point_bound": 1,
+            "ZFF.Ray.powerBijection": 1
+          },
+          "ZFF.Small.point_bound": {
+            "ZFF.Small.records_code": 1,
+            "ZFF.Ray.vertexCode_inj": 1
+          }
+        }
+      }
+    },
+    "sha256": "d12cf20ccf30c143b7cd840d6da26c6dcc6bf66b610064ee04bf88512399475f"
+  },
+  "zc": {
+    "repo": "zaljohar/ZF_F",
+    "sha": "71ae61e452b9f88fe1953587085421f0882db81d",
+    "branch": "zc-sandbox-audit",
+    "key": "zc",
+    "label": "ZC · internal proof and audit",
+    "modules": 247,
+    "total": 17502,
+    "project": 6172,
+    "theorems": 3362,
+    "edges": 282293,
+    "export": {
+      "status": "pass",
+      "environment": "zc",
+      "sha256": "8f18f1d96458221a13d9b6e2711c4bc1070615400c81e1d497be2d80b327dc66",
+      "expressions": 2428049,
+      "exportedDeclarations": 17964,
+      "projectDeclarations": 6172,
+      "modules": 247,
+      "components": {
+        "Bounded": {
+          "modules": 1,
+          "distinct": 7,
+          "occurrences": 7
+        },
+        "Endpoint": {
+          "modules": 1,
+          "distinct": 9,
+          "occurrences": 9
+        },
+        "FiniteWitness": {
+          "modules": 1,
+          "distinct": 227,
+          "occurrences": 227
+        },
+        "LogicalTests": {
+          "modules": 1,
+          "distinct": 13,
+          "occurrences": 13
+        },
+        "NF": {
+          "modules": 15,
+          "distinct": 522,
+          "occurrences": 536
+        },
+        "NFCalculus": {
+          "modules": 1,
+          "distinct": 115,
+          "occurrences": 115
+        },
+        "NFSyntax": {
+          "modules": 1,
+          "distinct": 63,
+          "occurrences": 63
+        },
+        "NamedTranslation": {
+          "modules": 1,
+          "distinct": 154,
+          "occurrences": 154
+        },
+        "Normalization": {
+          "modules": 1,
+          "distinct": 6,
+          "occurrences": 6
+        },
+        "Numbered": {
+          "modules": 1,
+          "distinct": 16,
+          "occurrences": 16
+        },
+        "Ranked": {
+          "modules": 1,
+          "distinct": 56,
+          "occurrences": 56
+        },
+        "Recode": {
+          "modules": 1,
+          "distinct": 47,
+          "occurrences": 47
+        },
+        "Shrink": {
+          "modules": 1,
+          "distinct": 51,
+          "occurrences": 51
+        },
+        "SingletonLift": {
+          "modules": 1,
+          "distinct": 27,
+          "occurrences": 27
+        },
+        "SmallNF": {
+          "modules": 7,
+          "distinct": 90,
+          "occurrences": 90
+        },
+        "ZCNF": {
+          "modules": 1,
+          "distinct": 12,
+          "occurrences": 12
+        },
+        "ZF": {
+          "modules": 187,
+          "distinct": 3145,
+          "occurrences": 3160
+        },
+        "ZFF": {
+          "modules": 24,
+          "distinct": 1632,
+          "occurrences": 1632
+        }
+      },
+      "excluded": 91,
+      "projectTheorems": 3362,
+      "theoremTypeEdges": 25738,
+      "theoremProofEdges": 80004,
+      "checkedEdges": {
+        "typeDeps": 103572,
+        "valueDeps": 259141,
+        "extraDeps": 4850
+      },
+      "reachableDeclarations": 17502,
+      "exportOnlyDeclarations": 462,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "verifiedAxiomSets": 6172,
+      "cachedAxiomDifferences": [
+        "ZF.PureModels",
+        "ZF.PureZC",
+        "ZF.PureZC.base",
+        "ZFF.Capped.Color.high",
+        "ZFF.Capped.Tagged.D.atom",
+        "ZFF.Capped.Tagged.D.loPair",
+        "ZFF.Capped.Tagged.D.p",
+        "ZFF.Capped.Tagged.D.s",
+        "ZFF.Small.NF.Derives.andI",
+        "ZFF.Small.NF.Derives.andL",
+        "ZFF.Small.NF.Derives.andR",
+        "ZFF.Small.NF.Derives.dne",
+        "ZFF.Small.NF.Derives.hyp",
+        "ZFF.Small.NF.Derives.impE",
+        "ZFF.Small.NF.Derives.impI",
+        "ZFF.Small.NF.Derives.orE",
+        "ZFF.Small.NF.Derives.orL",
+        "ZFF.Small.NF.Derives.orR",
+        "ZFF.Small.NF.Derives.refl",
+        "ZFF.Small.NF.Derives.weaken"
+      ]
+    },
+    "statuses": {
+      "verified": 7981,
+      "definition": 9518,
+      "standard": 3
+    },
+    "components": {
+      "ZF": 3145,
+      "Endpoint": 9,
+      "Numbered": 16,
+      "NF": 502,
+      "Ranked": 56,
+      "FiniteWitness": 227,
+      "NamedTranslation": 154,
+      "ZCNF": 12,
+      "SmallNF": 90,
+      "ZFF": 1632,
+      "NFSyntax": 63,
+      "NFCalculus": 115,
+      "Bounded": 7,
+      "Normalization": 6,
+      "SingletonLift": 27,
+      "Recode": 47,
+      "Shrink": 51,
+      "LogicalTests": 13
+    },
+    "targets": [
+      "ZCNF.zc_con_nf",
+      "ZCNF.zc_internal_games",
+      "ZCNF.zc_internal_model",
+      "EncodingAudit.zc_numbered",
+      "EncodingAudit.zc_all_numbered",
+      "EncodingAudit.relative",
+      "ZF.Code.zc_soundness",
+      "ZF.Code.free_consistency",
+      "ZCNF.zc_internal_basis",
+      "ZF.Bridge.zc_basis_model",
+      "ZF.Bridge.zc_games_basis",
+      "ZF.Prod.passage",
+      "ZF.Skolem.basis",
+      "ZCNF.zc_record_comparison",
+      "ZF.Factor.zc_record_games",
+      "ZF.Record.bothDirections",
+      "ZF.Record.upper_injection",
+      "ZF.Record.Probe.injection",
+      "ZF.Record.enums",
+      "ZF.Factor.recordGames",
+      "ZF.Factor.recordProfiles",
+      "ZF.Hom.Tail.local_shift",
+      "ZF.Factor.mutualLocal",
+      "ZF.Factor.actions",
+      "ZF.Compare.allGames",
+      "ZF.Compare.comparisons",
+      "ZF.Bridge.zc_basis_algebra",
+      "ZF.Code.Norm.basisToAlgebra",
+      "ZF.Code.Lift.levels",
+      "ZF.Code.Norm.algebra",
+      "ZF.Code.Norm.zc_algebra_realization",
+      "ZF.Code.Norm.normalize",
+      "ZF.Code.Norm.ev_all",
+      "ZF.Code.zc_realization",
+      "ZF.Code.canonicalCodes",
+      "ZF.Code.allTruth",
+      "ZF.Code.Finite.Numbered.zc_numbered_iff",
+      "ZF.Code.Finite.Numbered.internal_iff",
+      "ZF.Code.Finite.Numbered.each_coding",
+      "ZF.Code.Finite.Numbered.enumerate",
+      "ZF.Code.Finite.Numbered.insert_list",
+      "ZF.Code.Finite.Ranked.table_iff",
+      "ZF.Code.Finite.Ranked.sound_any",
+      "ZF.Code.Finite.Ranked.proof_closed",
+      "ZF.Code.Finite.Ranked.prepare",
+      "ZF.Code.Finite.Ranked.append",
+      "EncodingAudit.all_iff",
+      "ZCNF.zc_all_codings",
+      "ZF.Bridge.zc_basis_all",
+      "ZF.Bridge.omitEverywhere",
+      "ZF.Bridge.modelsEverywhere",
+      "ZF.Code.Lift.recode",
+      "ZF.Code.interpreted_consistency",
+      "ZF.Code.Finite.trace_iff",
+      "ZF.Code.Finite.con_iff",
+      "ZF.Code.refutation_transfer",
+      "ZF.Code.refutation_falsifies",
+      "ZF.Code.ConNF.external",
+      "ZF.Code.Closed.proof",
+      "Direct.DB.NamedAudit.refutation",
+      "Direct.DB.NamedAudit.translate",
+      "Direct.DB.NamedAudit.Wff.substDB",
+      "Direct.DB.NamedAudit.Wff.integer_iff",
+      "Direct.DB.NamedAudit.Wff.compDB",
+      "Direct.DB.NamedAudit.Wff.strat"
+    ],
+    "proofLabels": {
+      "ZCNF.zc_con_nf": "ZC proves Con(NF)",
+      "ZCNF.zc_internal_model": "An internal NF model",
+      "ZF.Code.zc_soundness": "Internal soundness",
+      "ZF.Code.free_consistency": "Exclude falsity",
+      "ZCNF.zc_internal_basis": "An extensional basis",
+      "ZF.Bridge.zc_basis_model": "From basis to model",
+      "ZCNF.zc_internal_games": "Games at every depth",
+      "ZF.Bridge.zc_games_basis": "From games to a basis",
+      "ZF.Prod.passage": "One strategy by ultraproduct",
+      "ZF.Skolem.basis": "A countable subframe",
+      "ZCNF.zc_record_comparison": "Compare record spaces",
+      "ZF.Factor.zc_record_games": "From records to games",
+      "ZF.Record.bothDirections": "Two compatible injections",
+      "ZF.Record.upper_injection": "Encode supported subsets",
+      "ZF.Record.Probe.injection": "Recover records by probes",
+      "ZF.Record.enums": "List least supports",
+      "ZF.Factor.recordGames": "Play from the comparison",
+      "ZF.Factor.recordProfiles": "Match overlapping triples",
+      "ZF.Hom.Tail.local_shift": "Shift between cuts",
+      "ZF.Factor.mutualLocal": "Equivariant Cantor–Bernstein",
+      "ZF.Factor.actions": "Build the frames",
+      "ZF.Compare.allGames": "Select a playable frame",
+      "ZF.Compare.comparisons": "A common finite bound",
+      "ZF.Bridge.zc_basis_algebra": "Recode the basis",
+      "ZF.Code.Norm.basisToAlgebra": "Build the algebra",
+      "ZF.Code.Lift.levels": "Iterate singletons",
+      "ZF.Code.Norm.algebra": "Predicates on assignments",
+      "ZF.Code.Norm.zc_algebra_realization": "Realize the NF axioms",
+      "ZF.Code.Norm.normalize": "Recover comprehension",
+      "ZF.Code.Norm.ev_all": "Represent stratified formulas",
+      "ZF.Code.zc_realization": "Complete the model",
+      "ZF.Code.canonicalCodes": "Construct the syntax table",
+      "ZF.Code.allTruth": "Construct truth tables",
+      "EncodingAudit.zc_numbered": "No numbered refutation",
+      "ZF.Code.Finite.Numbered.zc_numbered_iff": "The numbered biconditional",
+      "ZF.Code.Finite.Numbered.internal_iff": "Keep the same coding",
+      "ZF.Code.Finite.Numbered.each_coding": "Numbered proofs and closure",
+      "ZF.Code.Finite.Numbered.enumerate": "Enumerate the lines",
+      "ZF.Code.Finite.Numbered.insert_list": "Extend a list",
+      "ZF.Code.Finite.Ranked.table_iff": "Ranked proofs and closure",
+      "ZF.Code.Finite.Ranked.sound_any": "Rule out a missing line",
+      "ZF.Code.Finite.Ranked.proof_closed": "Check all 55 rules",
+      "ZF.Code.Finite.Ranked.prepare": "Combine premise proofs",
+      "ZF.Code.Finite.Ranked.append": "Add the conclusion",
+      "EncodingAudit.zc_all_numbered": "Uniform exclusion",
+      "EncodingAudit.all_iff": "Read the universal sentence",
+      "ZCNF.zc_all_codings": "All pair codings",
+      "ZF.Bridge.zc_basis_all": "One basis for all codings",
+      "ZF.Bridge.omitEverywhere": "Exclude every certificate",
+      "ZF.Bridge.modelsEverywhere": "A model in each coding",
+      "ZF.Code.Lift.recode": "Change the pairing",
+      "ZF.Code.interpreted_consistency": "Soundness in one coding",
+      "ZF.Code.Finite.trace_iff": "Exclude all traces",
+      "ZF.Code.Finite.con_iff": "A fixed domain of codes",
+      "EncodingAudit.relative": "Relative consistency",
+      "ZF.Code.refutation_transfer": "Transfer a refutation",
+      "ZF.Code.refutation_falsifies": "Test the consistency sentence",
+      "ZF.Code.ConNF.external": "Exclude external refutations",
+      "ZF.Code.Closed.proof": "Encode external deductions",
+      "Direct.DB.NamedAudit.refutation": "Translate a refutation",
+      "Direct.DB.NamedAudit.translate": "From names to indices",
+      "Direct.DB.NamedAudit.Wff.substDB": "Capture-free substitution",
+      "Direct.DB.NamedAudit.Wff.integer_iff": "Shift integer types",
+      "Direct.DB.NamedAudit.Wff.compDB": "Translate comprehension",
+      "Direct.DB.NamedAudit.Wff.strat": "Preserve stratification"
+    },
+    "notes": {
+      "ZCNF.zc_con_nf": "Apply internal soundness to the NF model to obtain one ZC proof covering all internal proof depths.",
+      "ZCNF.zc_internal_model": "ZC proves that an NF structure exists together with tables for syntax, assignments and truth.",
+      "ZF.Code.zc_soundness": "Prove in ZC that an internal NF model implies Con(NF), using the same pairing for both sentences.",
+      "ZF.Code.free_consistency": "Use Separation to collect valid judgments into a set closed under the NF rules that omits falsity in the empty context.",
+      "ZCNF.zc_internal_basis": "Obtain a nonempty set with an extensional membership relation satisfying five existence principles.",
+      "ZF.Bridge.zc_basis_model": "Combine the algebra of assignment predicates, normalization and the construction of truth tables into a ZC implication.",
+      "ZCNF.zc_internal_games": "For each natural number in the model, ZC supplies a frame and a strategy for that many rounds.",
+      "ZF.Bridge.zc_games_basis": "Pass from strategies for each finite length to one unrestricted strategy and then to the five existence principles.",
+      "ZF.Prod.passage": "Use a free ultrafilter on the internal natural numbers to combine the finite games into a single back-and-forth strategy.",
+      "ZF.Skolem.basis": "Restrict the strategy to an internally countable subframe and use the resulting matching to define membership.",
+      "ZCNF.zc_record_comparison": "Prove in ZC that a supported power and the next record space admit injections in both directions that respect the symmetries.",
+      "ZF.Factor.zc_record_games": "Derive in ZC that the two record injections suffice for games of every internally finite length.",
+      "ZF.Record.bothDirections": "Build both injections on the same graph for any four increasing indices below the internal bound.",
+      "ZF.Record.upper_injection": "Use listings of supports and tags to encode each supported subset as a distinct record.",
+      "ZF.Record.Probe.injection": "Use marker and probe tests to embed the next record space back into the supported power.",
+      "ZF.Record.enums": "For each least support, use the smallest internal natural number that can index a bijective listing of its elements.",
+      "ZF.Factor.recordGames": "Use the two injections to construct a family of frames and select one that supports the required number of rounds.",
+      "ZF.Factor.recordProfiles": "Use one table of record actions to compare overlapping triples with an action and its supported power.",
+      "ZF.Hom.Tail.local_shift": "Match the record actions at the lower and upper cuts while preserving the local tests on pairs.",
+      "ZF.Factor.mutualLocal": "Combine the two injections into a bijection that respects symmetries and preserves local comparisons.",
+      "ZF.Factor.actions": "Turn the matching actions into incidence tables that present a weak frame for each pair of overlapping triples.",
+      "ZF.Compare.allGames": "Choose overlapping triples from the comparison and use their frame to obtain the required strategy.",
+      "ZF.Compare.comparisons": "For each internal game length, find a bound that works for both the graph palette and the comparison of frames.",
+      "ZF.Bridge.zc_basis_algebra": "Choose an admissible pairing and express the basis in that coding to obtain the algebra required for normalization.",
+      "ZF.Code.Norm.basisToAlgebra": "Combine the singleton levels with a family of predicates for every full assignment space.",
+      "ZF.Code.Lift.levels": "Use internal induction to construct the singleton levels for every natural number coded in the syntax table.",
+      "ZF.Code.Norm.algebra": "Build predicates closed under implication and existential projection, and represent their unary sections by sets.",
+      "ZF.Code.Norm.zc_algebra_realization": "Prove in ZC that the algebra supplies a nonempty relation satisfying extensionality and stratified comprehension.",
+      "ZF.Code.Norm.normalize": "Take a unary section of the formula’s predicate and pull it back through the level map to obtain the required set.",
+      "ZF.Code.Norm.ev_all": "Induct on internal stratifications to represent each formula by an assignment predicate once the type range is large enough.",
+      "ZF.Code.zc_realization": "Equip the relation with syntax, assignments and satisfaction tables to obtain a coded NF model.",
+      "ZF.Code.canonicalCodes": "Collect canonical syntax codes and prove induction rules for numbers, stratifications, formulas and contexts.",
+      "ZF.Code.allTruth": "For any nonempty domain and relation, build all assignments and the satisfaction tables for formulas and contexts.",
+      "EncodingAudit.zc_numbered": "Apply the biconditional to the original ZC proof of Con(NF) to exclude internally enumerated refutations.",
+      "ZF.Code.Finite.Numbered.zc_numbered_iff": "Prove within ZC that the original consistency sentence is equivalent to the absence of a numbered NF refutation.",
+      "ZF.Code.Finite.Numbered.internal_iff": "Show that a pairing witnessing either sentence also witnesses the other in each model of ZC.",
+      "ZF.Code.Finite.Numbered.each_coding": "For a fixed admissible pairing, equate consistency with the absence of a refutation whose lines the model can list.",
+      "ZF.Code.Finite.Numbered.enumerate": "Give every internally finite set of lines an enumeration indexed by an initial segment of the model’s natural numbers.",
+      "ZF.Code.Finite.Numbered.insert_list": "Append a new line at the next index while preserving the enumeration of all earlier entries.",
+      "ZF.Code.Finite.Ranked.table_iff": "A table closed under the rules can omit falsity exactly when no ranked proof yields it from the empty context.",
+      "ZF.Code.Finite.Ranked.sound_any": "Use Foundation to show that a missing line of minimal level would have all its premises in the closed table.",
+      "ZF.Code.Finite.Ranked.proof_closed": "Show that facts with ranked proofs form a table closed under each of the 55 clauses of the calculus.",
+      "ZF.Code.Finite.Ranked.prepare": "Merge the proofs of a finite list of premises so that all their levels lie below a common bound.",
+      "ZF.Code.Finite.Ranked.append": "Place the conclusion at a fresh level above its premises and raise the bound by one.",
+      "EncodingAudit.zc_all_numbered": "Prove in ZC that every admissible pair coding rules out numbered NF refutations.",
+      "EncodingAudit.all_iff": "Interpret the closed sentence as the absence of numbered refutations in every structure induced by an admissible pairing.",
+      "ZCNF.zc_all_codings": "Use the internal basis to prove one ZC sentence excluding refutation certificates for every admissible coding.",
+      "ZF.Bridge.zc_basis_all": "Prove in ZC that the existence of a basis suffices to exclude certificates uniformly across pair codings.",
+      "ZF.Bridge.omitEverywhere": "Apply internal soundness in the chosen coding and use the certificate criterion to rule out each proposed refutation.",
+      "ZF.Bridge.modelsEverywhere": "Recode the basis and apply normalization to obtain an internal NF model for any admissible pairing.",
+      "ZF.Code.Lift.recode": "Rebuild the membership table with the new pair operation while preserving the carrier and the basis laws.",
+      "ZF.Code.interpreted_consistency": "Use Separation to obtain a closed set of judgments that omits falsity in the empty context.",
+      "ZF.Code.Finite.trace_iff": "Equate consistency with the absence of a refutation trace in any domain of codes.",
+      "ZF.Code.Finite.con_iff": "Use the least closed table to show that consistency is equivalent to the absence of a certificate for the refuting judgment.",
+      "EncodingAudit.relative": "Assuming ZC has no proof of falsity, rule out a deduction of falsity from the empty context in named-variable NF.",
+      "ZF.Code.refutation_transfer": "Combine an indexed NF refutation with the ZC proof of Con(NF) to derive falsity in ZC.",
+      "ZF.Code.refutation_falsifies": "Show that an external NF refutation would make the consistency sentence false in every model of pure ZC.",
+      "ZF.Code.ConNF.external": "A closed table omitting falsity in the empty context rules out any ordinary indexed NF refutation.",
+      "ZF.Code.Closed.proof": "Induct on a de Bruijn deduction to show that every closed table contains the code of its concluding sequent.",
+      "Direct.DB.NamedAudit.refutation": "Turn a named deduction of falsity with no premises into an indexed deduction with the same conclusion and context.",
+      "Direct.DB.NamedAudit.translate": "Translate each rule of named natural deduction into the de Bruijn calculus for any assignment of free names to indices.",
+      "Direct.DB.NamedAudit.Wff.substDB": "Show that translating after substitution agrees with first updating the map from names to indices.",
+      "Direct.DB.NamedAudit.Wff.integer_iff": "Show that a formula admits an integer stratification exactly when it admits one using natural numbers.",
+      "Direct.DB.NamedAudit.Wff.compDB": "Translate comprehension when the set variable is fresh and distinct from the variable for its elements.",
+      "Direct.DB.NamedAudit.Wff.strat": "Relate a typing of the indexed formula to the typing it induces on the original variable names."
+    },
+    "routes": {
+      "zc": {
+        "title": "ZC · consistency",
+        "conclusionLabel": "ZC ⊢ Con(NF)",
+        "statement": "Zermelo set theory with Choice proves the consistency of NF",
+        "root": "ZCNF.zc_con_nf",
+        "reachable": 3835,
+        "reachableTheorems": 2067,
+        "reachableProject": 2070,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "foundations": [
+          [
+            "Classical.byContradiction",
+            "Classical.propDecidable"
+          ],
+          [
+            "Classical.propDecidable",
+            "Classical.choice"
+          ],
+          [
+            "ZCNF.zc_con_nf",
+            "ZF.Code.zc_finish"
+          ],
+          [
+            "ZF.Code.Compile.existsCoding_iff",
+            "funext"
+          ],
+          [
+            "ZF.Code.Compile.existsCoding_iff",
+            "propext"
+          ],
+          [
+            "ZF.Code.zc_finish",
+            "ZF.Code.zc_soundness"
+          ],
+          [
+            "ZF.Code.zc_finish",
+            "ZF.complete"
+          ],
+          [
+            "ZF.Code.zc_soundness",
+            "ZF.Code.Compile.existsCoding_iff"
+          ],
+          [
+            "ZF.complete",
+            "Classical.byContradiction"
+          ],
+          [
+            "funext",
+            "Quot.sound"
+          ]
+        ],
+        "milestones": [
+          "ZCNF.zc_internal_model",
+          "ZF.Code.zc_soundness",
+          "ZF.Code.free_consistency",
+          "ZCNF.zc_internal_basis",
+          "ZF.Bridge.zc_basis_model",
+          "ZCNF.zc_internal_games",
+          "ZF.Bridge.zc_games_basis",
+          "ZF.Prod.passage",
+          "ZF.Skolem.basis",
+          "ZCNF.zc_record_comparison",
+          "ZF.Factor.zc_record_games"
+        ],
+        "overview": [
+          [
+            "ZCNF.zc_con_nf",
+            "ZCNF.zc_internal_model"
+          ],
+          [
+            "ZCNF.zc_con_nf",
+            "ZF.Code.zc_soundness"
+          ],
+          [
+            "ZCNF.zc_internal_model",
+            "ZCNF.zc_internal_basis"
+          ],
+          [
+            "ZCNF.zc_internal_model",
+            "ZF.Bridge.zc_basis_model"
+          ],
+          [
+            "ZF.Code.zc_soundness",
+            "ZF.Code.free_consistency"
+          ],
+          [
+            "ZCNF.zc_internal_basis",
+            "ZCNF.zc_internal_games"
+          ],
+          [
+            "ZCNF.zc_internal_basis",
+            "ZF.Bridge.zc_games_basis"
+          ],
+          [
+            "ZCNF.zc_internal_games",
+            "ZCNF.zc_record_comparison"
+          ],
+          [
+            "ZCNF.zc_internal_games",
+            "ZF.Factor.zc_record_games"
+          ],
+          [
+            "ZF.Bridge.zc_games_basis",
+            "ZF.Prod.passage"
+          ],
+          [
+            "ZF.Bridge.zc_games_basis",
+            "ZF.Skolem.basis"
+          ]
+        ],
+        "lengths": {
+          "ZCNF.zc_con_nf": {
+            "ZCNF.zc_internal_model": 1,
+            "ZF.Code.zc_soundness": 2
+          },
+          "ZCNF.zc_internal_model": {
+            "ZCNF.zc_internal_basis": 1,
+            "ZF.Bridge.zc_basis_model": 1
+          },
+          "ZF.Code.zc_soundness": {
+            "ZF.Code.free_consistency": 2
+          },
+          "ZCNF.zc_internal_basis": {
+            "ZCNF.zc_internal_games": 1,
+            "ZF.Bridge.zc_games_basis": 1
+          },
+          "ZCNF.zc_internal_games": {
+            "ZCNF.zc_record_comparison": 1,
+            "ZF.Factor.zc_record_games": 1
+          },
+          "ZF.Bridge.zc_games_basis": {
+            "ZF.Prod.passage": 3,
+            "ZF.Skolem.basis": 2
+          }
+        }
+      },
+      "games": {
+        "title": "ZC · finite games",
+        "conclusionLabel": "Games at every internal depth",
+        "statement": "Comparing record spaces gives strategies for every internally finite game length",
+        "root": "ZCNF.zc_internal_games",
+        "reachable": 2956,
+        "reachableTheorems": 1511,
+        "reachableProject": 1214,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "foundations": [
+          [
+            "Classical.byContradiction",
+            "Classical.propDecidable"
+          ],
+          [
+            "Classical.propDecidable",
+            "Classical.choice"
+          ],
+          [
+            "Quotient.sound",
+            "Quot.sound"
+          ],
+          [
+            "ZCNF.zc_internal_games",
+            "ZF.Bridge.applyProof"
+          ],
+          [
+            "ZF.Bridge.applyProof",
+            "ZF.complete"
+          ],
+          [
+            "ZF.Henkin.Reading.truth",
+            "Quotient.sound"
+          ],
+          [
+            "ZF.Henkin.Reading.truth",
+            "propext"
+          ],
+          [
+            "ZF.complete",
+            "Classical.byContradiction"
+          ],
+          [
+            "ZF.complete",
+            "ZF.Henkin.Reading.truth"
+          ]
+        ],
+        "milestones": [
+          "ZCNF.zc_record_comparison",
+          "ZF.Record.bothDirections",
+          "ZF.Record.upper_injection",
+          "ZF.Record.Probe.injection",
+          "ZF.Record.enums",
+          "ZF.Factor.recordGames",
+          "ZF.Factor.recordProfiles",
+          "ZF.Hom.Tail.local_shift",
+          "ZF.Factor.mutualLocal",
+          "ZF.Factor.actions",
+          "ZF.Compare.allGames",
+          "ZF.Compare.comparisons"
+        ],
+        "overview": [
+          [
+            "ZCNF.zc_internal_games",
+            "ZCNF.zc_record_comparison"
+          ],
+          [
+            "ZCNF.zc_internal_games",
+            "ZF.Factor.recordGames"
+          ],
+          [
+            "ZCNF.zc_record_comparison",
+            "ZF.Record.bothDirections"
+          ],
+          [
+            "ZF.Record.bothDirections",
+            "ZF.Record.upper_injection"
+          ],
+          [
+            "ZF.Record.bothDirections",
+            "ZF.Record.Probe.injection"
+          ],
+          [
+            "ZF.Record.bothDirections",
+            "ZF.Record.enums"
+          ],
+          [
+            "ZF.Factor.recordGames",
+            "ZF.Factor.recordProfiles"
+          ],
+          [
+            "ZF.Factor.recordGames",
+            "ZF.Factor.actions"
+          ],
+          [
+            "ZF.Factor.recordGames",
+            "ZF.Compare.allGames"
+          ],
+          [
+            "ZF.Factor.recordProfiles",
+            "ZF.Hom.Tail.local_shift"
+          ],
+          [
+            "ZF.Factor.recordProfiles",
+            "ZF.Factor.mutualLocal"
+          ],
+          [
+            "ZF.Compare.allGames",
+            "ZF.Compare.comparisons"
+          ]
+        ],
+        "lengths": {
+          "ZCNF.zc_internal_games": {
+            "ZCNF.zc_record_comparison": 1,
+            "ZF.Factor.recordGames": 2
+          },
+          "ZCNF.zc_record_comparison": {
+            "ZF.Record.bothDirections": 1
+          },
+          "ZF.Record.bothDirections": {
+            "ZF.Record.upper_injection": 1,
+            "ZF.Record.Probe.injection": 1,
+            "ZF.Record.enums": 1
+          },
+          "ZF.Factor.recordGames": {
+            "ZF.Factor.recordProfiles": 1,
+            "ZF.Factor.actions": 1,
+            "ZF.Compare.allGames": 1
+          },
+          "ZF.Factor.recordProfiles": {
+            "ZF.Hom.Tail.local_shift": 1,
+            "ZF.Factor.mutualLocal": 1
+          },
+          "ZF.Compare.allGames": {
+            "ZF.Compare.comparisons": 1
+          }
+        }
+      },
+      "model": {
+        "title": "ZC · internal model",
+        "conclusionLabel": "An internal NF model",
+        "statement": "From five closure principles to stratified comprehension and an internal NF model",
+        "root": "ZCNF.zc_internal_model",
+        "reachable": 3784,
+        "reachableTheorems": 2032,
+        "reachableProject": 2019,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "foundations": [
+          [
+            "Classical.byContradiction",
+            "Classical.propDecidable"
+          ],
+          [
+            "Classical.propDecidable",
+            "Classical.choice"
+          ],
+          [
+            "Quotient.sound",
+            "Quot.sound"
+          ],
+          [
+            "ZCNF.zc_internal_model",
+            "ZF.Bridge.applyProof"
+          ],
+          [
+            "ZF.Bridge.applyProof",
+            "ZF.complete"
+          ],
+          [
+            "ZF.Henkin.Reading.truth",
+            "Quotient.sound"
+          ],
+          [
+            "ZF.Henkin.Reading.truth",
+            "propext"
+          ],
+          [
+            "ZF.complete",
+            "Classical.byContradiction"
+          ],
+          [
+            "ZF.complete",
+            "ZF.Henkin.Reading.truth"
+          ]
+        ],
+        "milestones": [
+          "ZCNF.zc_internal_basis",
+          "ZF.Bridge.zc_basis_model",
+          "ZF.Bridge.zc_basis_algebra",
+          "ZF.Code.Norm.basisToAlgebra",
+          "ZF.Code.Lift.levels",
+          "ZF.Code.Norm.algebra",
+          "ZF.Code.Norm.zc_algebra_realization",
+          "ZF.Code.Norm.normalize",
+          "ZF.Code.Norm.ev_all",
+          "ZF.Code.zc_realization",
+          "ZF.Code.canonicalCodes",
+          "ZF.Code.allTruth"
+        ],
+        "overview": [
+          [
+            "ZCNF.zc_internal_model",
+            "ZCNF.zc_internal_basis"
+          ],
+          [
+            "ZCNF.zc_internal_model",
+            "ZF.Bridge.zc_basis_model"
+          ],
+          [
+            "ZF.Bridge.zc_basis_model",
+            "ZF.Bridge.zc_basis_algebra"
+          ],
+          [
+            "ZF.Bridge.zc_basis_model",
+            "ZF.Code.Norm.zc_algebra_realization"
+          ],
+          [
+            "ZF.Bridge.zc_basis_model",
+            "ZF.Code.zc_realization"
+          ],
+          [
+            "ZF.Bridge.zc_basis_algebra",
+            "ZF.Code.Norm.basisToAlgebra"
+          ],
+          [
+            "ZF.Code.Norm.basisToAlgebra",
+            "ZF.Code.Lift.levels"
+          ],
+          [
+            "ZF.Code.Norm.basisToAlgebra",
+            "ZF.Code.Norm.algebra"
+          ],
+          [
+            "ZF.Code.Norm.zc_algebra_realization",
+            "ZF.Code.Norm.normalize"
+          ],
+          [
+            "ZF.Code.Norm.normalize",
+            "ZF.Code.Norm.ev_all"
+          ],
+          [
+            "ZF.Code.zc_realization",
+            "ZF.Code.canonicalCodes"
+          ],
+          [
+            "ZF.Code.zc_realization",
+            "ZF.Code.allTruth"
+          ]
+        ],
+        "lengths": {
+          "ZCNF.zc_internal_model": {
+            "ZCNF.zc_internal_basis": 1,
+            "ZF.Bridge.zc_basis_model": 1
+          },
+          "ZF.Bridge.zc_basis_model": {
+            "ZF.Bridge.zc_basis_algebra": 1,
+            "ZF.Code.Norm.zc_algebra_realization": 1,
+            "ZF.Code.zc_realization": 1
+          },
+          "ZF.Bridge.zc_basis_algebra": {
+            "ZF.Code.Norm.basisToAlgebra": 1
+          },
+          "ZF.Code.Norm.basisToAlgebra": {
+            "ZF.Code.Lift.levels": 1,
+            "ZF.Code.Norm.algebra": 1
+          },
+          "ZF.Code.Norm.zc_algebra_realization": {
+            "ZF.Code.Norm.normalize": 2
+          },
+          "ZF.Code.Norm.normalize": {
+            "ZF.Code.Norm.ev_all": 1
+          },
+          "ZF.Code.zc_realization": {
+            "ZF.Code.canonicalCodes": 2,
+            "ZF.Code.allTruth": 2
+          }
+        }
+      },
+      "encoding": {
+        "title": "Audit · numbered proofs",
+        "conclusionLabel": "No numbered refutation",
+        "statement": "ZC proves that no internally numbered proof refutes NF",
+        "root": "EncodingAudit.zc_numbered",
+        "reachable": 3974,
+        "reachableTheorems": 2171,
+        "reachableProject": 2196,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "foundations": [
+          [
+            "Classical.byContradiction",
+            "Classical.propDecidable"
+          ],
+          [
+            "Classical.propDecidable",
+            "Classical.choice"
+          ],
+          [
+            "EncodingAudit.zc_numbered",
+            "ZF.SetAx.evBic"
+          ],
+          [
+            "EncodingAudit.zc_numbered",
+            "ZF.complete"
+          ],
+          [
+            "Quotient.sound",
+            "Quot.sound"
+          ],
+          [
+            "ZF.Henkin.Reading.truth",
+            "Quotient.sound"
+          ],
+          [
+            "ZF.SetAx.evBic",
+            "propext"
+          ],
+          [
+            "ZF.complete",
+            "Classical.byContradiction"
+          ],
+          [
+            "ZF.complete",
+            "ZF.Henkin.Reading.truth"
+          ]
+        ],
+        "milestones": [
+          "ZCNF.zc_con_nf",
+          "ZF.Code.Finite.Numbered.zc_numbered_iff",
+          "ZF.Code.Finite.Numbered.internal_iff",
+          "ZF.Code.Finite.Numbered.each_coding",
+          "ZF.Code.Finite.Numbered.enumerate",
+          "ZF.Code.Finite.Numbered.insert_list",
+          "ZF.Code.Finite.Ranked.table_iff",
+          "ZF.Code.Finite.Ranked.sound_any",
+          "ZF.Code.Finite.Ranked.proof_closed",
+          "ZF.Code.Finite.Ranked.prepare",
+          "ZF.Code.Finite.Ranked.append"
+        ],
+        "overview": [
+          [
+            "EncodingAudit.zc_numbered",
+            "ZCNF.zc_con_nf"
+          ],
+          [
+            "EncodingAudit.zc_numbered",
+            "ZF.Code.Finite.Numbered.zc_numbered_iff"
+          ],
+          [
+            "ZF.Code.Finite.Numbered.zc_numbered_iff",
+            "ZF.Code.Finite.Numbered.internal_iff"
+          ],
+          [
+            "ZF.Code.Finite.Numbered.internal_iff",
+            "ZF.Code.Finite.Numbered.each_coding"
+          ],
+          [
+            "ZF.Code.Finite.Numbered.each_coding",
+            "ZF.Code.Finite.Numbered.enumerate"
+          ],
+          [
+            "ZF.Code.Finite.Numbered.each_coding",
+            "ZF.Code.Finite.Ranked.table_iff"
+          ],
+          [
+            "ZF.Code.Finite.Numbered.enumerate",
+            "ZF.Code.Finite.Numbered.insert_list"
+          ],
+          [
+            "ZF.Code.Finite.Ranked.table_iff",
+            "ZF.Code.Finite.Ranked.sound_any"
+          ],
+          [
+            "ZF.Code.Finite.Ranked.table_iff",
+            "ZF.Code.Finite.Ranked.proof_closed"
+          ],
+          [
+            "ZF.Code.Finite.Ranked.proof_closed",
+            "ZF.Code.Finite.Ranked.prepare"
+          ],
+          [
+            "ZF.Code.Finite.Ranked.proof_closed",
+            "ZF.Code.Finite.Ranked.append"
+          ]
+        ],
+        "lengths": {
+          "EncodingAudit.zc_numbered": {
+            "ZCNF.zc_con_nf": 1,
+            "ZF.Code.Finite.Numbered.zc_numbered_iff": 1
+          },
+          "ZF.Code.Finite.Numbered.zc_numbered_iff": {
+            "ZF.Code.Finite.Numbered.internal_iff": 1
+          },
+          "ZF.Code.Finite.Numbered.internal_iff": {
+            "ZF.Code.Finite.Numbered.each_coding": 1
+          },
+          "ZF.Code.Finite.Numbered.each_coding": {
+            "ZF.Code.Finite.Numbered.enumerate": 1,
+            "ZF.Code.Finite.Ranked.table_iff": 2
+          },
+          "ZF.Code.Finite.Numbered.enumerate": {
+            "ZF.Code.Finite.Numbered.insert_list": 1
+          },
+          "ZF.Code.Finite.Ranked.table_iff": {
+            "ZF.Code.Finite.Ranked.sound_any": 2,
+            "ZF.Code.Finite.Ranked.proof_closed": 1
+          },
+          "ZF.Code.Finite.Ranked.proof_closed": {
+            "ZF.Code.Finite.Ranked.prepare": 2,
+            "ZF.Code.Finite.Ranked.append": 2
+          }
+        }
+      },
+      "codings": {
+        "title": "Audit · all codings",
+        "conclusionLabel": "All admissible codings",
+        "statement": "ZC rules out numbered NF refutations for every admissible pair coding",
+        "root": "EncodingAudit.zc_all_numbered",
+        "reachable": 3987,
+        "reachableTheorems": 2180,
+        "reachableProject": 2209,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "foundations": [
+          [
+            "Classical.byContradiction",
+            "Classical.propDecidable"
+          ],
+          [
+            "Classical.propDecidable",
+            "Classical.choice"
+          ],
+          [
+            "EncodingAudit.all_iff",
+            "Classical.byContradiction"
+          ],
+          [
+            "EncodingAudit.all_iff",
+            "ZF.Code.Compile.existsCoding_iff"
+          ],
+          [
+            "EncodingAudit.all_iff",
+            "propext"
+          ],
+          [
+            "EncodingAudit.zc_all_numbered",
+            "EncodingAudit.all_iff"
+          ],
+          [
+            "ZF.Code.Compile.existsCoding_iff",
+            "funext"
+          ],
+          [
+            "funext",
+            "Quot.sound"
+          ]
+        ],
+        "milestones": [
+          "EncodingAudit.all_iff",
+          "ZCNF.zc_all_codings",
+          "ZCNF.zc_internal_basis",
+          "ZF.Bridge.zc_basis_all",
+          "ZF.Bridge.omitEverywhere",
+          "ZF.Bridge.modelsEverywhere",
+          "ZF.Code.Lift.recode",
+          "ZF.Code.interpreted_consistency",
+          "ZF.Code.Finite.trace_iff",
+          "ZF.Code.Finite.con_iff",
+          "ZF.Code.Finite.Numbered.each_coding"
+        ],
+        "overview": [
+          [
+            "EncodingAudit.zc_all_numbered",
+            "EncodingAudit.all_iff"
+          ],
+          [
+            "EncodingAudit.zc_all_numbered",
+            "ZCNF.zc_all_codings"
+          ],
+          [
+            "EncodingAudit.zc_all_numbered",
+            "ZF.Code.Finite.trace_iff"
+          ],
+          [
+            "EncodingAudit.zc_all_numbered",
+            "ZF.Code.Finite.Numbered.each_coding"
+          ],
+          [
+            "ZCNF.zc_all_codings",
+            "ZCNF.zc_internal_basis"
+          ],
+          [
+            "ZCNF.zc_all_codings",
+            "ZF.Bridge.zc_basis_all"
+          ],
+          [
+            "ZF.Bridge.zc_basis_all",
+            "ZF.Bridge.omitEverywhere"
+          ],
+          [
+            "ZF.Bridge.omitEverywhere",
+            "ZF.Bridge.modelsEverywhere"
+          ],
+          [
+            "ZF.Bridge.omitEverywhere",
+            "ZF.Code.interpreted_consistency"
+          ],
+          [
+            "ZF.Bridge.omitEverywhere",
+            "ZF.Code.Finite.con_iff"
+          ],
+          [
+            "ZF.Bridge.modelsEverywhere",
+            "ZF.Code.Lift.recode"
+          ],
+          [
+            "ZF.Code.Finite.trace_iff",
+            "ZF.Code.Finite.con_iff"
+          ]
+        ],
+        "lengths": {
+          "EncodingAudit.zc_all_numbered": {
+            "EncodingAudit.all_iff": 1,
+            "ZCNF.zc_all_codings": 1,
+            "ZF.Code.Finite.trace_iff": 1,
+            "ZF.Code.Finite.Numbered.each_coding": 1
+          },
+          "ZCNF.zc_all_codings": {
+            "ZCNF.zc_internal_basis": 1,
+            "ZF.Bridge.zc_basis_all": 1
+          },
+          "ZF.Bridge.zc_basis_all": {
+            "ZF.Bridge.omitEverywhere": 1
+          },
+          "ZF.Bridge.omitEverywhere": {
+            "ZF.Bridge.modelsEverywhere": 1,
+            "ZF.Code.interpreted_consistency": 1,
+            "ZF.Code.Finite.con_iff": 1
+          },
+          "ZF.Bridge.modelsEverywhere": {
+            "ZF.Code.Lift.recode": 1
+          },
+          "ZF.Code.Finite.trace_iff": {
+            "ZF.Code.Finite.con_iff": 1
+          }
+        }
+      },
+      "named": {
+        "title": "Audit · named variables",
+        "conclusionLabel": "Con(ZC) → Con(NF)",
+        "statement": "Consistency of ZC implies consistency of NF with named variables",
+        "root": "EncodingAudit.relative",
+        "reachable": 4009,
+        "reachableTheorems": 2131,
+        "reachableProject": 2219,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "foundations": [
+          [
+            "Classical.byContradiction",
+            "Classical.propDecidable"
+          ],
+          [
+            "Classical.propDecidable",
+            "Classical.choice"
+          ],
+          [
+            "Direct.DB.NamedAudit.Wff.instDB",
+            "funext"
+          ],
+          [
+            "Direct.DB.NamedAudit.Wff.strat",
+            "propext"
+          ],
+          [
+            "Direct.DB.NamedAudit.refutation",
+            "Direct.DB.NamedAudit.translate"
+          ],
+          [
+            "Direct.DB.NamedAudit.translate",
+            "Direct.DB.NamedAudit.Wff.instDB"
+          ],
+          [
+            "Direct.DB.NamedAudit.translate",
+            "Direct.DB.NamedAudit.Wff.strat"
+          ],
+          [
+            "EncodingAudit.relative",
+            "Direct.DB.NamedAudit.refutation"
+          ],
+          [
+            "EncodingAudit.relative",
+            "ZF.Code.refutation_transfer"
+          ],
+          [
+            "ZF.Code.refutation_transfer",
+            "ZF.complete"
+          ],
+          [
+            "ZF.complete",
+            "Classical.byContradiction"
+          ],
+          [
+            "funext",
+            "Quot.sound"
+          ]
+        ],
+        "milestones": [
+          "ZCNF.zc_con_nf",
+          "ZF.Code.refutation_transfer",
+          "ZF.Code.refutation_falsifies",
+          "ZF.Code.ConNF.external",
+          "ZF.Code.Closed.proof",
+          "Direct.DB.NamedAudit.refutation",
+          "Direct.DB.NamedAudit.translate",
+          "Direct.DB.NamedAudit.Wff.substDB",
+          "Direct.DB.NamedAudit.Wff.integer_iff",
+          "Direct.DB.NamedAudit.Wff.compDB",
+          "Direct.DB.NamedAudit.Wff.strat"
+        ],
+        "overview": [
+          [
+            "EncodingAudit.relative",
+            "ZCNF.zc_con_nf"
+          ],
+          [
+            "EncodingAudit.relative",
+            "ZF.Code.refutation_transfer"
+          ],
+          [
+            "EncodingAudit.relative",
+            "Direct.DB.NamedAudit.refutation"
+          ],
+          [
+            "ZF.Code.refutation_transfer",
+            "ZF.Code.refutation_falsifies"
+          ],
+          [
+            "ZF.Code.refutation_falsifies",
+            "ZF.Code.ConNF.external"
+          ],
+          [
+            "ZF.Code.ConNF.external",
+            "ZF.Code.Closed.proof"
+          ],
+          [
+            "Direct.DB.NamedAudit.refutation",
+            "Direct.DB.NamedAudit.translate"
+          ],
+          [
+            "Direct.DB.NamedAudit.translate",
+            "Direct.DB.NamedAudit.Wff.substDB"
+          ],
+          [
+            "Direct.DB.NamedAudit.translate",
+            "Direct.DB.NamedAudit.Wff.integer_iff"
+          ],
+          [
+            "Direct.DB.NamedAudit.translate",
+            "Direct.DB.NamedAudit.Wff.compDB"
+          ],
+          [
+            "Direct.DB.NamedAudit.translate",
+            "Direct.DB.NamedAudit.Wff.strat"
+          ]
+        ],
+        "lengths": {
+          "EncodingAudit.relative": {
+            "ZCNF.zc_con_nf": 1,
+            "ZF.Code.refutation_transfer": 1,
+            "Direct.DB.NamedAudit.refutation": 1
+          },
+          "ZF.Code.refutation_transfer": {
+            "ZF.Code.refutation_falsifies": 1
+          },
+          "ZF.Code.refutation_falsifies": {
+            "ZF.Code.ConNF.external": 1
+          },
+          "ZF.Code.ConNF.external": {
+            "ZF.Code.Closed.proof": 1
+          },
+          "Direct.DB.NamedAudit.refutation": {
+            "Direct.DB.NamedAudit.translate": 1
+          },
+          "Direct.DB.NamedAudit.translate": {
+            "Direct.DB.NamedAudit.Wff.substDB": 1,
+            "Direct.DB.NamedAudit.Wff.integer_iff": 1,
+            "Direct.DB.NamedAudit.Wff.compDB": 1,
+            "Direct.DB.NamedAudit.Wff.strat": 1
+          }
+        }
+      }
+    },
+    "sha256": "b27e788324fc1316b974ec874c296cc74360c05c8aba101f85b024d8b07e5c28"
+  }
+}

@@ -1,0 +1,30 @@
+digraph proof {
+graph [bgcolor="#f7faf9", margin=0, pad=.32, ranksep=.32, nodesep=.24, labelloc=t, fontname="DejaVu Sans", fontsize=16, fontcolor="#163c39", label="Comparing record spaces gives strategies for every internally finite game length\n "]
+node [shape=box, style="rounded,filled", penwidth=1.15, color="#9abaaf", fillcolor="#ffffff", fontname="DejaVu Sans", fontsize=12, fontcolor="#144d42", margin=".17,.11"]
+edge [arrowsize=.64, color="#5f8584", fontcolor="#496d6e", fontsize=9, fontname="DejaVu Sans"]
+n0 [label="Games at every depth" tooltip="ZCNF.zc_internal_games" fillcolor="#123f39" color="#123f39" fontcolor="#ffffff" fontsize=14 URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/Conclusion.lean#L19" target="_blank"]
+n1 [label="Compare record spaces" tooltip="ZCNF.zc_record_comparison" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/Conclusion.lean#L16" target="_blank"]
+n2 [label="Play from the comparison" tooltip="ZF.Factor.recordGames" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/HomProfiles.lean#L57" target="_blank"]
+n3 [label="Two compatible injections" tooltip="ZF.Record.bothDirections" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/ProbeCombine.lean#L18" target="_blank"]
+n4 [label="Encode supported subsets" tooltip="ZF.Record.upper_injection" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/RecordCode.lean#L105" target="_blank"]
+n5 [label="Recover records by probes" tooltip="ZF.Record.Probe.injection" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/ProbeLower.lean#L99" target="_blank"]
+n6 [label="List least supports" tooltip="ZF.Record.enums" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/RecordEnum.lean#L139" target="_blank"]
+n7 [label="Match overlapping triples" tooltip="ZF.Factor.recordProfiles" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/HomProfiles.lean#L20" target="_blank"]
+n8 [label="Build the frames" tooltip="ZF.Factor.actions" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/MatchActions.lean#L36" target="_blank"]
+n9 [label="Select a playable frame" tooltip="ZF.Compare.allGames" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/MatchHorizon.lean#L45" target="_blank"]
+n10 [label="Shift between cuts" tooltip="ZF.Hom.Tail.local_shift" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/LiftLocal.lean#L140" target="_blank"]
+n11 [label="Equivariant Cantor–Bernstein" tooltip="ZF.Factor.mutualLocal" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/HomEquiv.lean#L54" target="_blank"]
+n12 [label="A common finite bound" tooltip="ZF.Compare.comparisons" URL="https://github.com/zaljohar/ZF_F/blob/71ae61e452b9f88fe1953587085421f0882db81d/ZC-Sandbox/ZF/MatchHorizon.lean#L35" target="_blank"]
+n0 -> n1
+n0 -> n2 [label=" 2 steps" style=dashed]
+n1 -> n3
+n3 -> n4
+n3 -> n5
+n3 -> n6
+n2 -> n7
+n2 -> n8
+n2 -> n9
+n7 -> n10
+n7 -> n11
+n9 -> n12
+}

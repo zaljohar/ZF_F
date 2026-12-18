@@ -1,0 +1,26 @@
+digraph proof {
+graph [bgcolor="#f7faf9", margin=0, pad=.32, ranksep=.32, nodesep=.24, labelloc=t, fontname="DejaVu Sans", fontsize=16, fontcolor="#163c39", label="Lean foundations · ZF_F · consistency\n "]
+node [shape=box, style="rounded,filled", penwidth=1.15, color="#9abaaf", fillcolor="#ffffff", fontname="DejaVu Sans", fontsize=12, fontcolor="#144d42", margin=".17,.11"]
+edge [arrowsize=.64, color="#5f8584", fontcolor="#496d6e", fontsize=9, fontname="DejaVu Sans"]
+n0 [label="Con(ZF_F)" tooltip="ZFF.con_ZF_F" fillcolor="#123f39" color="#123f39" fontcolor="#ffffff" fontsize=14 URL="https://github.com/zaljohar/ZF_F/blob/cc7a3d4ec5fd688cb4ca1902a67ca55a9124c5aa/ZFF.lean#L12" target="_blank"]
+n1 [label="Soundness of deduction" tooltip="ZFF.FOL.Derives.sound" URL="https://github.com/zaljohar/ZF_F/blob/cc7a3d4ec5fd688cb4ca1902a67ca55a9124c5aa/ZFF/Calculus.lean#L72" target="_blank"]
+n2 [label="ZFF.FOL.Formula.inst_true" tooltip="ZFF.FOL.Formula.inst_true" URL="https://github.com/zaljohar/ZF_F/blob/cc7a3d4ec5fd688cb4ca1902a67ca55a9124c5aa/ZFF/Language.lean#L117" target="_blank"]
+n3 [label="funext" tooltip="funext" URL="https://github.com/leanprover/lean4/blob/v4.36.0/src/Init/Prelude.lean#L578" target="_blank"]
+n4 [label="propext" tooltip="propext" fillcolor="#efeafb" color="#ab9acb" fontcolor="#533585" URL="https://github.com/leanprover/lean4/blob/v4.36.0/src/Init/Core.lean#L1605" target="_blank"]
+n5 [label="Consistency from a model" tooltip="ZFF.con_of_model" URL="https://github.com/zaljohar/ZF_F/blob/cc7a3d4ec5fd688cb4ca1902a67ca55a9124c5aa/ZFF/Calculus.lean#L115" target="_blank"]
+n6 [label="A model of ZF_F" tooltip="ZFF.model_ZF_F" URL="https://github.com/zaljohar/ZF_F/blob/cc7a3d4ec5fd688cb4ca1902a67ca55a9124c5aa/ZFF.lean#L9" target="_blank"]
+n7 [label="ZFF.model_of_transfer" tooltip="ZFF.model_of_transfer" URL="https://github.com/zaljohar/ZF_F/blob/cc7a3d4ec5fd688cb4ca1902a67ca55a9124c5aa/ZFF/Reduction.lean#L46" target="_blank"]
+n8 [label="From games to a model" tooltip="ZFF.model_of_finite" URL="https://github.com/zaljohar/ZF_F/blob/cc7a3d4ec5fd688cb4ca1902a67ca55a9124c5aa/ZFF/Bridge.lean#L64" target="_blank"]
+n9 [label="Classical.choice" tooltip="Classical.choice" fillcolor="#efeafb" color="#ab9acb" fontcolor="#533585" URL="https://github.com/leanprover/lean4/blob/v4.36.0/src/Init/Prelude.lean#L865" target="_blank"]
+n10 [label="Quot.sound" tooltip="Quot.sound" fillcolor="#efeafb" color="#ab9acb" fontcolor="#533585" URL="https://github.com/leanprover/lean4/blob/v4.36.0/src/Init/Prelude.lean#L543" target="_blank"]
+n1 -> n2
+n2 -> n3
+n2 -> n4
+n0 -> n5
+n0 -> n6
+n5 -> n1
+n6 -> n7
+n8 -> n9
+n7 -> n8
+n3 -> n10
+}
