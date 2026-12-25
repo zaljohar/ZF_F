@@ -3,9 +3,9 @@
 For each $n$, **`ZFF.graph_agreement`** in `ZFF/Reduction.lean` finds $a<b<c<d$ and a carrier $X=X(a,h)$ for which
 
 $$
-\operatorname{color}_n(D_s(X))
+\mathrm{color}_n(D_s(X))
 =
-\operatorname{color}_n(D_s(P_s(X))).
+\mathrm{color}_n(D_s(P_s(X))).
 $$
 
 Here $P_s(Y)$ consists of all finitely supported subsets of $Y$. The frame $D_s(Y)$ has points $Y$ and all finitely supported symmetric binary relations on $Y$, including those with loops. Its incidence test asks whether a relation holds of two points. In Lean the two frames are `Ray.frame a h` and `Ray.nextFrame a h`.
@@ -63,7 +63,7 @@ On rays beyond $d$, shift positive heights up by one. On other rays keep all col
 
 The support argument also applies to pairs of records, using both sets of entries together. To transport a supported relation, take a support in the enlarged region and map it across. For any target automorphism fixing its image, conjugate on the support and the entries of the two points being tested. The colour changes cancel. This finite partial isomorphism extends to a source automorphism fixing the support, so the relation has the same value. Reversing the argument gives `Ray.tail_transport` (`Tails.lean`, `SupportedFrames.lean`).
 
-Now colour $(a,b,c)$ by $f(a,b,c)=\operatorname{color}_n(D_s(X(a,\ell_{b,c})))$. The two transports identify the colours in the theorem with $f(a,b,c)$ and $f(b,c,d)$ respectively.
+Now colour $(a,b,c)$ by $f(a,b,c)=\mathrm{color}_n(D_s(X(a,\ell_{b,c})))$. The two transports identify the colours in the theorem with $f(a,b,c)$ and $f(b,c,d)$ respectively.
 
 In `Types.lean` the colour is the empty-position game type at depth $4n$. At depth zero the table records passes, point equality, and incidence of each selected relation on each selected pair. Incidence involving a pass is false. Equality of relation codes and comparisons across sorts are omitted. Each further depth adds the two sets of possible extension types, one for a point or pass and one for a relation. Induction gives finitely many types and matching replies in either direction. Four moves allow one ambient object to be considered as a point and a relation code on each side.
 
